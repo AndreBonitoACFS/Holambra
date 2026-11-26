@@ -1,0 +1,152 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Nassau × Holambra</title><style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#14202e;--mut:#5b6b7d;--line:#dde3ea}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif;padding:24px 16px}
+h1{margin:0 0 4px}h2{margin:32px 0 12px;border-bottom:2px solid #c99a4a;padding-bottom:4px}h2 small{font-weight:400;color:var(--mut)}
+.intro{color:var(--mut);max-width:900px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 16px;padding:12px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.n{background:#071f3a;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:12px}
+.meta{color:var(--mut);font-size:12px;margin-left:auto}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px}.ok{background:#dff3e6;color:#17603a}.parcial{background:#fdf1d8;color:#7a5410}.aviso{background:#e9edf2;color:#44546a}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+figure{margin:0;max-height:900px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+figcaption{position:sticky;top:0;background:#071f3a;color:#fff;font-size:12px;padding:4px 8px}
+img{width:100%;display:block}
+@media (max-width:900px){.par{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Nassau × Holambra · comparação de leiaute</h1>
+<p class="intro">Cada linha é um bloco da Nassau ao lado da seção correspondente da Holambra (versão moderna), na mesma ordem.
+Valores, tabelas e gráficos da Nassau estão borrados: só a estrutura importa aqui. <b>Uso local</b>: as capturas da Holambra têm dados reais.
+Gerado por <code>node comparacao/capturar.mjs</code>.</p>
+
+  <h2>Cenário Atual</h2>
+  <section>
+    <header><span class="n">1</span><b>Indicadores do período</b><span class="tag parcial">Dado + 5 aviso(s)</span>
+      <span class="meta">Nassau: 9 KPIs · 0 gráficos · 0 tabelas — Holambra: 9 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · kpis</figcaption><img loading="lazy" src="capturas/atual-kpis-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção a-kpis</figcaption><img loading="lazy" src="capturas/atual-kpis-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">2</span><b>Benefícios fiscais de ICMS</b><span class="tag aviso">Só aviso (sem dado na fonte)</span>
+      <span class="meta">Nassau: 6 KPIs · 3 gráficos · 1 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · Montante Tributário antes e depois dos Benefícios e Ajustes de ICMS</figcaption><img loading="lazy" src="capturas/atual-beneficios-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção a-beneficios</figcaption><img loading="lazy" src="capturas/atual-beneficios-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">3</span><b>A1 · Valor das operações</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 0 KPIs · 1 gráficos · 0 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · VALOR TOTAL DAS OPERAÇÕES POR ANO COM TRIBUTOS EMBUTIDOS (R$)</figcaption><img loading="lazy" src="capturas/atual-a1-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção a1</figcaption><img loading="lazy" src="capturas/atual-a1-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">4</span><b>Carga líquida</b><span class="tag aviso">Só aviso (sem dado na fonte)</span>
+      <span class="meta">Nassau: 0 KPIs · 2 gráficos · 0 tabelas — Holambra: 2 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · VARIAÇÃO ANUAL DA CARGA LÍQUIDA (P.P.)</figcaption><img loading="lazy" src="capturas/atual-carga-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção a-carga</figcaption><img loading="lazy" src="capturas/atual-carga-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">5</span><b>A2 · Composição por tributo · A4 · Entrada × Saída</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 0 KPIs · 2 gráficos · 0 tabelas — Holambra: 3 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · COMPOSIÇÃO POR TRIBUTO (2019-2025)</figcaption><img loading="lazy" src="capturas/atual-a2-a4-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção a2</figcaption><img loading="lazy" src="capturas/atual-a2-a4-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">6</span><b>A8 · CFOPs</b><span class="tag parcial">Dado + 2 aviso(s)</span>
+      <span class="meta">Nassau: 0 KPIs · 10 gráficos · 1 tabelas — Holambra: 6 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · CFOPs MAIS MOVIMENTADOS NAS ENTRADAS (2019-2025)</figcaption><img loading="lazy" src="capturas/atual-a8-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção a8</figcaption><img loading="lazy" src="capturas/atual-a8-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">7</span><b>A5 · NCMs</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 0 KPIs · 2 gráficos · 2 tabelas — Holambra: 6 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · NCMs DE MAIOR RELEVÂNCIA NAS ENTRADAS (2019-2025)</figcaption><img loading="lazy" src="capturas/atual-a5-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção a5</figcaption><img loading="lazy" src="capturas/atual-a5-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">8</span><b>A6 · Top 10 fornecedores e clientes</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 0 KPIs · 2 gráficos · 0 tabelas — Holambra: 2 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · Top 10 Fornecedores (Entradas) - Valor da Operação e Tributos Destacados (2019-2025)</figcaption><img loading="lazy" src="capturas/atual-a6-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção a6</figcaption><img loading="lazy" src="capturas/atual-a6-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">9</span><b>A7 · Geografia</b><span class="tag parcial">Dado + 2 aviso(s)</span>
+      <span class="meta">Nassau: 0 KPIs · 7 gráficos · 1 tabelas — Holambra: 6 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · Distribuição das Operações por Origem, Destino e Tributos Destacados</figcaption><img loading="lazy" src="capturas/atual-a7-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção a7</figcaption><img loading="lazy" src="capturas/atual-a7-holambra.png"></figure>
+    </div></section>
+  <h2>Projeções <small>· portão (ano-base na Nassau, cenário na Holambra)</small></h2>
+  <section>
+    <header><span class="n">1</span><b>Indicadores projetados</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 9 KPIs · 0 gráficos · 0 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · kpis</figcaption><img loading="lazy" src="capturas/projecoes-kpis-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b-kpis</figcaption><img loading="lazy" src="capturas/projecoes-kpis-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">2</span><b>Auditoria da classificação de CFOPs</b><span class="tag aviso">Só aviso (sem dado na fonte)</span>
+      <span class="meta">Nassau: 6 KPIs · 0 gráficos · 1 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · auditoria</figcaption><img loading="lazy" src="capturas/projecoes-auditoria-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b-auditoria</figcaption><img loading="lazy" src="capturas/projecoes-auditoria-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">3</span><b>Benefícios fiscais projetados</b><span class="tag aviso">Só aviso (sem dado na fonte)</span>
+      <span class="meta">Nassau: 6 KPIs · 3 gráficos · 1 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · Montante Tributário antes e depois dos Benefícios e Ajustes de ICMS</figcaption><img loading="lazy" src="capturas/projecoes-beneficios-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b-beneficios</figcaption><img loading="lazy" src="capturas/projecoes-beneficios-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">4</span><b>B2 · Composição por tributo projetado</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 0 KPIs · 1 gráficos · 0 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · Composição por Tributo Projetado (2026–2033)</figcaption><img loading="lazy" src="capturas/projecoes-b2-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b2</figcaption><img loading="lazy" src="capturas/projecoes-b2-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">5</span><b>B3 · Regime atual × novo regime</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 0 KPIs · 1 gráficos · 0 tabelas — Holambra: 2 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · Regime Atual (extintos) vs Novo Regime (IBS+CBS) por Ano</figcaption><img loading="lazy" src="capturas/projecoes-b3-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b3</figcaption><img loading="lazy" src="capturas/projecoes-b3-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">6</span><b>Carga líquida projetada</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 0 KPIs · 2 gráficos · 0 tabelas — Holambra: 3 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · VARIAÇÃO ANUAL DA CARGA LÍQUIDA PROJETADA (P.P.)</figcaption><img loading="lazy" src="capturas/projecoes-carga-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b-carga</figcaption><img loading="lazy" src="capturas/projecoes-carga-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">7</span><b>Composição e Entrada × Saída projetadas</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 0 KPIs · 2 gráficos · 0 tabelas — Holambra: 2 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · COMPOSIÇÃO POR TRIBUTO PROJETADO</figcaption><img loading="lazy" src="capturas/projecoes-comp-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b-comp</figcaption><img loading="lazy" src="capturas/projecoes-comp-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">8</span><b>B1 · Evolução por estabelecimento</b><span class="tag ok">Com dado</span>
+      <span class="meta">Nassau: 0 KPIs · 1 gráficos · 0 tabelas — Holambra: 2 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · Evolução do Montante Tributário Projetado por Estabelecimento e Total do Grupo</figcaption><img loading="lazy" src="capturas/projecoes-b1-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b1</figcaption><img loading="lazy" src="capturas/projecoes-b1-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">9</span><b>CFOPs projetados</b><span class="tag aviso">Só aviso (sem dado na fonte)</span>
+      <span class="meta">Nassau: 0 KPIs · 10 gráficos · 1 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · CFOPs MAIS MOVIMENTADOS NAS ENTRADAS PROJETADAS</figcaption><img loading="lazy" src="capturas/projecoes-cfop-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b-cfop</figcaption><img loading="lazy" src="capturas/projecoes-cfop-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">10</span><b>NCMs projetados</b><span class="tag aviso">Só aviso (sem dado na fonte)</span>
+      <span class="meta">Nassau: 0 KPIs · 1 gráficos · 1 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · NCMs DE MAIOR RELEVÂNCIA NA PROJEÇÃO</figcaption><img loading="lazy" src="capturas/projecoes-ncm-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b-ncm</figcaption><img loading="lazy" src="capturas/projecoes-ncm-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">11</span><b>Top 10 fornecedores e clientes projetados</b><span class="tag aviso">Só aviso (sem dado na fonte)</span>
+      <span class="meta">Nassau: 0 KPIs · 2 gráficos · 0 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · Top 10 Fornecedores (Entradas) — Carga Projetada 2026</figcaption><img loading="lazy" src="capturas/projecoes-participantes-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b-participantes</figcaption><img loading="lazy" src="capturas/projecoes-participantes-holambra.png"></figure>
+    </div></section><section>
+    <header><span class="n">12</span><b>UFs e municípios projetados</b><span class="tag aviso">Só aviso (sem dado na fonte)</span>
+      <span class="meta">Nassau: 0 KPIs · 3 gráficos · 1 tabelas — Holambra: 1 quadros</span></header>
+    <div class="par">
+      <figure><figcaption>Nassau · Distribuição Projetada por UF e Município</figcaption><img loading="lazy" src="capturas/projecoes-uf-nassau.png"></figure>
+      <figure><figcaption>Holambra (moderna) · seção b-uf</figcaption><img loading="lazy" src="capturas/projecoes-uf-holambra.png"></figure>
+    </div></section></body></html>

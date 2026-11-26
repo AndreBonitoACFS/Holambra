@@ -1,0 +1,141 @@
+/* Modo claro "Diurno Holambra" (injetado por tema-moderno.py; ativado por html[data-tema=claro]).
+   A engine grava os tokens inline no <html>, por isso as variáveis daqui levam !important.
+   A paleta de séries não muda: ela já cumpre L 0.48–0.67 / C ≥ 0.10, que também vale para fundo claro. */
+html[data-tema=claro]{color-scheme:light;
+  --ink:#16233A!important;--muted:#5B6678!important;--line:rgba(15,23,42,.09)!important;--bg:#F3F5F9!important;--surface:#FFFFFF!important;
+  --navy:#0A1F3A!important;--navy2:#1F5FA8!important;--gold:#C9963E!important;--gold2:#8A5E14!important;
+  --favoravel:#047857!important;--desfavoravel:#C2312F!important;--neutro:#64748B!important;
+  --aviso-bg:#FFF7E8!important;--aviso-ink:#7A5314!important;--bloqueio-bg:#FEF1F1!important;--bloqueio-ink:#9B1C1C!important;--info-bg:#EEF5FE!important;--info-ink:#1E4C8F!important;
+  --card:#FFFFFF;--card2:#FCFDFE;--campo:#FFFFFF;--borda:rgba(15,23,42,.09);--borda-f:rgba(15,23,42,.18);
+  --brilho:inset 0 1px 0 rgba(255,255,255,.9);--sombra:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.14);
+  --ouro-texto:#8A5E14;--titulo:#0B1730;--apagado:#7A8597;
+  background:#F3F5F9}
+html[data-tema=claro] ::selection{background:rgba(201,150,62,.28)}
+html[data-tema=claro] *{scrollbar-color:rgba(15,23,42,.2) transparent}
+
+/* Barra lateral */
+html[data-tema=claro] .topo{background:linear-gradient(180deg,#FFFFFF,#FAFBFD)}
+html[data-tema=claro] .topo h1,html[data-tema=claro] .secao-head h2,html[data-tema=claro] .card-head h3,html[data-tema=claro] dialog h2{color:var(--titulo)}
+html[data-tema=claro] .topo h1::before{color:#2A1B04;box-shadow:0 6px 16px -6px rgba(201,150,62,.55)}
+html[data-tema=claro] .btn-claro{background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+html[data-tema=claro] .btn-claro:hover{background:#F6F8FB}
+html[data-tema=claro] .tabs::before,html[data-tema=claro] .indice p{color:var(--apagado)}
+html[data-tema=claro] .tabs button::before{background:#CBD3DF}
+html[data-tema=claro] .tabs button:hover{background:rgba(15,23,42,.04)}
+html[data-tema=claro] .tabs button.ativo{color:var(--titulo)}
+html[data-tema=claro] .tabs button.ativo::before{background:var(--gold);box-shadow:0 0 8px rgba(201,150,62,.7)}
+html[data-tema=claro] .nav-indicador{background:linear-gradient(90deg,rgba(201,150,62,.16),rgba(201,150,62,.03))}
+
+/* Filtros e controles */
+html[data-tema=claro] .filters{background:rgba(255,255,255,.78);box-shadow:var(--sombra)}
+html[data-tema=claro] .campo,html[data-tema=claro] .filters-resumo,html[data-tema=claro] .card-foot{color:var(--apagado)}
+html[data-tema=claro] .campo select{box-shadow:0 1px 2px rgba(15,23,42,.04)}
+html[data-tema=claro] .campo select option{background:#fff}
+html[data-tema=claro] .campo-na select{color:#98A2B3;background-color:#F6F8FB}
+html[data-tema=claro] .subtabs button{background:#fff}
+html[data-tema=claro] .subtabs button.ativo{color:#2A1B04;background:var(--gold);border-color:var(--gold)}
+html[data-tema=claro] .btn{color:#2A1B04}
+
+/* Seções, selos e cards */
+html[data-tema=claro] .selo-bloco{border-color:rgba(201,150,62,.45);color:var(--ouro-texto);background:rgba(201,150,62,.10)}
+html[data-tema=claro] .bloco-projecao .selo-bloco{border-color:rgba(31,95,168,.35);color:#1F5FA8;background:rgba(31,95,168,.07)}
+html[data-tema=claro] .selo{color:#5B6678;background:#F6F8FB}
+html[data-tema=claro] .trace-body{background:#fff;box-shadow:0 20px 50px -12px rgba(15,23,42,.25)}
+html[data-tema=claro] .empty{background:#F8FAFC}
+html[data-tema=claro] .empty.empty-acao{background:#FFF8EB;border-color:#C9963E}
+html[data-tema=claro] .empty-selecione{color:var(--ouro-texto)}
+html[data-tema=claro] .card:hover{box-shadow:var(--brilho),0 2px 4px rgba(15,23,42,.04),0 22px 44px -20px rgba(15,23,42,.28),0 0 0 1px rgba(201,150,62,.12)}
+html[data-tema=claro] .card::before{background:radial-gradient(480px circle at var(--mx,50%) var(--my,0px),rgba(201,150,62,.08),rgba(31,95,168,.025) 35%,transparent 60%)}
+html[data-tema=claro] .card::after{background:radial-gradient(340px circle at var(--mx,50%) var(--my,0px),rgba(201,150,62,.95),rgba(201,150,62,.25) 40%,transparent 70%)}
+html[data-tema=claro] .card:has(:focus-visible)::after{background:conic-gradient(from var(--giro),transparent 0 20%,rgba(201,150,62,1) 32%,rgba(201,150,62,.3) 44%,transparent 56% 72%,rgba(31,95,168,.55) 86%,transparent)}
+
+/* KPIs */
+html[data-tema=claro] .kpi{background:linear-gradient(160deg,#FFFFFF,#F8FAFC);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+html[data-tema=claro] .kpi::after{background:radial-gradient(circle,rgba(201,150,62,.14),transparent 70%)}
+html[data-tema=claro] .kpi-rotulo{color:var(--apagado)}
+html[data-tema=claro] .kpi-valor{color:var(--titulo)}
+html[data-tema=claro] .kpi-vazio::before{background:linear-gradient(90deg,#CBD3DF,transparent 70%)}
+html[data-tema=claro] .kpi-vazio .kpi-valor{color:#98A2B3}
+
+/* Tabelas */
+html[data-tema=claro] .tabulator.tabela{background:#fff}
+html[data-tema=claro] .tabulator.tabela .tabulator-header{background:#F6F8FB;color:var(--apagado)}
+html[data-tema=claro] .tabulator.tabela .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-sorter .tabulator-arrow{border-bottom-color:#B5BECC}
+html[data-tema=claro] .tabulator.tabela .tabulator-row,html[data-tema=claro] .tabulator.tabela .tabulator-row.tabulator-row-even{border-bottom-color:rgba(15,23,42,.06)}
+html[data-tema=claro] .tabulator.tabela .tabulator-row:nth-child(even){background:#FBFCFD}
+@media (hover:hover) and (pointer:fine){
+  html[data-tema=claro] .tabulator.tabela .tabulator-header .tabulator-col.tabulator-sortable:hover{background:#EEF2F7}
+  html[data-tema=claro] .tabulator.tabela .tabulator-row:hover{background:rgba(31,95,168,.06)}
+}
+html[data-tema=claro] .tabulator.tabela .tabulator-footer{background:#F6F8FB}
+html[data-tema=claro] .barra-cel i{background:linear-gradient(90deg,#B8832F,#D9AE5E)}
+html[data-tema=claro] .barra-cel i.neg{background:#E05252}
+
+/* Rodapé, diálogos e paleta */
+html[data-tema=claro] footer{color:var(--apagado)}
+html[data-tema=claro] footer .hash{color:#5B6678}
+html[data-tema=claro] dialog{background:#fff;box-shadow:0 30px 80px -10px rgba(15,23,42,.3)}
+html[data-tema=claro] dialog::backdrop{background:rgba(15,23,42,.28)}
+html[data-tema=claro] dialog th{background:#F6F8FB;color:var(--apagado)}
+html[data-tema=claro] dialog.paleta{background:rgba(255,255,255,.94)}
+html[data-tema=claro] .paleta-busca input{color:var(--titulo)}
+html[data-tema=claro] .paleta-busca input::placeholder,html[data-tema=claro] dialog.paleta footer,html[data-tema=claro] .paleta-contexto{color:var(--apagado)}
+html[data-tema=claro] #paleta-lista li[aria-selected=true]{background:linear-gradient(90deg,rgba(201,150,62,.16),rgba(201,150,62,.03))}
+html[data-tema=claro] #paleta-lista li[aria-selected=true] .paleta-titulo{color:var(--titulo)}
+html[data-tema=claro] .paleta-tipo{color:#5B6678;background:#EEF2F7}
+html[data-tema=claro] li[data-tipo="Área"] .paleta-tipo{color:var(--ouro-texto);background:rgba(201,150,62,.14)}
+html[data-tema=claro] li[data-tipo="Subaba"] .paleta-tipo{color:#1F5FA8;background:rgba(31,95,168,.10)}
+html[data-tema=claro] li[data-tipo="Ação"] .paleta-tipo{color:#0E7A70;background:rgba(20,168,154,.12)}
+html[data-tema=claro] kbd{color:#5B6678;background:#fff}
+
+/* Índice, aurora e esqueleto */
+html[data-tema=claro] .indice ol::before{background:rgba(15,23,42,.12)}
+html[data-tema=claro] .indice button{color:var(--apagado)}
+html[data-tema=claro] .indice button:hover{background:rgba(15,23,42,.04)}
+html[data-tema=claro] .indice button.ativo{color:var(--titulo)}
+html[data-tema=claro] .indice button::before{background:#fff;border-color:#B5BECC}
+html[data-tema=claro] .indice button.ativo::before{background:var(--gold);border-color:var(--gold)}
+html[data-tema=claro] .aurora::before{background:radial-gradient(38% 30% at 78% 12%,rgba(76,155,232,.13),transparent 70%),radial-gradient(30% 26% at 22% 8%,rgba(212,162,76,.13),transparent 70%)}
+html[data-tema=claro] .aurora::after{background:radial-gradient(34% 28% at 62% 88%,rgba(20,168,154,.07),transparent 70%),radial-gradient(28% 24% at 12% 70%,rgba(155,123,224,.06),transparent 70%)}
+html[data-tema=claro] #app>.boot{background:linear-gradient(90deg,#fff var(--lado),transparent var(--lado))}
+html[data-tema=claro] #app>.boot::before,html[data-tema=claro] #app>.boot::after{background:linear-gradient(100deg,rgba(15,23,42,.03) 30%,rgba(15,23,42,.07) 50%,rgba(15,23,42,.03) 70%) 0 0/200% 100%}
+
+/* Gráficos: o ECharts grava as cores do tema escuro no SVG; aqui elas são trocadas pelas do claro */
+html[data-tema=claro] .chart svg text[fill="#E6ECF5"]{fill:#16233A}
+html[data-tema=claro] .chart svg text[fill="#8A97AD"]{fill:#5B6678}
+html[data-tema=claro] .chart svg [stroke="#111A2C"]{stroke:#FFFFFF}
+html[data-tema=claro] .chart svg [fill="#34D399"]{fill:#059669}
+html[data-tema=claro] .chart svg [stroke="#34D399"]{stroke:#059669}
+html[data-tema=claro] .chart svg [fill="#F87171"]{fill:#DC4A4A}
+html[data-tema=claro] .chart svg [stroke="#F87171"]{stroke:#DC4A4A}
+html[data-tema=claro] .chart div[style*="z-index: 9999999"]{background:rgba(255,255,255,.9)!important;border-color:rgba(201,150,62,.45)!important;color:#3B4759!important;
+  box-shadow:0 18px 40px -14px rgba(15,23,42,.3),inset 0 1px 0 #fff!important}
+html[data-tema=claro] .chart div[style*="z-index: 9999999"]>div>div>div:first-child:not(:has(span)),
+html[data-tema=claro] .chart div[style*="z-index: 9999999"] [style*="font-weight:900"],html[data-tema=claro] .chart div[style*="z-index: 9999999"] [style*="font-weight: 900"]{color:var(--titulo)!important}
+
+/* Botão de alternar tema (sol no escuro, lua no claro) */
+.btn-tema{display:flex;align-items:center;gap:9px}
+.btn-tema::before{content:"";flex:none;width:15px;height:15px;background:currentColor;
+  -webkit-mask:var(--icone) center/contain no-repeat;mask:var(--icone) center/contain no-repeat;
+  --icone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6'/%3E%3C/svg%3E")}
+html[data-tema=claro] .btn-tema::before{--icone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z'/%3E%3C/svg%3E")}
+.btn-tema:hover::before{transform:rotate(18deg)}
+.btn-tema::before{transition:transform var(--dur-ui,240ms) var(--ease-out,ease-out)}
+
+/* Troca de tema: só a raiz participa da transição (a área não sai deslizando) */
+html[data-vt=tema] #area,html[data-vt=tema] .subtabs,html[data-vt=tema] #area>.secao .secao-head h2{view-transition-name:none}
+html[data-vt=tema]::view-transition-old(root),html[data-vt=tema]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* Linha de soma, busca, avisos e portão (leiaute Nassau) */
+html[data-tema=claro] .tabulator.tabela .tabulator-calcs-holder,html[data-tema=claro] .tabulator.tabela .tabulator-calcs-holder .tabulator-row{background:#FBF5EA!important;border-top-color:rgba(201,150,62,.4)}
+html[data-tema=claro] .tabela-busca::placeholder{color:var(--apagado)}
+html[data-tema=claro] .card-aviso .empty{background:repeating-linear-gradient(135deg,rgba(15,23,42,.025) 0 10px,transparent 10px 20px)}
+html[data-tema=claro] .card-aviso-pendente .empty strong,html[data-tema=claro] .portao-sel b{color:var(--ouro-texto)}
+html[data-tema=claro] .portao{box-shadow:var(--sombra),0 0 0 6px rgba(201,150,62,.06)}
+html[data-tema=claro] .portao h2{color:var(--titulo)}
+html[data-tema=claro] .portao-sel li{background:#F8FAFC}
+html[data-tema=claro] .portao-rot{color:var(--apagado)}
+html[data-tema=claro] .guia-volta{background:rgba(255,255,255,.96);border-color:rgba(201,150,62,.55);box-shadow:0 18px 40px -16px rgba(15,23,42,.35)}
+html[data-tema=claro] .guia-volta-txt small{color:#047857}
+html[data-tema=claro] .guia-volta.pendente .guia-volta-txt small{color:var(--gold2)}
+html[data-tema=claro] .guia-volta-fechar{border-left-color:rgba(15,23,42,.1)!important}

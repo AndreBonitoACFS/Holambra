@@ -1,0 +1,611 @@
+[
+  {
+    "aba": "atual",
+    "bloco": "kpis",
+    "titulos": [],
+    "contagem": {
+      "id": "kpis",
+      "kpis": 9,
+      "graficos": 0,
+      "tabelas": 0,
+      "titulos": [],
+      "pecas": []
+    },
+    "nassau": "atual-kpis-nassau.png",
+    "secao": "a-kpis",
+    "titulo": "Indicadores do período",
+    "holambra": "atual-kpis-holambra.png",
+    "quadros": 9,
+    "avisos": 5
+  },
+  {
+    "aba": "atual",
+    "bloco": "beneficios",
+    "titulos": [
+      "Montante Tributário antes e depois dos Benefícios e Ajustes de ICMS",
+      "Composição Anual dos Benefícios Fiscais, DIFAL e Ajustes",
+      "Resumo do Montante Tributário com Benefícios de ICMS",
+      "Tabela Detalhada de Benefícios Fiscais no Cenário Atual"
+    ],
+    "contagem": {
+      "id": "beneficios",
+      "kpis": 6,
+      "graficos": 3,
+      "tabelas": 1,
+      "titulos": [
+        "Montante Tributário antes e depois dos Benefícios e Ajustes de ICMS",
+        "Composição Anual dos Benefícios Fiscais, DIFAL e Ajustes",
+        "Resumo do Montante Tributário com Benefícios de ICMS",
+        "Tabela Detalhada de Benefícios Fiscais no Cenário Atual"
+      ],
+      "pecas": [
+        "chartBenefAtualLinha",
+        "chartBenefAtualBarras",
+        "chartBenefAtualPonte",
+        "tableBenefAtualDetalhe"
+      ]
+    },
+    "nassau": "atual-beneficios-nassau.png",
+    "secao": "a-beneficios",
+    "titulo": "Benefícios fiscais de ICMS",
+    "holambra": "atual-beneficios-holambra.png",
+    "quadros": 1,
+    "avisos": 1
+  },
+  {
+    "aba": "atual",
+    "bloco": "a1",
+    "titulos": [
+      "VALOR TOTAL DAS OPERAÇÕES POR ANO COM TRIBUTOS EMBUTIDOS (R$)"
+    ],
+    "contagem": {
+      "id": "a1",
+      "kpis": 0,
+      "graficos": 1,
+      "tabelas": 0,
+      "titulos": [
+        "VALOR TOTAL DAS OPERAÇÕES POR ANO COM TRIBUTOS EMBUTIDOS (R$)"
+      ],
+      "pecas": [
+        "chartA1"
+      ]
+    },
+    "nassau": "atual-a1-nassau.png",
+    "secao": "a1",
+    "titulo": "A1 · Valor das operações",
+    "holambra": "atual-a1-holambra.png",
+    "quadros": 1,
+    "avisos": 0
+  },
+  {
+    "aba": "atual",
+    "bloco": "carga",
+    "titulos": [
+      "VARIAÇÃO ANUAL DA CARGA LÍQUIDA (P.P.)",
+      "EVOLUÇÃO ANUAL DA CARGA TRIBUTÁRIA LÍQUIDA (%)"
+    ],
+    "contagem": {
+      "id": "carga",
+      "kpis": 0,
+      "graficos": 2,
+      "tabelas": 0,
+      "titulos": [
+        "VARIAÇÃO ANUAL DA CARGA LÍQUIDA (P.P.)",
+        "EVOLUÇÃO ANUAL DA CARGA TRIBUTÁRIA LÍQUIDA (%)"
+      ],
+      "pecas": [
+        "chartCargaLiquidaVariacao",
+        "chartCargaLiquidaEvolucao"
+      ]
+    },
+    "nassau": "atual-carga-nassau.png",
+    "secao": "a-carga",
+    "titulo": "Carga líquida",
+    "holambra": "atual-carga-holambra.png",
+    "quadros": 2,
+    "avisos": 2
+  },
+  {
+    "aba": "atual",
+    "bloco": "a2-a4",
+    "titulos": [
+      "COMPOSIÇÃO POR TRIBUTO (2019-2025)",
+      "ENTRADAS E SAÍDAS (2019 - 2025)"
+    ],
+    "contagem": {
+      "id": "a2-a4",
+      "kpis": 0,
+      "graficos": 2,
+      "tabelas": 0,
+      "titulos": [
+        "COMPOSIÇÃO POR TRIBUTO (2019-2025)",
+        "ENTRADAS E SAÍDAS (2019 - 2025)"
+      ],
+      "pecas": [
+        "chartA2",
+        "chartA4"
+      ]
+    },
+    "nassau": "atual-a2-a4-nassau.png",
+    "secao": "a2",
+    "titulo": "A2 · Composição por tributo · A4 · Entrada × Saída",
+    "holambra": "atual-a2-a4-holambra.png",
+    "quadros": 3,
+    "avisos": 0
+  },
+  {
+    "aba": "atual",
+    "bloco": "a8",
+    "titulos": [
+      "CFOPs MAIS MOVIMENTADOS NAS ENTRADAS (2019-2025)",
+      "CFOPs MAIS MOVIMENTADOS NAS SAÍDAS (2019-2025)",
+      "CFOPs COM MAIS TRIBUTOS DESTACADOS NAS ENTRADAS (2019-2025)",
+      "CFOPs COM MAIS TRIBUTOS DESTACADOS NAS SAÍDAS (2019-2025)",
+      "CARGA TRIBUTÁRIA PROPORCIONAL AO VALOR DAS ENTRADAS POR CFOP (2019-2025)",
+      "CARGA TRIBUTÁRIA PROPORCIONAL AO VALOR DAS SAÍDAS POR CFOP (2019-2025)",
+      "RESUMO DOS CFOPs (2019-2025)"
+    ],
+    "contagem": {
+      "id": "a8",
+      "kpis": 0,
+      "graficos": 10,
+      "tabelas": 1,
+      "titulos": [
+        "CFOPs MAIS MOVIMENTADOS NAS ENTRADAS (2019-2025)",
+        "CFOPs MAIS MOVIMENTADOS NAS SAÍDAS (2019-2025)",
+        "CFOPs COM MAIS TRIBUTOS DESTACADOS NAS ENTRADAS (2019-2025)",
+        "CFOPs COM MAIS TRIBUTOS DESTACADOS NAS SAÍDAS (2019-2025)",
+        "CARGA TRIBUTÁRIA PROPORCIONAL AO VALOR DAS ENTRADAS POR CFOP (2019-2025)",
+        "CARGA TRIBUTÁRIA PROPORCIONAL AO VALOR DAS SAÍDAS POR CFOP (2019-2025)",
+        "RESUMO DOS CFOPs (2019-2025)"
+      ],
+      "pecas": [
+        "chartA8ValorEntrada",
+        "chartA8ValorEntradaPizza",
+        "chartA8ValorSaida",
+        "chartA8ValorSaidaPizza",
+        "chartA8CargaEntrada",
+        "chartA8CargaEntradaPizza",
+        "chartA8CargaSaida",
+        "chartA8CargaSaidaPizza",
+        "chartA8TributosRelativosEntrada",
+        "chartA8TributosRelativosSaida",
+        "tableA8"
+      ]
+    },
+    "nassau": "atual-a8-nassau.png",
+    "secao": "a8",
+    "titulo": "A8 · CFOPs",
+    "holambra": "atual-a8-holambra.png",
+    "quadros": 6,
+    "avisos": 2
+  },
+  {
+    "aba": "atual",
+    "bloco": "a5",
+    "titulos": [
+      "NCMs DE MAIOR RELEVÂNCIA NAS ENTRADAS (2019-2025)",
+      "NCMs DE MAIOR RELEVÂNCIA NAS SAÍDAS (2019-2025)"
+    ],
+    "contagem": {
+      "id": "a5",
+      "kpis": 0,
+      "graficos": 2,
+      "tabelas": 2,
+      "titulos": [
+        "NCMs DE MAIOR RELEVÂNCIA NAS ENTRADAS (2019-2025)",
+        "NCMs DE MAIOR RELEVÂNCIA NAS SAÍDAS (2019-2025)"
+      ],
+      "pecas": [
+        "tableA5Entrada",
+        "chartA5EntradaPizza",
+        "tableA5Saida",
+        "chartA5SaidaPizza"
+      ]
+    },
+    "nassau": "atual-a5-nassau.png",
+    "secao": "a5",
+    "titulo": "A5 · NCMs",
+    "holambra": "atual-a5-holambra.png",
+    "quadros": 6,
+    "avisos": 0
+  },
+  {
+    "aba": "atual",
+    "bloco": "a6",
+    "titulos": [
+      "Top 10 Fornecedores (Entradas) - Valor da Operação e Tributos Destacados (2019-2025)",
+      "Top 10 Clientes (Saídas) - Valor da Operação e Tributos Destacados (2019-2025)"
+    ],
+    "contagem": {
+      "id": "a6",
+      "kpis": 0,
+      "graficos": 2,
+      "tabelas": 0,
+      "titulos": [
+        "Top 10 Fornecedores (Entradas) - Valor da Operação e Tributos Destacados (2019-2025)",
+        "Top 10 Clientes (Saídas) - Valor da Operação e Tributos Destacados (2019-2025)"
+      ],
+      "pecas": [
+        "chartA6F",
+        "chartA6C"
+      ]
+    },
+    "nassau": "atual-a6-nassau.png",
+    "secao": "a6",
+    "titulo": "A6 · Top 10 fornecedores e clientes",
+    "holambra": "atual-a6-holambra.png",
+    "quadros": 2,
+    "avisos": 0
+  },
+  {
+    "aba": "atual",
+    "bloco": "a7",
+    "titulos": [
+      "Distribuição das Operações por Origem, Destino e Tributos Destacados",
+      "Municípios por Tributos Destacados e Percentual sobre o Valor Movimentado"
+    ],
+    "contagem": {
+      "id": "a7",
+      "kpis": 0,
+      "graficos": 7,
+      "tabelas": 1,
+      "titulos": [
+        "Distribuição das Operações por Origem, Destino e Tributos Destacados",
+        "Municípios por Tributos Destacados e Percentual sobre o Valor Movimentado"
+      ],
+      "pecas": [
+        "chartA7SankeyOperacoes",
+        "chartA7SankeyTributos",
+        "chartA7OrigemBars",
+        "chartA7DestinoBars",
+        "chartA7TributoBars",
+        "chartA7MunicipioTributos",
+        "chartA7MunicipioCarga",
+        "tableA7"
+      ]
+    },
+    "nassau": "atual-a7-nassau.png",
+    "secao": "a7",
+    "titulo": "A7 · Geografia",
+    "holambra": "atual-a7-holambra.png",
+    "quadros": 6,
+    "avisos": 2
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "kpis",
+    "titulos": [],
+    "contagem": {
+      "id": "kpis",
+      "kpis": 9,
+      "graficos": 0,
+      "tabelas": 0,
+      "titulos": [],
+      "pecas": []
+    },
+    "nassau": "projecoes-kpis-nassau.png",
+    "secao": "b-kpis",
+    "titulo": "Indicadores projetados",
+    "holambra": "projecoes-kpis-holambra.png",
+    "quadros": 1,
+    "avisos": 0
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "auditoria",
+    "titulos": [],
+    "contagem": {
+      "id": "auditoria",
+      "kpis": 6,
+      "graficos": 0,
+      "tabelas": 1,
+      "titulos": [],
+      "pecas": [
+        "tableCFOPAuditoria"
+      ]
+    },
+    "nassau": "projecoes-auditoria-nassau.png",
+    "secao": "b-auditoria",
+    "titulo": "Auditoria da classificação de CFOPs",
+    "holambra": "projecoes-auditoria-holambra.png",
+    "quadros": 1,
+    "avisos": 1
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "beneficios",
+    "titulos": [
+      "Montante Tributário antes e depois dos Benefícios e Ajustes de ICMS",
+      "Composição Anual dos Benefícios Fiscais, DIFAL e Ajustes",
+      "Resumo do Montante Tributário com Benefícios de ICMS",
+      "Tabela Detalhada de Benefícios Fiscais"
+    ],
+    "contagem": {
+      "id": "beneficios",
+      "kpis": 6,
+      "graficos": 3,
+      "tabelas": 1,
+      "titulos": [
+        "Montante Tributário antes e depois dos Benefícios e Ajustes de ICMS",
+        "Composição Anual dos Benefícios Fiscais, DIFAL e Ajustes",
+        "Resumo do Montante Tributário com Benefícios de ICMS",
+        "Tabela Detalhada de Benefícios Fiscais"
+      ],
+      "pecas": [
+        "chartBenefLinha",
+        "chartBenefBarras",
+        "chartBenefPonte",
+        "tableBenefDetalhe"
+      ]
+    },
+    "nassau": "projecoes-beneficios-nassau.png",
+    "secao": "b-beneficios",
+    "titulo": "Benefícios fiscais projetados",
+    "holambra": "projecoes-beneficios-holambra.png",
+    "quadros": 1,
+    "avisos": 1
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "b2",
+    "titulos": [
+      "Composição por Tributo Projetado (2026–2033)"
+    ],
+    "contagem": {
+      "id": "b2",
+      "kpis": 0,
+      "graficos": 1,
+      "tabelas": 0,
+      "titulos": [
+        "Composição por Tributo Projetado (2026–2033)"
+      ],
+      "pecas": [
+        "chartB2"
+      ]
+    },
+    "nassau": "projecoes-b2-nassau.png",
+    "secao": "b2",
+    "titulo": "B2 · Composição por tributo projetado",
+    "holambra": "projecoes-b2-holambra.png",
+    "quadros": 1,
+    "avisos": 0
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "b3",
+    "titulos": [
+      "Regime Atual (extintos) vs Novo Regime (IBS+CBS) por Ano"
+    ],
+    "contagem": {
+      "id": "b3",
+      "kpis": 0,
+      "graficos": 1,
+      "tabelas": 0,
+      "titulos": [
+        "Regime Atual (extintos) vs Novo Regime (IBS+CBS) por Ano"
+      ],
+      "pecas": [
+        "chartB3"
+      ]
+    },
+    "nassau": "projecoes-b3-nassau.png",
+    "secao": "b3",
+    "titulo": "B3 · Regime atual × novo regime",
+    "holambra": "projecoes-b3-holambra.png",
+    "quadros": 2,
+    "avisos": 0
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "carga",
+    "titulos": [
+      "VARIAÇÃO ANUAL DA CARGA LÍQUIDA PROJETADA (P.P.)",
+      "EVOLUÇÃO ANUAL DA CARGA TRIBUTÁRIA LÍQUIDA PROJETADA (%)"
+    ],
+    "contagem": {
+      "id": "carga",
+      "kpis": 0,
+      "graficos": 2,
+      "tabelas": 0,
+      "titulos": [
+        "VARIAÇÃO ANUAL DA CARGA LÍQUIDA PROJETADA (P.P.)",
+        "EVOLUÇÃO ANUAL DA CARGA TRIBUTÁRIA LÍQUIDA PROJETADA (%)"
+      ],
+      "pecas": [
+        "chartProjCargaLiquidaVariacao",
+        "chartProjCargaLiquidaEvolucao"
+      ]
+    },
+    "nassau": "projecoes-carga-nassau.png",
+    "secao": "b-carga",
+    "titulo": "Carga líquida projetada",
+    "holambra": "projecoes-carga-holambra.png",
+    "quadros": 3,
+    "avisos": 0
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "comp",
+    "titulos": [
+      "COMPOSIÇÃO POR TRIBUTO PROJETADO",
+      "ENTRADAS E SAÍDAS PROJETADAS"
+    ],
+    "contagem": {
+      "id": "comp",
+      "kpis": 0,
+      "graficos": 2,
+      "tabelas": 0,
+      "titulos": [
+        "COMPOSIÇÃO POR TRIBUTO PROJETADO",
+        "ENTRADAS E SAÍDAS PROJETADAS"
+      ],
+      "pecas": [
+        "chartProjComposicaoTributo",
+        "chartProjEntradaSaida"
+      ]
+    },
+    "nassau": "projecoes-comp-nassau.png",
+    "secao": "b-comp",
+    "titulo": "Composição e Entrada × Saída projetadas",
+    "holambra": "projecoes-comp-holambra.png",
+    "quadros": 2,
+    "avisos": 0
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "b1",
+    "titulos": [
+      "Evolução do Montante Tributário Projetado por Estabelecimento e Total do Grupo"
+    ],
+    "contagem": {
+      "id": "b1",
+      "kpis": 0,
+      "graficos": 1,
+      "tabelas": 0,
+      "titulos": [
+        "Evolução do Montante Tributário Projetado por Estabelecimento e Total do Grupo"
+      ],
+      "pecas": [
+        "chartB1"
+      ]
+    },
+    "nassau": "projecoes-b1-nassau.png",
+    "secao": "b1",
+    "titulo": "B1 · Evolução por estabelecimento",
+    "holambra": "projecoes-b1-holambra.png",
+    "quadros": 2,
+    "avisos": 0
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "cfop",
+    "titulos": [
+      "CFOPs MAIS MOVIMENTADOS NAS ENTRADAS PROJETADAS",
+      "CFOPs MAIS MOVIMENTADOS NAS SAÍDAS PROJETADAS",
+      "CFOPs COM MAIS TRIBUTOS PROJETADOS NAS ENTRADAS",
+      "CFOPs COM MAIS TRIBUTOS PROJETADOS NAS SAÍDAS",
+      "CARGA TRIBUTÁRIA PROJETADA PROPORCIONAL AO VALOR DAS ENTRADAS POR CFOP",
+      "CARGA TRIBUTÁRIA PROJETADA PROPORCIONAL AO VALOR DAS SAÍDAS POR CFOP",
+      "RESUMO DOS CFOPs PROJETADOS"
+    ],
+    "contagem": {
+      "id": "cfop",
+      "kpis": 0,
+      "graficos": 10,
+      "tabelas": 1,
+      "titulos": [
+        "CFOPs MAIS MOVIMENTADOS NAS ENTRADAS PROJETADAS",
+        "CFOPs MAIS MOVIMENTADOS NAS SAÍDAS PROJETADAS",
+        "CFOPs COM MAIS TRIBUTOS PROJETADOS NAS ENTRADAS",
+        "CFOPs COM MAIS TRIBUTOS PROJETADOS NAS SAÍDAS",
+        "CARGA TRIBUTÁRIA PROJETADA PROPORCIONAL AO VALOR DAS ENTRADAS POR CFOP",
+        "CARGA TRIBUTÁRIA PROJETADA PROPORCIONAL AO VALOR DAS SAÍDAS POR CFOP",
+        "RESUMO DOS CFOPs PROJETADOS"
+      ],
+      "pecas": [
+        "chartProjCFOPValorEntrada",
+        "chartProjCFOPValorEntradaPizza",
+        "chartProjCFOPValorSaida",
+        "chartProjCFOPValorSaidaPizza",
+        "chartProjCFOPCargaEntrada",
+        "chartProjCFOPCargaEntradaPizza",
+        "chartProjCFOPCargaSaida",
+        "chartProjCFOPCargaSaidaPizza",
+        "chartProjCFOPRelativoEntrada",
+        "chartProjCFOPRelativoSaida",
+        "tableProjCFOP"
+      ]
+    },
+    "nassau": "projecoes-cfop-nassau.png",
+    "secao": "b-cfop",
+    "titulo": "CFOPs projetados",
+    "holambra": "projecoes-cfop-holambra.png",
+    "quadros": 1,
+    "avisos": 1
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "ncm",
+    "titulos": [
+      "NCMs DE MAIOR RELEVÂNCIA NA PROJEÇÃO",
+      "PARTICIPAÇÃO DOS NCMs NA CARGA PROJETADA"
+    ],
+    "contagem": {
+      "id": "ncm",
+      "kpis": 0,
+      "graficos": 1,
+      "tabelas": 1,
+      "titulos": [
+        "NCMs DE MAIOR RELEVÂNCIA NA PROJEÇÃO",
+        "PARTICIPAÇÃO DOS NCMs NA CARGA PROJETADA"
+      ],
+      "pecas": [
+        "tableProjNCM",
+        "chartProjNCMPizza"
+      ]
+    },
+    "nassau": "projecoes-ncm-nassau.png",
+    "secao": "b-ncm",
+    "titulo": "NCMs projetados",
+    "holambra": "projecoes-ncm-holambra.png",
+    "quadros": 1,
+    "avisos": 1
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "participantes",
+    "titulos": [
+      "Top 10 Fornecedores (Entradas) — Carga Projetada 2026",
+      "Top 10 Clientes (Saídas) — Carga Projetada 2026"
+    ],
+    "contagem": {
+      "id": "participantes",
+      "kpis": 0,
+      "graficos": 2,
+      "tabelas": 0,
+      "titulos": [
+        "Top 10 Fornecedores (Entradas) — Carga Projetada 2026",
+        "Top 10 Clientes (Saídas) — Carga Projetada 2026"
+      ],
+      "pecas": [
+        "chartProjFornecedores",
+        "chartProjClientes"
+      ]
+    },
+    "nassau": "projecoes-participantes-nassau.png",
+    "secao": "b-participantes",
+    "titulo": "Top 10 fornecedores e clientes projetados",
+    "holambra": "projecoes-participantes-holambra.png",
+    "quadros": 1,
+    "avisos": 1
+  },
+  {
+    "aba": "projecoes",
+    "bloco": "uf",
+    "titulos": [
+      "Distribuição Projetada por UF e Município"
+    ],
+    "contagem": {
+      "id": "uf",
+      "kpis": 0,
+      "graficos": 3,
+      "tabelas": 1,
+      "titulos": [
+        "Distribuição Projetada por UF e Município"
+      ],
+      "pecas": [
+        "chartProjUFOrigem",
+        "chartProjUFDestino",
+        "chartProjMunicipios",
+        "tableProjMunicipios"
+      ]
+    },
+    "nassau": "projecoes-uf-nassau.png",
+    "secao": "b-uf",
+    "titulo": "UFs e municípios projetados",
+    "holambra": "projecoes-uf-holambra.png",
+    "quadros": 1,
+    "avisos": 1
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "limpo": {
+    "ok": true,
+    "erros": 0,
+    "avisos": 0,
+    "cubos": 28,
+    "segundos_build": 1.96,
+    "html_mb": 1.59,
+    "dados_mb": 0.79,
+    "referencia_mb": 37.76,
+    "linhas_fonte_max_por_cubo": 40700
+  },
+  "variantes": [
+    {
+      "regra": "V10",
+      "severidade": "erro",
+      "caso": "NCM com mais de uma descrição na referência",
+      "disparou": true,
+      "outras_regras": []
+    },
+    {
+      "regra": "V06",
+      "severidade": "erro",
+      "caso": "NCM repete por (empresa, ano, tipo) — chave sem a ordem da linha",
+      "disparou": true,
+      "outras_regras": []
+    },
+    {
+      "regra": "V13",
+      "severidade": "erro",
+      "caso": "razão social de parceiro levada a uma tabela",
+      "disparou": true,
+      "outras_regras": []
+    },
+    {
+      "regra": "V20",
+      "severidade": "aviso",
+      "caso": "CFOP com ano '0' fora do domínio",
+      "disparou": true,
+      "outras_regras": []
+    },
+    {
+      "regra": "V21",
+      "severidade": "aviso",
+      "caso": "mapa de rótulos de UF incompleto",
+      "disparou": true,
+      "outras_regras": []
+    },
+    {
+      "regra": "V12",
+      "severidade": "erro",
+      "caso": "Top NCM sem top_n (milhares de categorias)",
+      "disparou": true,
+      "outras_regras": []
+    },
+    {
+      "regra": "V15",
+      "severidade": "erro",
+      "caso": "orçamento de HTML apertado (0,5 MB)",
+      "disparou": true,
+      "outras_regras": []
+    },
+    {
+      "regra": "V19",
+      "severidade": "erro",
+      "caso": "UF normalizada fora do eixo e sem somar_sobre",
+      "disparou": true,
+      "outras_regras": []
+    }
+  ],
+  "runtime": {
+    "abertura_ms": 680,
+    "troca_filtro_ms": 242,
+    "troca_area_ms": 185,
+    "cards_area1": 40,
+    "graficos_svg_area1": 33,
+    "cards_area2": 13,
+    "heap_mb": 25,
+    "erros": [],
+    "rede": []
+  },
+  "ok": true
+}

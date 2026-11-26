@@ -1,0 +1,877 @@
+# Métricas da Holambra. Colunas e grão conforme esquema.json 1.1.0 do pacote v2.
+# Família "Todas" e escopo "Consolidado" são linhas prontas da fonte: nunca somar componentes.
+metricas:
+  # ---------------------------------------------------------------- Histórico 2025 · base somável
+  h_valor_som:
+    rotulo: Valor
+    tabela: historico
+    coluna: valor
+    unidade: BRL
+    base: somavel
+    agregacao: soma
+    descricao: Valor das linhas de base somável (elegível ao subtotal de valor)
+  h_icms:
+    rotulo: ICMS
+    tabela: historico
+    coluna: icms
+    unidade: BRL
+    base: somavel
+    agregacao: soma
+  h_st:
+    rotulo: ICMS-ST
+    tabela: historico
+    coluna: st
+    unidade: BRL
+    base: somavel
+    agregacao: soma
+  h_iss:
+    rotulo: ISS
+    tabela: historico
+    coluna: iss
+    unidade: BRL
+    base: somavel
+    agregacao: soma
+  h_pis:
+    rotulo: PIS
+    tabela: historico
+    coluna: pis
+    unidade: BRL
+    base: somavel
+    agregacao: soma
+  h_cofins:
+    rotulo: Cofins
+    tabela: historico
+    coluna: cofins
+    unidade: BRL
+    base: somavel
+    agregacao: soma
+  h_ipi:
+    rotulo: IPI
+    tabela: historico
+    coluna: ipi
+    unidade: BRL
+    base: somavel
+    agregacao: soma
+  h_linhas_som:
+    rotulo: Linhas
+    tabela: historico
+    coluna: linhas
+    unidade: contagem
+    base: somavel
+    agregacao: soma
+  h_xml:
+    rotulo: Linhas com XML
+    tabela: historico
+    coluna: xml
+    unidade: contagem
+    base: somavel
+    agregacao: soma
+  h_efd_icms:
+    rotulo: Linhas na EFD ICMS/IPI
+    tabela: historico
+    coluna: efd_icms
+    unidade: contagem
+    base: somavel
+    agregacao: soma
+  h_efd_contrib:
+    rotulo: Linhas na EFD Contribuições
+    tabela: historico
+    coluna: efd_contrib
+    unidade: contagem
+    base: somavel
+    agregacao: soma
+  h_cooperados:
+    rotulo: Linhas de cooperados
+    tabela: historico
+    coluna: cooperados
+    unidade: contagem
+    base: somavel
+    agregacao: soma
+    descricao: Contagem de linhas da fonte, nunca de pessoas
+  h_sem_id:
+    rotulo: Linhas sem identificação
+    tabela: historico
+    coluna: sem_id
+    unidade: contagem
+    base: somavel
+    agregacao: soma
+    descricao: Contagem de linhas da fonte, nunca de pessoas
+
+  # ---------------------------------------------------------------- Histórico 2025 · base documental
+  h_valor_doc:
+    rotulo: Valor documental
+    tabela: historico
+    coluna: valor
+    unidade: BRL
+    base: documental
+    agregacao: soma
+    descricao: Inventário complementar de linhas; valor não aditivo à base somável
+  h_linhas_doc:
+    rotulo: Linhas
+    tabela: historico
+    coluna: linhas
+    unidade: contagem
+    base: documental
+    agregacao: soma
+
+  # ---------------------------------------------------------------- Referências e componentes 2025 (fechamento)
+  f25_brl:
+    rotulo: Valor (R$)
+    tabela: fechamento_2025
+    coluna: valor_brl
+    unidade: BRL
+    base: referencia
+    agregacao: nenhuma
+    descricao: Indicadores em reais; cada um com sua grandeza (caixa, apuração, contábil ou receita de referência)
+  f25_fracao:
+    rotulo: Percentual
+    tabela: fechamento_2025
+    coluna: valor_fracao
+    unidade: fracao
+    base: referencia
+    agregacao: nenhuma
+
+  # ---------------------------------------------------------------- Projeção 2027–2033 (fechamento)
+  p_debito:
+    rotulo: Débito projetado IBS+CBS
+    tabela: fechamento_2027_2033
+    coluna: debito_ibscbs
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+    direcao: menor_melhor
+    descricao: Débito de saída projetado
+  p_credito:
+    rotulo: Crédito potencial IBS+CBS
+    tabela: fechamento_2027_2033
+    coluna: credito_potencial_ibscbs
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+    direcao: maior_melhor
+    descricao: Crédito potencial ou condicionado das entradas; não é crédito apropriado nem utilizado
+  p_saldo:
+    rotulo: Saldo simulado do recorte
+    tabela: fechamento_2027_2033
+    coluna: saldo_recorte_simulado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+    direcao: menor_melhor
+    descricao: max(0, débito IBS − crédito potencial IBS) + max(0, débito CBS − crédito potencial CBS), por ano, sem saldo anterior; não é apuração nem caixa
+  p_debito_ibs:
+    rotulo: Débito IBS
+    tabela: fechamento_2027_2033
+    coluna: debito_ibs
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_debito_cbs:
+    rotulo: Débito CBS
+    tabela: fechamento_2027_2033
+    coluna: debito_cbs
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_credito_ibs:
+    rotulo: Crédito potencial IBS
+    tabela: fechamento_2027_2033
+    coluna: credito_ibs
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_credito_cbs:
+    rotulo: Crédito potencial CBS
+    tabela: fechamento_2027_2033
+    coluna: credito_cbs
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_saldo_ibs:
+    rotulo: Saldo simulado IBS
+    tabela: fechamento_2027_2033
+    coluna: saldo_ibs_simulado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_saldo_cbs:
+    rotulo: Saldo simulado CBS
+    tabela: fechamento_2027_2033
+    coluna: saldo_cbs_simulado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_legados:
+    rotulo: Débito conhecido de legados
+    tabela: fechamento_2027_2033
+    coluna: legados_debito_conhecido
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_cred_apropriado:
+    rotulo: Crédito apropriado
+    tabela: fechamento_2027_2033
+    coluna: credito_apropriado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_cred_usado:
+    rotulo: Crédito utilizado
+    tabela: fechamento_2027_2033
+    coluna: credito_usado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_legados_liquido:
+    rotulo: Legados líquidos
+    tabela: fechamento_2027_2033
+    coluna: legados_liquido
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_receita_conciliada:
+    rotulo: Receita conciliada
+    tabela: fechamento_2027_2033
+    coluna: receita_conciliada
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_integral:
+    rotulo: Carga integral
+    tabela: fechamento_2027_2033
+    coluna: integral
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_pct_integral:
+    rotulo: Carga integral (%)
+    tabela: fechamento_2027_2033
+    coluna: percentual_integral
+    unidade: fracao
+    base: simulada
+    agregacao: nenhuma
+
+  # ---------------- Área 3 · comparação COM − SEM (já calculada na interseção da fonte)
+  v_deb:
+    rotulo: "Variação de débitos (COM − SEM)"
+    tabela: fechamento_2027_2033
+    coluna: variacao_debitos_com_menos_sem
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+    repetida_em: opcao
+    descricao: "Calculada pela fonte só na interseção de operações, mesma política e mesmo eixo; repetida nas linhas SEM e COM"
+  v_cred:
+    rotulo: "Variação de créditos potenciais (COM − SEM)"
+    tabela: fechamento_2027_2033
+    coluna: variacao_creditos_potenciais_com_menos_sem
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+    repetida_em: opcao
+    descricao: "Calculada pela fonte só na interseção de operações, mesma política e mesmo eixo; repetida nas linhas SEM e COM"
+  v_saidas_comuns:
+    rotulo: "Saídas comuns às duas opções"
+    tabela: fechamento_2027_2033
+    coluna: saidas_comuns_opcao
+    unidade: contagem
+    base: simulada
+    agregacao: nenhuma
+    repetida_em: opcao
+    descricao: "Calculada pela fonte só na interseção de operações, mesma política e mesmo eixo; repetida nas linhas SEM e COM"
+  v_entradas_comuns:
+    rotulo: "Entradas comuns às duas opções"
+    tabela: fechamento_2027_2033
+    coluna: entradas_comuns_opcao
+    unidade: contagem
+    base: simulada
+    agregacao: nenhuma
+    repetida_em: opcao
+    descricao: "Calculada pela fonte só na interseção de operações, mesma política e mesmo eixo; repetida nas linhas SEM e COM"
+
+  # ---------------- Área 3 · legados conhecidos e declarações
+  p_icms_leg:
+    rotulo: "ICMS · débito conhecido"
+    tabela: fechamento_2027_2033
+    coluna: icms_debito_conhecido
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_iss_leg:
+    rotulo: "ISS · débito conhecido"
+    tabela: fechamento_2027_2033
+    coluna: iss_debito_conhecido
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_ipi_leg:
+    rotulo: "IPI · débito conhecido"
+    tabela: fechamento_2027_2033
+    coluna: ipi_debito_conhecido
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_st_leg:
+    rotulo: "ICMS-ST · débito conhecido"
+    tabela: fechamento_2027_2033
+    coluna: st_debito_conhecido
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  p_decl_saida:
+    rotulo: "Declarações de saída"
+    tabela: fechamento_2027_2033
+    coluna: declaracoes_saida
+    unidade: contagem
+    base: simulada
+    agregacao: nenhuma
+  p_decl_entrada:
+    rotulo: "Declarações de entrada"
+    tabela: fechamento_2027_2033
+    coluna: declaracoes_entrada
+    unidade: contagem
+    base: simulada
+    agregacao: nenhuma
+
+  # ---------------- Área 3 · projeção por família
+  pf_ibs:
+    rotulo: "IBS"
+    tabela: projecao_familia
+    coluna: ibs
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pf_cbs:
+    rotulo: "CBS"
+    tabela: projecao_familia
+    coluna: cbs
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pf_icms:
+    rotulo: "ICMS"
+    tabela: projecao_familia
+    coluna: icms
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pf_iss:
+    rotulo: "ISS"
+    tabela: projecao_familia
+    coluna: iss
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pf_st:
+    rotulo: "ICMS-ST"
+    tabela: projecao_familia
+    coluna: st
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pf_ipi:
+    rotulo: "IPI"
+    tabela: projecao_familia
+    coluna: ipi
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pf_diferido:
+    rotulo: "Diferido"
+    tabela: projecao_familia
+    coluna: diferido
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pf_linhas:
+    rotulo: "Linhas"
+    tabela: projecao_familia
+    coluna: linhas
+    unidade: contagem
+    base: simulada
+    agregacao: nenhuma
+
+  # ---------------- Área 4 · comparação parcial de preço
+  pp_preco_tp:
+    rotulo: "Preço parcial · Total preservado"
+    tabela: preco_pareado
+    coluna: preco_parcial_total_preservado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pp_preco_pf:
+    rotulo: "Preço parcial · IBS e CBS por fora"
+    tabela: preco_pareado
+    coluna: preco_parcial_por_fora
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pp_ibs_tp:
+    rotulo: "IBS · Total preservado"
+    tabela: preco_pareado
+    coluna: ibs_total_preservado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pp_ibs_pf:
+    rotulo: "IBS · por fora"
+    tabela: preco_pareado
+    coluna: ibs_por_fora
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pp_cbs_tp:
+    rotulo: "CBS · Total preservado"
+    tabela: preco_pareado
+    coluna: cbs_total_preservado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pp_cbs_pf:
+    rotulo: "CBS · por fora"
+    tabela: preco_pareado
+    coluna: cbs_por_fora
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  pp_linhas:
+    rotulo: "Linhas pareadas"
+    tabela: preco_pareado
+    coluna: linhas
+    unidade: contagem
+    base: simulada
+    agregacao: nenhuma
+
+  # ---------------- Área 4 · margem declarada da PJ 2025
+  pj_receita:
+    rotulo: "Receita líquida"
+    tabela: margem_pj
+    coluna: receita_liquida
+    unidade: BRL
+    base: referencia
+    agregacao: nenhuma
+  pj_custo:
+    rotulo: "Custo dos produtos vendidos"
+    tabela: margem_pj
+    coluna: custo_vendido
+    unidade: BRL
+    base: referencia
+    agregacao: nenhuma
+  pj_resultado:
+    rotulo: "Resultado bruto"
+    tabela: margem_pj
+    coluna: resultado_bruto
+    unidade: BRL
+    base: referencia
+    agregacao: nenhuma
+  pj_margem:
+    rotulo: "Margem bruta"
+    tabela: margem_pj
+    coluna: margem_percentual
+    unidade: fracao
+    base: referencia
+    agregacao: nenhuma
+
+  # ---------------- Área 4 · subconjuntos rastreados 2025
+  rr_notas_baixa:
+    rotulo: "Notas com baixa rastreada"
+    tabela: resultado_rastreado
+    coluna: notas_com_baixa_rastreada
+    unidade: contagem
+    base: referencia
+    agregacao: nenhuma
+  rr_custo_todas:
+    rotulo: "Custo das baixas (todas as notas)"
+    tabela: resultado_rastreado
+    coluna: custo_baixas_todas_notas
+    unidade: BRL
+    base: referencia
+    agregacao: nenhuma
+  rr_notas_receita:
+    rotulo: "Notas com receita e baixa"
+    tabela: resultado_rastreado
+    coluna: notas_com_receita_e_baixa
+    unidade: contagem
+    base: referencia
+    agregacao: nenhuma
+  rr_receita:
+    rotulo: "Receita após deduções rastreadas"
+    tabela: resultado_rastreado
+    coluna: receita_apos_deducoes_rastreadas
+    unidade: BRL
+    base: referencia
+    agregacao: nenhuma
+  rr_custo_recorte:
+    rotulo: "Custo das baixas (recorte com receita)"
+    tabela: resultado_rastreado
+    coluna: custo_baixa_recorte_com_receita
+    unidade: BRL
+    base: referencia
+    agregacao: nenhuma
+  rr_excedente:
+    rotulo: "Excedente parcial"
+    tabela: resultado_rastreado
+    coluna: excedente_parcial
+    unidade: BRL
+    base: referencia
+    agregacao: nenhuma
+  rr_prop:
+    rotulo: "Proporção do excedente parcial"
+    tabela: resultado_rastreado
+    coluna: proporcao_excedente_parcial
+    unidade: fracao
+    base: referencia
+    agregacao: nenhuma
+
+  # ---------------- Área 4 · subconjuntos com preço modelado 2027–2033
+  mc_notas:
+    rotulo: "Notas"
+    tabela: margem_coortes
+    coluna: notas
+    unidade: contagem
+    base: simulada
+    agregacao: nenhuma
+  mc_receita_2025:
+    rotulo: "Receita rastreada 2025"
+    tabela: margem_coortes
+    coluna: receita_rastreada_2025
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  mc_cpv:
+    rotulo: "CPV 2025 (constante)"
+    tabela: margem_coortes
+    coluna: cpv_2025_constante
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  mc_margem_2025:
+    rotulo: "Margem rastreada 2025"
+    tabela: margem_coortes
+    coluna: margem_rastreada_2025
+    unidade: fracao
+    base: simulada
+    agregacao: nenhuma
+  mc_preco:
+    rotulo: "Preço final simulado"
+    tabela: margem_coortes
+    coluna: preco_final_simulado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  mc_deducoes:
+    rotulo: "Deduções de preço modeladas"
+    tabela: margem_coortes
+    coluna: deducoes_de_preco_modeladas
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  mc_receita_liq:
+    rotulo: "Receita líquida simulada"
+    tabela: margem_coortes
+    coluna: receita_liquida_simulada
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  mc_resultado:
+    rotulo: "Resultado bruto simulado"
+    tabela: margem_coortes
+    coluna: resultado_bruto_simulado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  mc_margem:
+    rotulo: "Margem simulada"
+    tabela: margem_coortes
+    coluna: margem_percentual
+    unidade: fracao
+    base: simulada
+    agregacao: nenhuma
+
+  # ---------------- Área 4 · coorte fixa de 113 vendas
+  c113_notas:
+    rotulo: "Notas da coorte"
+    tabela: fechamento_coorte_113
+    coluna: notas
+    unidade: contagem
+    base: simulada
+    agregacao: nenhuma
+  c113_preco:
+    rotulo: "Preço final"
+    tabela: fechamento_coorte_113
+    coluna: preco_final
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  c113_receita:
+    rotulo: "Receita líquida simulada"
+    tabela: fechamento_coorte_113
+    coluna: receita_liquida_simulada
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  c113_cpv:
+    rotulo: "CPV 2025 (constante)"
+    tabela: fechamento_coorte_113
+    coluna: cpv_2025_constante
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  c113_resultado:
+    rotulo: "Resultado bruto simulado"
+    tabela: fechamento_coorte_113
+    coluna: resultado_bruto_simulado
+    unidade: BRL
+    base: simulada
+    agregacao: nenhuma
+  c113_margem:
+    rotulo: "Margem simulada"
+    tabela: fechamento_coorte_113
+    coluna: margem_percentual
+    unidade: fracao
+    base: simulada
+    agregacao: nenhuma
+
+  # ---------------- Área 2 · rankings
+  rk_valor:
+    rotulo: "Valor documental"
+    tabela: rankings_top10
+    coluna: valor_documental
+    unidade: BRL
+    base: documental
+    agregacao: nenhuma
+  rk_valor_fatia:
+    rotulo: "Valor documental"
+    descricao: Mesmo valor do ranking, somável só entre códigos de um mesmo recorte (fatia "Demais" da rosca)
+    tabela: rankings_top10
+    coluna: valor_documental
+    unidade: BRL
+    base: documental
+    agregacao: soma
+    exige_dimensao: [escopo_id, fluxo, familia, natureza, tipo, ano]
+  rk_part:
+    rotulo: "Participação no recorte"
+    tabela: rankings_top10
+    coluna: participacao_no_recorte_pp
+    unidade: pp
+    base: documental
+    agregacao: nenhuma
+    descricao: "Sobre a base documental do recorte; não é participação ABC"
+  rk_posicao:
+    rotulo: "Posição"
+    tabela: rankings_top10
+    coluna: posicao
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  rb_base:
+    rotulo: "Base do recorte"
+    tabela: rankings_bases
+    coluna: base_do_recorte
+    unidade: BRL
+    base: documental
+    agregacao: nenhuma
+  rb_top10:
+    rotulo: "Valor do Top 10"
+    tabela: rankings_bases
+    coluna: valor_top10
+    unidade: BRL
+    base: documental
+    agregacao: nenhuma
+  rb_sem_id:
+    rotulo: "Sem identificação (informado)"
+    tabela: rankings_bases
+    coluna: valor_sem_identificacao_informado
+    unidade: BRL
+    base: documental
+    agregacao: nenhuma
+  rb_nao_aplic:
+    rotulo: "Não aplicável"
+    tabela: rankings_bases
+    coluna: valor_nao_aplicavel
+    unidade: BRL
+    base: documental
+    agregacao: nenhuma
+  rb_conc:
+    rotulo: "Concentração do Top 10"
+    tabela: rankings_bases
+    coluna: concentracao_pp
+    unidade: pp
+    base: documental
+    agregacao: nenhuma
+  rb_itens:
+    rotulo: "Itens identificados"
+    tabela: rankings_bases
+    coluna: quantidade_itens_identificados
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+
+  # ---------------- Área 2 · curva ABC de NCM (valores de origem, sem recompor)
+  abc_valor:
+    rotulo: "Valor documental"
+    tabela: ncm_abc
+    coluna: valor_documental
+    unidade: BRL
+    base: documental
+    agregacao: nenhuma
+  abc_base_rec:
+    rotulo: "Base documental do recorte"
+    tabela: ncm_abc
+    coluna: base_do_recorte
+    unidade: BRL
+    base: documental
+    agregacao: nenhuma
+  abc_part:
+    rotulo: "Participação no recorte (base documental)"
+    tabela: ncm_abc
+    coluna: participacao_no_recorte_pp
+    unidade: pp
+    base: documental
+    agregacao: nenhuma
+    descricao: "Usa a base documental; não é participação ABC"
+  abc_base_abc:
+    rotulo: "Base ABC (NCM identificado)"
+    tabela: ncm_abc
+    coluna: base_abc_com_ncm_identificado
+    unidade: BRL
+    base: documental
+    agregacao: nenhuma
+    faixa_copiada: true
+    descricao: "Copiada do Excel por recorte"
+  abc_posicao:
+    rotulo: "Posição entre identificados"
+    tabela: ncm_abc
+    coluna: posicao_entre_identificados
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  abcc_grupos:
+    rotulo: "Grupos no Excel"
+    tabela: ncm_abc_cobertura
+    coluna: grupos_no_excel
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  abcc_linhas:
+    rotulo: "Linhas no Excel"
+    tabela: ncm_abc_cobertura
+    coluna: linhas_no_excel
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  abcc_class:
+    rotulo: "Linhas classificadas A/B/C"
+    tabela: ncm_abc_cobertura
+    coluna: linhas_classificadas_abc
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  abcc_grupos_abc:
+    rotulo: "Grupos com ABC"
+    tabela: ncm_abc_cobertura
+    coluna: grupos_com_abc
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  abcc_sem:
+    rotulo: "Grupos sem classificação"
+    tabela: ncm_abc_cobertura
+    coluna: grupos_sem_classificacao
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  abcc_div:
+    rotulo: "Grupos com bases divergentes"
+    tabela: ncm_abc_cobertura
+    coluna: grupos_com_bases_divergentes
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+
+  # ---------------- Área 2 · rotas e fretes
+  od_som:
+    rotulo: "Valor (base somável)"
+    tabela: origem_destino
+    coluna: valor_documental
+    unidade: BRL
+    base: somavel
+    agregacao: soma
+  od_doc:
+    rotulo: "Valor documental"
+    tabela: origem_destino
+    coluna: valor_documental
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  fc_docs:
+    rotulo: "CT-e únicos"
+    tabela: fretes_classificacao
+    coluna: documentos_chave_distinta
+    unidade: contagem
+    base: documental
+    agregacao: soma
+  fc_valor:
+    rotulo: "Valor do serviço (documental)"
+    tabela: fretes_classificacao
+    coluna: valor_servico_documental
+    unidade: BRL
+    base: documental
+    agregacao: soma
+    descricao: "Valor do serviço documental; não é custo atribuído à mercadoria nem crédito"
+  fcc_recorte:
+    rotulo: "CT-e no recorte"
+    tabela: fretes_classificacao_cobertura
+    coluna: documentos_recorte
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  fcc_comm:
+    rotulo: "Commodity confirmada"
+    tabela: fretes_classificacao_cobertura
+    coluna: documentos_commodity_confirmada
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  fcc_nao:
+    rotulo: "Não commodity confirmada"
+    tabela: fretes_classificacao_cobertura
+    coluna: documentos_nao_commodity_confirmada
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  fcc_ind:
+    rotulo: "Indeterminados"
+    tabela: fretes_classificacao_cobertura
+    coluna: documentos_indeterminados
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  fcc_m67:
+    rotulo: "Modelo 67"
+    tabela: fretes_classificacao_cobertura
+    coluna: documentos_modelo67
+    unidade: contagem
+    base: documental
+    agregacao: nenhuma
+  fd_docs:
+    rotulo: "Documentos (chave distinta)"
+    tabela: fretes_documentais
+    coluna: documentos_chave_distinta
+    unidade: contagem
+    base: documental
+    agregacao: soma
+  fd_valor:
+    rotulo: "Valor documental unívoco"
+    tabela: fretes_documentais
+    coluna: valor_documental_univoco
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  fd_ambiguo:
+    rotulo: "Documentos com valor ambíguo"
+    tabela: fretes_documentais
+    coluna: documentos_valor_ambiguo
+    unidade: contagem
+    base: documental
+    agregacao: soma

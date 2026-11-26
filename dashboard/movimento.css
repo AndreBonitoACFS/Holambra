@@ -1,0 +1,274 @@
+/* Camada de movimento da cópia moderna (injetada por tema-moderno.py).
+   Regras da skill web-motion: só transform/opacity, saída mais rápida que a entrada,
+   cascata de 40 ms com teto de 300 ms e versão reduzida para prefers-reduced-motion. */
+:root{
+  --dur-micro:120ms;--dur-ui:240ms;--dur-ui-exit:170ms;--dur-card:360ms;--dur-modal:320ms;--dur-modal-exit:220ms;
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.55,0,1,.45);--ease-in-out:cubic-bezier(.65,0,.35,1);
+  --sobe:8px;--sobe-modal:16px;--escala:.96;--aperta:.97
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--sobe:0px;--sobe-modal:0px;--escala:1;--aperta:1;--dur-card:200ms;--dur-modal:180ms;--dur-modal-exit:140ms}
+}
+
+/* 1 · Entrada da área: cabeçalhos sobem juntos, cards em cascata (--atraso vem do movimento.js) */
+@keyframes mv-entrar{from{opacity:0;transform:translateY(var(--sobe))}}
+.subtabs,.area-desc,.secao-head,.secao-nota{animation:mv-entrar var(--dur-ui) var(--ease-out) backwards}
+.card{animation:mv-entrar var(--dur-card) var(--ease-out) var(--atraso,0ms) backwards}
+
+/* 2 · KPIs em cascata e filete dourado que se desenha da esquerda */
+@keyframes mv-traco{from{transform:scaleX(0)}}
+.kpi{animation:mv-entrar var(--dur-ui) var(--ease-out) var(--atraso,0ms) backwards;transition:border-color var(--dur-micro) var(--ease-out)}
+.kpi::before{transform-origin:left center;animation:mv-traco 520ms var(--ease-out) calc(var(--atraso,0ms) + 120ms) backwards}
+.kpi::after{transition:opacity var(--dur-ui) var(--ease-out);opacity:.7}
+.kpi:hover{border-color:var(--borda-f)}
+.kpi:hover::after{opacity:1}
+.kpi-valor.contando{color:transparent}
+/* Odômetro: fonte, cor e espaçamento são copiados do valor pelo movimento.js */
+.kpi-contador{position:absolute;pointer-events:none;white-space:nowrap;line-height:1.2}
+.odo-digito{display:inline-block;height:1.2em;overflow:hidden;vertical-align:top;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.odo-fita{display:flex;flex-direction:column;line-height:1.2;
+  animation:mv-odo var(--dur-odo,1100ms) cubic-bezier(.16,1,.3,1) calc(var(--atraso,0ms) + var(--i,0ms)) both}
+.odo-fita>span{display:block;height:1.2em}
+@keyframes mv-odo{from{transform:translateY(0);filter:blur(1.5px)}70%{filter:blur(0)}to{transform:translateY(calc(-1.2em * (var(--d) + 10)))}}
+
+/* 3 · Marcador da área ativa que desliza no menu lateral */
+.nav-indicador{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:var(--raio-s);
+  background:linear-gradient(90deg,rgba(212,162,76,.16),rgba(212,162,76,.02));box-shadow:inset 2px 0 0 var(--gold);
+  transition:transform var(--dur-ui) var(--ease-in-out),height var(--dur-ui) var(--ease-in-out)}
+.nav-indicador.sem-transicao{transition:none}
+html.com-indicador .tabs button.ativo{background:transparent;box-shadow:none}
+.tabs button::before{transition:background-color var(--dur-ui) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out)}
+.tabs button.ativo::before{transform:scale(1.15)}
+
+/* 4 · Resposta ao passar o mouse e ao clicar */
+.tabs button,.subtabs button,.btn,.btn-claro,.btn-ghost,.trace summary,.campo select{
+  transition:color var(--dur-micro) var(--ease-out),background-color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out),box-shadow var(--dur-micro) var(--ease-out),transform var(--dur-micro) var(--ease-out),filter var(--dur-micro) var(--ease-out)}
+.tabs button:active,.subtabs button:active,.btn:active,.btn-claro:active,.btn-ghost:active:not(:disabled),.trace summary:active{transform:scale(var(--aperta))}
+.btn:hover{box-shadow:0 8px 20px -8px rgba(212,162,76,.9)}
+.campo select:focus{border-color:rgba(212,162,76,.55)}
+.card{transition:border-color var(--dur-ui) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out)}
+.card:hover{box-shadow:var(--brilho),var(--sombra),0 0 0 1px rgba(212,162,76,.08)}
+
+/* 5 · Popover ⓘ e Dicionário: entrada com fade e leve zoom, saída mais curta */
+@keyframes mv-pop{from{opacity:0;transform:translateY(-4px) scale(var(--escala))}}
+.trace[open] .trace-body{transform-origin:top right;animation:mv-pop var(--dur-ui) var(--ease-out)}
+dialog{opacity:0;transform:translateY(var(--sobe-modal)) scale(var(--escala));
+  transition:opacity var(--dur-modal-exit) var(--ease-in),transform var(--dur-modal-exit) var(--ease-in),overlay var(--dur-modal-exit) allow-discrete,display var(--dur-modal-exit) allow-discrete}
+dialog[open]{opacity:1;transform:none;transition:opacity var(--dur-modal) var(--ease-out),transform var(--dur-modal) var(--ease-out),overlay var(--dur-modal) allow-discrete,display var(--dur-modal) allow-discrete}
+@starting-style{dialog[open]{opacity:0;transform:translateY(var(--sobe-modal)) scale(var(--escala))}}
+dialog::backdrop{opacity:0;transition:opacity var(--dur-modal-exit) var(--ease-in),overlay var(--dur-modal-exit) allow-discrete,display var(--dur-modal-exit) allow-discrete}
+dialog[open]::backdrop{opacity:1;transition:opacity var(--dur-modal) var(--ease-out),overlay var(--dur-modal) allow-discrete,display var(--dur-modal) allow-discrete}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+
+/* 6 · Esqueleto no carregamento (só aparece se a espera passar de 300 ms) */
+@keyframes mv-surgir{to{opacity:1}}
+@keyframes mv-brilho{from{background-position:150% 0}to{background-position:-50% 0}}
+#app>.boot{grid-column:1/-1;margin:0;min-height:100vh;display:grid;grid-template-rows:110px 1fr;gap:16px;
+  padding:28px 36px 28px calc(var(--lado) + 36px);font-size:0;color:transparent;opacity:0;animation:mv-surgir 200ms var(--ease-out) 300ms forwards;
+  background:linear-gradient(90deg,#0D1628 var(--lado),transparent var(--lado))}
+#app>.boot::before,#app>.boot::after{content:"";border-radius:var(--raio);border:1px solid var(--borda);
+  background:linear-gradient(100deg,rgba(255,255,255,.025) 30%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.025) 70%) 0 0/200% 100%}
+@media (prefers-reduced-motion:no-preference){#app>.boot::before,#app>.boot::after{animation:mv-brilho 1.4s linear infinite}}
+@media (max-width:1000px){#app>.boot{padding:16px;background:none}}
+
+/* 7 · Movimento reduzido: sobra só o fade curto; nada de deslocamento, zoom ou laço */
+@media (prefers-reduced-motion:reduce){
+  .kpi::before{animation:none}
+  .tabs button.ativo::before{transform:none}
+}
+/* ===== Transições cinemáticas ===== */
+/* Troca de área/subaba: a área antiga sai na direção do menu; a nova entra pela cascata dos cards.
+   O título da primeira seção se transforma no novo (morph do View Transitions). */
+@keyframes vt-sai-cima{to{opacity:0;transform:translateY(-28px)}}
+@keyframes vt-sai-baixo{to{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:no-preference){
+  #area{view-transition-name:area}
+  #area>.secao:first-of-type .secao-head h2{view-transition-name:titulo-area;width:fit-content}
+  .subtabs{view-transition-name:subabas}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  ::view-transition-group(area){animation:none}
+  ::view-transition-old(area){animation:vt-sai-cima 200ms var(--ease-in) both}
+  html[data-vt=volta]::view-transition-old(area){animation-name:vt-sai-baixo}
+  ::view-transition-new(area){animation:none}
+  ::view-transition-group(titulo-area){animation-duration:420ms;animation-timing-function:var(--ease-in-out)}
+  ::view-transition-old(titulo-area),::view-transition-new(titulo-area){animation-duration:420ms;height:100%;object-fit:none;object-position:left center}
+  ::view-transition-group(subabas){animation-duration:0s}
+}
+html[data-vt] #area>.secao:first-of-type .secao-head{animation:none}
+.subtabs.sem-entrada{animation:none}
+
+/* Cards abaixo da dobra esperam a rolagem (só quando o JS e o IntersectionObserver estão ativos) */
+.card.aguarda,.card.aguarda .kpi,.card.aguarda .kpi::before{animation:none}
+.card.aguarda{opacity:0;transform:translateY(calc(var(--sobe) * 2))}
+.card.aguarda .kpi-valor{visibility:hidden}
+
+/* ===== Navegação avançada ===== */
+/* Índice das seções da área, abaixo do menu lateral, com scroll-spy */
+.secao{scroll-margin-top:24px}
+.secao-head h2:focus{outline:none}
+.indice{margin-top:22px;padding-top:16px;border-top:1px solid var(--borda)}
+.indice p{margin:0 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5E6B82}
+.indice ol{list-style:none;margin:0;padding:0 0 0 12px;max-height:max(120px,calc(100vh - 640px));overflow:auto;position:relative}
+.indice ol::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:1px;background:var(--borda-f)}
+.indice button{position:relative;display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:6px 8px 6px 20px;border-radius:8px;
+  font-size:12.5px;line-height:1.35;color:#6B7890;transition:color var(--dur-micro) var(--ease-out),background-color var(--dur-micro) var(--ease-out)}
+.indice button::before{content:"";position:absolute;left:1px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#0D1628;border:1px solid #3A465E;
+  transition:background-color var(--dur-ui) var(--ease-out),border-color var(--dur-ui) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out)}
+.indice button:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.indice button.ativo{color:#fff}
+.indice button.ativo::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px var(--gold);transform:scale(1.15)}
+@media (max-width:1000px){.indice{display:none}}
+
+/* Barra de progresso da rolagem */
+.progresso{position:fixed;z-index:60;top:0;left:var(--lado);right:0;height:2px;pointer-events:none;transform-origin:left center;transform:scaleX(0);
+  background:linear-gradient(90deg,#B8832F,#E9C27A 60%,#FFF1CF);box-shadow:0 0 10px rgba(212,162,76,.6)}
+@media (max-width:1000px){.progresso{left:0}}
+
+/* Botão "Ir para…" na barra lateral */
+.btn-paleta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted)}
+.btn-paleta:hover{color:var(--ink)}
+kbd{font:600 10.5px/1 "Cascadia Mono",Consolas,ui-monospace,monospace;padding:3px 6px;border-radius:5px;color:#9AA7BD;background:rgba(255,255,255,.05);border:1px solid var(--borda-f);border-bottom-width:2px}
+
+/* Paleta de comandos (Ctrl+K) */
+dialog.paleta{width:min(640px,92vw);max-width:none;margin:12vh auto auto;padding:0;overflow:hidden;background:rgba(17,26,44,.96);backdrop-filter:blur(14px)}
+.paleta-busca{display:flex;align-items:center;gap:10px;padding:14px 16px 14px 44px;border-bottom:1px solid var(--borda);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23D4A24C' stroke-width='1.8'%3E%3Ccircle cx='7' cy='7' r='5.2'/%3E%3Cpath d='M11 11l3.5 3.5'/%3E%3C/svg%3E") no-repeat 16px center}
+.paleta-busca input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-family:inherit;font-size:15px;font-weight:500;line-height:1.4}
+.paleta-busca input::placeholder{color:#5E6B82}
+.paleta-busca input::-webkit-search-cancel-button{display:none}
+#paleta-lista{list-style:none;margin:0;padding:6px;max-height:min(420px,60vh);overflow:auto}
+#paleta-lista li{display:grid;grid-template-columns:62px 1fr;grid-template-areas:"tipo titulo" "tipo contexto";column-gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;scroll-margin:6px}
+#paleta-lista li[aria-selected=true]{background:linear-gradient(90deg,rgba(212,162,76,.16),rgba(212,162,76,.03));box-shadow:inset 2px 0 0 var(--gold)}
+.paleta-tipo{grid-area:tipo;justify-self:start;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:5px;color:#9AA7BD;background:rgba(255,255,255,.05)}
+li[data-tipo="Área"] .paleta-tipo{color:var(--gold2);background:rgba(212,162,76,.12)}
+li[data-tipo="Subaba"] .paleta-tipo{color:#9CC7F3;background:rgba(76,155,232,.12)}
+li[data-tipo="Ação"] .paleta-tipo{color:#7FD8C9;background:rgba(20,168,154,.12)}
+.paleta-titulo{grid-area:titulo;color:var(--ink);font-size:13.5px;font-weight:500}
+.paleta-contexto{grid-area:contexto;color:#6B7890;font-size:11.5px}
+.paleta-contexto:empty{display:none}
+#paleta-lista li[aria-selected=true] .paleta-titulo{color:#fff}
+#paleta-lista .paleta-vazio{display:block;cursor:default;color:var(--muted);text-align:center;padding:22px}
+dialog.paleta footer{display:flex;gap:16px;padding:9px 16px;border-top:1px solid var(--borda);font-size:11px;color:#5E6B82;background:transparent;grid-column:auto;grid-row:auto}
+@starting-style{dialog.paleta[open]{opacity:0;transform:translateY(-8px) scale(var(--escala))}}
+
+/* ===== Luz e profundidade ===== */
+/* Aurora: duas camadas de luz navy, dourada e verde-água que derivam devagar atrás de tudo.
+   O fundo do body sai para a aurora aparecer (o html continua com a cor base). */
+body{background:transparent}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora::before,.aurora::after{content:"";position:absolute;inset:-25%;will-change:transform}
+.aurora::before{background:radial-gradient(38% 30% at 78% 12%,rgba(76,155,232,.16),transparent 70%),radial-gradient(30% 26% at 22% 8%,rgba(212,162,76,.10),transparent 70%);
+  animation:mv-aurora-a 46s var(--ease-in-out) infinite alternate}
+.aurora::after{background:radial-gradient(34% 28% at 62% 88%,rgba(20,168,154,.07),transparent 70%),radial-gradient(28% 24% at 12% 70%,rgba(155,123,224,.06),transparent 70%);
+  animation:mv-aurora-b 62s var(--ease-in-out) infinite alternate}
+@keyframes mv-aurora-a{to{transform:translate3d(-6%,5%,0) rotate(7deg) scale(1.08)}}
+@keyframes mv-aurora-b{to{transform:translate3d(7%,-6%,0) rotate(-9deg) scale(1.12)}}
+
+/* Holofote no card sob o cursor: um brilho suave no corpo e a borda que acende perto do mouse */
+.card{position:relative}
+.card::before,.card::after{content:"";position:absolute;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity var(--dur-ui) var(--ease-out)}
+.card::before{inset:0;background:radial-gradient(480px circle at var(--mx,50%) var(--my,0px),rgba(212,162,76,.11),rgba(76,155,232,.04) 35%,transparent 60%)}
+.card::after{inset:-1px;padding:1px;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0px),rgba(248,215,150,1),rgba(212,162,76,.35) 40%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card.luz::before,.card.luz::after{opacity:1}
+
+/* Profundidade: o card sob o cursor sobe 2 px e ganha sombra mais longa */
+.card{transition:border-color var(--dur-ui) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out)}
+.card:hover{transform:translateY(-2px);box-shadow:var(--brilho),0 22px 44px -18px rgba(0,0,0,.75),0 0 0 1px rgba(212,162,76,.08)}
+.card:hover,.card:focus-within,.card:has(.trace[open]){z-index:2}
+
+/* Card em foco pelo teclado: borda com gradiente dourado girando */
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes mv-giro{to{--giro:360deg}}
+.card:has(:focus-visible)::after{opacity:1;
+  background:conic-gradient(from var(--giro),transparent 0 20%,rgba(240,205,140,.95) 32%,rgba(212,162,76,.3) 44%,transparent 56% 72%,rgba(76,155,232,.55) 86%,transparent);
+  animation:mv-giro 3.2s linear infinite}
+
+/* ===== KPIs e gráficos premium ===== */
+/* Gráfico entra varrendo da esquerda, logo depois do card (mesmo --atraso da cascata) */
+@keyframes mv-varrer{from{clip-path:inset(0 100% 0 0);opacity:.2}}
+.card .chart{animation:mv-varrer 760ms var(--ease-out) calc(var(--atraso,0ms) + 140ms) backwards}
+.card.aguarda .chart{animation:none}
+
+/* Tooltip do ECharts no tema: vidro escuro e borda dourada (o ECharts escreve o estilo inline) */
+.chart div[style*="z-index: 9999999"]{background:rgba(13,21,38,.86)!important;border:1px solid rgba(212,162,76,.35)!important;border-radius:12px!important;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)!important;backdrop-filter:blur(10px) saturate(1.3);
+  color:#C9D3E3!important;font-family:inherit!important;font-size:12px!important;padding:10px 12px!important}
+.chart div[style*="z-index: 9999999"] *{color:inherit!important;font-family:inherit!important;font-size:12.5px!important}
+.chart div[style*="z-index: 9999999"]>div>div>div:first-child:not(:has(span)),
+.chart div[style*="z-index: 9999999"] [style*="font-weight:900"],.chart div[style*="z-index: 9999999"] [style*="font-weight: 900"]{color:#fff!important}
+
+@media (prefers-reduced-motion:reduce){
+  .aurora::before,.aurora::after,.card .chart,.card:has(:focus-visible)::after{animation:none}
+  .card:hover{transform:none}
+}
+
+@media print{
+  .card,.kpi,.kpi::before,.subtabs,.area-desc,.secao-head,.secao-nota,.card .chart{animation:none}
+  .kpi-contador,.nav-indicador,.progresso,.indice,dialog.paleta,.aurora,.card::before,.card::after{display:none}
+  .kpi-valor.contando{color:#111}
+  .card.aguarda{opacity:1;transform:none}
+  .card.aguarda .kpi-valor{visibility:visible}
+}
+
+/* ===== Guia de filtro: quadro que pede seleção → barra de filtros → volta ao quadro ===== */
+.selecione-ir{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:2px 0 10px}
+.btn-selecione-ir{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+  color:#1A1204;background:var(--ouro-g,var(--gold));border:0;box-shadow:0 6px 16px -8px rgba(212,162,76,.8);transition:transform var(--dur-micro) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out)}
+.btn-selecione-ir:hover{transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(212,162,76,.95)}
+.btn-selecione-ir:focus-visible{outline:2px solid var(--gold2,var(--gold));outline-offset:2px}
+.btn-selecione-ir span:first-child{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes mv-quica{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .btn-selecione-ir span:first-child{animation:mv-quica 1.6s var(--ease-in-out) infinite}
+}
+
+/* Campo destacado: os demais esmaecem por um instante e o alvo pulsa um anel dourado */
+.filters .campo{transition:opacity var(--dur-ui) var(--ease-out)}
+.filters.guiando .campo:not(.campo-alvo){opacity:.35}
+.campo.campo-alvo{position:relative;border-radius:var(--raio-s,10px)}
+.campo.campo-alvo select{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(212,162,76,.35)}
+.campo.campo-alvo>span:first-child{color:var(--gold)}
+@keyframes mv-anel{0%{box-shadow:0 0 0 0 rgba(212,162,76,.75)}100%{box-shadow:0 0 0 16px rgba(212,162,76,0)}}
+@keyframes mv-aproxima{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+.campo.campo-alvo select{animation:mv-anel 900ms var(--ease-out) 3,mv-aproxima 520ms var(--ease-out)}
+.campo-dica{position:absolute;left:0;top:calc(100% + 6px);z-index:5;max-width:280px;padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:600;line-height:1.35;
+  color:#1A1204;background:var(--gold);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);pointer-events:none;text-transform:none;letter-spacing:normal;animation:mv-dica 360ms var(--ease-out) backwards}
+.campo-dica::before{content:"";position:absolute;left:18px;top:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.campo-dica::first-letter{text-transform:uppercase}
+@keyframes mv-dica{from{opacity:0;transform:translateY(-6px)}}
+
+/* Botão flutuante de volta ao quadro */
+.guia-volta{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;align-items:stretch;border-radius:14px;overflow:hidden;
+  background:rgba(13,21,38,.92);border:1px solid rgba(212,162,76,.45);backdrop-filter:blur(10px);box-shadow:0 18px 40px -14px rgba(0,0,0,.8);
+  opacity:0;transform:translateY(14px) scale(.97);transition:opacity var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out)}
+.guia-volta.visivel{opacity:1;transform:none}
+.guia-volta[hidden]{display:none}
+.guia-volta button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer}
+.guia-volta-ir{display:flex;align-items:center;gap:10px;padding:10px 14px;text-align:left;max-width:min(360px,calc(100vw - 96px))}
+.guia-volta-ir:hover{background:rgba(212,162,76,.10)}
+.guia-volta-seta{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;color:#1A1204;background:var(--ouro-g,var(--gold));font-weight:700}
+.guia-volta-txt{display:grid;min-width:0}
+.guia-volta-txt strong{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guia-volta-txt small{font-size:11px;color:#34D399}
+.guia-volta.pendente .guia-volta-txt small{color:var(--gold2,var(--gold))}
+.guia-volta-fechar{padding:0 12px;border-left:1px solid var(--borda,rgba(148,163,184,.12))!important;color:var(--muted)!important}
+.guia-volta-fechar:hover{color:var(--ink)!important}
+.guia-volta button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes mv-seta{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+  .guia-volta.visivel .guia-volta-seta{animation:mv-seta 1.4s var(--ease-in-out) infinite}
+}
+@media (max-width:640px){.guia-volta{right:16px;left:16px;bottom:16px}.guia-volta-ir{flex:1;max-width:none}}
+
+/* Quadro de destino: borda dourada que acende e apaga */
+@keyframes mv-destaque{0%,60%{box-shadow:0 0 0 2px var(--gold),0 0 32px -6px rgba(212,162,76,.7)}100%{box-shadow:0 0 0 0 transparent}}
+.card.card-destaque{animation:mv-destaque 2.4s var(--ease-out)}
+
+@media (prefers-reduced-motion:reduce){
+  .campo.campo-alvo select,.campo-dica,.card.card-destaque{animation:none}
+  .card.card-destaque{box-shadow:0 0 0 2px var(--gold)}
+  .guia-volta{transition:none}
+}
+@media print{.selecione-ir,.guia-volta,.campo-dica{display:none}}

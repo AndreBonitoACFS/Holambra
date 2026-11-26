@@ -1,0 +1,2835 @@
+{
+  "ocultar_filtros_fixos": true,
+  "filtros": [
+    {
+      "id": "escopo",
+      "rotulo": "Empresa",
+      "coluna": "escopo_id",
+      "padrao": "Consolidado"
+    },
+    {
+      "id": "fluxo",
+      "rotulo": "Tipo de operação",
+      "coluna": "fluxo",
+      "padrao": "Saída"
+    },
+    {
+      "id": "familia",
+      "rotulo": "Família/natureza",
+      "coluna": "familia",
+      "padrao": "Todas"
+    },
+    {
+      "id": "ano",
+      "rotulo": "Ano projetado",
+      "coluna": "ano",
+      "padrao": "2027"
+    },
+    {
+      "id": "opcao",
+      "rotulo": "Opção da cooperativa",
+      "coluna": "opcao",
+      "padrao": "SEM"
+    },
+    {
+      "id": "politica",
+      "rotulo": "Política de preço",
+      "coluna": "politica",
+      "padrao": "Total preservado"
+    },
+    {
+      "id": "eixo",
+      "rotulo": "Bases de ICMS e ISS",
+      "coluna": "eixo_base",
+      "padrao": "Fora das duas bases"
+    },
+    {
+      "id": "familia_rk",
+      "rotulo": "Família (rankings e ABC)",
+      "coluna": "familia",
+      "padrao": "Mercadorias",
+      "depende_de": [
+        "escopo",
+        "fluxo"
+      ]
+    },
+    {
+      "id": "natureza",
+      "rotulo": "Classificação da operação",
+      "coluna": "natureza",
+      "padrao": "Vendas candidatas",
+      "depende_de": [
+        "escopo",
+        "fluxo",
+        "familia_rk"
+      ]
+    },
+    {
+      "id": "classe",
+      "rotulo": "Classe da carga",
+      "coluna": "classificacao_carga",
+      "padrao": "COMMODITY_CONFIRMADA"
+    }
+  ],
+  "dimensoes": {
+    "escopo_id": {
+      "rotulo": "Estabelecimento",
+      "total_member": "Consolidado",
+      "rotulos": {
+        "Consolidado": "Cooperativa consolidada"
+      },
+      "rotulos_tabela": {
+        "tabela": "escopos",
+        "chave": "escopo_id",
+        "rotulo": "unidade_nome",
+        "ordem": "ordem"
+      }
+    },
+    "fluxo": {
+      "rotulo": "Fluxo",
+      "ordem": [
+        "Entrada",
+        "Saída"
+      ],
+      "cores": {
+        "Entrada": "entrada",
+        "Saída": "saida"
+      }
+    },
+    "familia": {
+      "rotulo": "Família/natureza",
+      "total_member": "Todas",
+      "ordem": [
+        "Todas",
+        "Mercadorias",
+        "Serviços",
+        "Energia e comunicação",
+        "Fretes 57 e 67",
+        "Demais operações"
+      ]
+    },
+    "ano": {
+      "rotulo": "Ano"
+    },
+    "opcao": {
+      "rotulo": "Opção",
+      "ordem": [
+        "SEM",
+        "COM"
+      ],
+      "rotulos": {
+        "SEM": "Sem opção",
+        "COM": "Com opção"
+      }
+    },
+    "politica": {
+      "rotulo": "Política de preço",
+      "ordem": [
+        "Total preservado",
+        "IBS e CBS por fora"
+      ]
+    },
+    "eixo_base": {
+      "rotulo": "Bases de ICMS e ISS",
+      "ordem": [
+        "Fora das duas bases",
+        "Dentro só do ICMS",
+        "Dentro só do ISS",
+        "Dentro das duas bases"
+      ]
+    },
+    "base": {
+      "rotulo": "Base",
+      "rotulos": {
+        "somavel": "Somável",
+        "documental": "Documental"
+      }
+    },
+    "grandeza": {
+      "rotulo": "Grandeza"
+    },
+    "unidade": {
+      "rotulo": "Unidade",
+      "rotulos": {
+        "BRL": "R$",
+        "fracao": "%"
+      }
+    },
+    "estado": {
+      "rotulo": "Situação"
+    },
+    "fonte_id": {
+      "rotulo": "Fonte"
+    },
+    "indicador": {
+      "rotulo": "Indicador",
+      "ordem": [
+        "subtotal_declarado",
+        "icms_a_recolher_declarado",
+        "icms_debitos_especiais",
+        "pis_a_recolher_declarado",
+        "cofins_a_recolher_declarado",
+        "difal_e310_sp_a_recolher",
+        "fcp_e310_sp_a_recolher",
+        "difal_entradas_ja_no_e110",
+        "icms_st_e210_a_recolher",
+        "ipi_e520_a_recolher",
+        "iss_proprio_reconhecido_ecd",
+        "iss_apuracao_validada",
+        "iss_pagamento_conciliado",
+        "receita_referencia_ecd",
+        "receita_referencia_0111",
+        "receita_referencia_hipotese_ecd",
+        "receita_conciliada",
+        "integral",
+        "percentual_integral"
+      ],
+      "rotulos": {
+        "subtotal_declarado": "Subtotal declarado",
+        "icms_a_recolher_declarado": "ICMS a recolher declarado",
+        "icms_debitos_especiais": "ICMS · débitos especiais",
+        "pis_a_recolher_declarado": "PIS a recolher declarado",
+        "cofins_a_recolher_declarado": "Cofins a recolher declarado",
+        "difal_e310_sp_a_recolher": "DIFAL a recolher (E310 · SP)",
+        "fcp_e310_sp_a_recolher": "FCP a recolher (E310 · SP)",
+        "difal_entradas_ja_no_e110": "DIFAL de entradas (já no E110)",
+        "icms_st_e210_a_recolher": "ICMS-ST a recolher (E210)",
+        "ipi_e520_a_recolher": "IPI a recolher (E520)",
+        "iss_proprio_reconhecido_ecd": "ISS próprio reconhecido (ECD)",
+        "iss_apuracao_validada": "ISS · apuração validada",
+        "iss_pagamento_conciliado": "ISS · pagamento conciliado",
+        "receita_referencia_ecd": "Receita de referência (ECD)",
+        "receita_referencia_0111": "Receita de referência (0111)",
+        "receita_referencia_hipotese_ecd": "Receita de referência (hipótese ECD)",
+        "receita_conciliada": "Receita conciliada",
+        "integral": "Carga integral",
+        "percentual_integral": "Carga integral (%)"
+      },
+      "checar_rotulos": true
+    },
+    "tipo": {
+      "rotulo": "Tipo de ranking",
+      "rotulos": {
+        "cfop": "CFOP",
+        "ncm": "NCM",
+        "participante": "Participante"
+      }
+    },
+    "natureza": {
+      "rotulo": "Natureza"
+    },
+    "codigo": {
+      "rotulo": "Código"
+    },
+    "descricao": {
+      "rotulo": "Descrição"
+    },
+    "linha_excel": {
+      "rotulo": "Linha no Excel"
+    },
+    "ncm": {
+      "rotulo": "NCM"
+    },
+    "faixa_ranking": {
+      "rotulo": "Faixa do ranking"
+    },
+    "faixa_abc": {
+      "rotulo": "Faixa ABC",
+      "ordem": [
+        "A",
+        "B",
+        "C",
+        "Sem classificação ABC"
+      ]
+    },
+    "estado_grupo": {
+      "rotulo": "Estado do grupo"
+    },
+    "uf_origem": {
+      "rotulo": "Origem",
+      "rotulos": {
+        "NI": "UF não identificada"
+      }
+    },
+    "uf_destino": {
+      "rotulo": "Destino",
+      "rotulos": {
+        "NI": "UF não identificada"
+      }
+    },
+    "classificacao_carga": {
+      "rotulo": "Classe da carga",
+      "ordem": [
+        "COMMODITY_CONFIRMADA",
+        "NAO_COMMODITY_CONFIRMADA",
+        "INDETERMINADA",
+        "MODELO67_UNIVERSO_PROPRIO"
+      ],
+      "rotulos": {
+        "COMMODITY_CONFIRMADA": "Commodity confirmada",
+        "NAO_COMMODITY_CONFIRMADA": "Não commodity confirmada",
+        "INDETERMINADA": "Indeterminada",
+        "MODELO67_UNIVERSO_PROPRIO": "Modelo 67 (universo próprio)"
+      },
+      "checar_rotulos": true
+    },
+    "modelo": {
+      "rotulo": "Modelo",
+      "rotulos": {
+        "57": "CT-e (57)",
+        "67": "CT-e OS (67)"
+      }
+    },
+    "origem_classificacao": {
+      "rotulo": "Origem da classificação",
+      "rotulos": {
+        "MATRIZ": "Matriz (leitura dirigida)",
+        "GATE": "Gate",
+        "MATRIZ_E_GATE_SEM_SOBREPOSICAO": "Matriz e gate, sem sobreposição"
+      }
+    },
+    "estado_commodity": {
+      "rotulo": "Estado de commodity"
+    },
+    "ato": {
+      "rotulo": "Ato"
+    },
+    "estado_receita_historica": {
+      "rotulo": "Receita histórica"
+    },
+    "coorte_id": {
+      "rotulo": "Coorte"
+    },
+    "aproveitamento_fracao": {
+      "rotulo": "Aproveitamento dos créditos",
+      "ordem": [
+        "0",
+        "0.5",
+        "1"
+      ],
+      "rotulos": {
+        "0": "0% do crédito potencial",
+        "0.5": "50% do crédito potencial",
+        "1": "100% do crédito potencial"
+      }
+    },
+    "tipo_item": {
+      "rotulo": "Tipo de item",
+      "ordem": [
+        "Produto",
+        "Serviço",
+        "F100 sem código"
+      ]
+    },
+    "codigo_fiscal": {
+      "rotulo": "Código fiscal",
+      "rotulos": {
+        "": "(sem código)"
+      }
+    }
+  },
+  "areas": [
+    {
+      "id": "atual",
+      "titulo": "Cenário Atual · 2025",
+      "descricao": "Operações de 2025 por empresa, tipo de operação e classificação. Mesma ordem de quadros da referência Nassau; quadros sem dado na fonte da Holambra aparecem com o motivo.",
+      "secoes": [
+        {
+          "id": "a-kpis",
+          "titulo": "Indicadores do período",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n-k-ent-valor",
+              "tipo": "KPICard",
+              "titulo": "Valor total de entradas",
+              "tabela": "historico",
+              "metricas": [
+                "h_valor_som"
+              ],
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel",
+                "fluxo": "Entrada"
+              },
+              "responds_to": [
+                "escopo",
+                "familia"
+              ],
+              "largura": "terco"
+            },
+            {
+              "id": "n-k-sai-valor",
+              "tipo": "KPICard",
+              "titulo": "Valor total de saídas",
+              "tabela": "historico",
+              "metricas": [
+                "h_valor_som"
+              ],
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel",
+                "fluxo": "Saída"
+              },
+              "responds_to": [
+                "escopo",
+                "familia"
+              ],
+              "largura": "terco"
+            },
+            {
+              "id": "n-k-margem",
+              "tipo": "Aviso",
+              "titulo": "Margem bruta de saídas",
+              "situacao": "pendente",
+              "motivo": "Soma entrada com saída (regra R4). Aguarda fórmula aprovada (P-06) antes de exibir número.",
+              "largura": "terco"
+            },
+            {
+              "id": "n-k-ent-trib",
+              "tipo": "KPICard",
+              "titulo": "Tributos destacados nas entradas",
+              "tabela": "historico",
+              "metricas": [
+                "h_icms",
+                "h_st",
+                "h_iss",
+                "h_pis",
+                "h_cofins",
+                "h_ipi"
+              ],
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel",
+                "fluxo": "Entrada"
+              },
+              "responds_to": [
+                "escopo",
+                "familia"
+              ],
+              "largura": "terco"
+            },
+            {
+              "id": "n-k-sai-trib",
+              "tipo": "KPICard",
+              "titulo": "Tributos destacados nas saídas",
+              "tabela": "historico",
+              "metricas": [
+                "h_icms",
+                "h_st",
+                "h_iss",
+                "h_pis",
+                "h_cofins",
+                "h_ipi"
+              ],
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel",
+                "fluxo": "Saída"
+              },
+              "responds_to": [
+                "escopo",
+                "familia"
+              ],
+              "largura": "terco"
+            },
+            {
+              "id": "n-k-carga-bruta",
+              "tipo": "Aviso",
+              "titulo": "Carga tributária efetiva bruta",
+              "situacao": "pendente",
+              "motivo": "Soma entrada com saída (regra R4). Aguarda fórmula aprovada (P-06) antes de exibir número.",
+              "largura": "terco"
+            },
+            {
+              "id": "n-k-ent-liq",
+              "tipo": "Aviso",
+              "titulo": "Valor líquido de entradas",
+              "situacao": "pendente",
+              "motivo": "A soma dos tributos destacados trataria como zero os campos vazios de ICMS-ST, ISS e IPI (vazio ≠ zero). Aguarda confirmação de como compor o total.",
+              "largura": "terco"
+            },
+            {
+              "id": "n-k-sai-liq",
+              "tipo": "Aviso",
+              "titulo": "Valor líquido de saídas",
+              "situacao": "pendente",
+              "motivo": "A soma dos tributos destacados trataria como zero os campos vazios de ICMS-ST, ISS e IPI (vazio ≠ zero). Aguarda confirmação de como compor o total.",
+              "largura": "terco"
+            },
+            {
+              "id": "n-k-carga-liq",
+              "tipo": "Aviso",
+              "titulo": "Carga tributária efetiva líquida",
+              "situacao": "pendente",
+              "motivo": "Soma entrada com saída (regra R4). Aguarda fórmula aprovada (P-06) antes de exibir número.",
+              "largura": "terco"
+            }
+          ],
+          "nota": "Base somável. Entradas e saídas ficam em cartões separados e nunca se somam."
+        },
+        {
+          "id": "a-beneficios",
+          "titulo": "Benefícios fiscais · 2025",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n-ben-kpi",
+              "tipo": "KPICard",
+              "titulo": "Base excluída e efeito calculado",
+              "tabela": "beneficios_cnpj",
+              "metricas": [
+                "b_base",
+                "b_pis",
+                "b_cofins",
+                "b_piscofins"
+              ],
+              "estado_col": "estado",
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "inteira"
+            },
+            {
+              "id": "n-ben-kpi-vinculo",
+              "tipo": "KPICard",
+              "titulo": "Vínculo cadastral da base excluída",
+              "tabela": "beneficios_cnpj",
+              "metricas": [
+                "b_base_cadastro",
+                "b_base_comprovar",
+                "b_itens"
+              ],
+              "notas": {
+                "b_base_comprovar": "Sem participante no cadastro; vínculo a comprovar"
+              },
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "metade"
+            },
+            {
+              "id": "n-ben-kpi-icms",
+              "tipo": "KPICard",
+              "titulo": "ICMS: crédito presumido e alerta",
+              "tabela": "beneficios_cnpj",
+              "metricas": [
+                "b_icms_presumido",
+                "b_sp020799"
+              ],
+              "notas": {
+                "b_sp020799": "Alerta preservado; não entra no efeito",
+                "b_icms_presumido": "Identificado nos livros"
+              },
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "metade"
+            },
+            {
+              "id": "n-ben-cnpj-tab",
+              "tipo": "DataTable",
+              "titulo": "Por estabelecimento e consolidado",
+              "tabela": "beneficios_cnpj",
+              "chaves": [
+                "escopo_id"
+              ],
+              "incluir_total": true,
+              "metricas": [
+                "b_itens",
+                "b_base",
+                "b_pis",
+                "b_cofins",
+                "b_piscofins",
+                "b_icms_presumido",
+                "b_sp020799",
+                "b_base_cadastro",
+                "b_base_comprovar"
+              ],
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [],
+              "largura": "inteira",
+              "rodape": "Total = linha Consolidado da fonte (11 livros), nunca a soma das unidades."
+            },
+            {
+              "id": "n-ben-tipo",
+              "tipo": "Bar",
+              "titulo": "Efeito em PIS + Cofins por tipo de item",
+              "tabela": "beneficios_codigo",
+              "x": "tipo_item",
+              "metricas": [
+                "bc_piscofins"
+              ],
+              "ordenar": "dimensao",
+              "somar_sobre": [
+                "codigo_fiscal"
+              ],
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "inteira",
+              "vazio": "O detalhe por código é por CNPJ: a fonte não tem linha de consolidado.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "fora": [
+                    "Consolidado"
+                  ],
+                  "texto": "uma unidade (Matriz ou filial), não a cooperativa consolidada"
+                }
+              ]
+            },
+            {
+              "id": "n-ben-cod-tab",
+              "tipo": "DataTable",
+              "titulo": "Benefício por código e tipo",
+              "tabela": "beneficios_codigo",
+              "chaves": [
+                "codigo_fiscal",
+                "tipo_item"
+              ],
+              "atributos": [
+                "descricao"
+              ],
+              "metricas": [
+                "bc_piscofins",
+                "bc_pis",
+                "bc_cofins",
+                "bc_base",
+                "bc_itens"
+              ],
+              "ordenar": "desc",
+              "fixo": {
+                "ano": "2025"
+              },
+              "busca": true,
+              "soma_exibidas": true,
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "inteira",
+              "vazio": "O detalhe por código é por CNPJ: a fonte não tem linha de consolidado.",
+              "rodape": "A soma das linhas exibidas acompanha a busca; sem busca, fecha com o efeito do CNPJ.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "fora": [
+                    "Consolidado"
+                  ],
+                  "texto": "uma unidade (Matriz ou filial), não a cooperativa consolidada"
+                }
+              ]
+            }
+          ],
+          "nota": "Livros de Benefícios Fiscais 2025 auditados: base excluída declarada e efeito calculado em PIS e Cofins. Crédito presumido de ICMS identificado: zero. O SP020799 fica em alerta, fora do efeito. O detalhe por código é por CNPJ (chave CNPJ + código + tipo); o F100 sem código fica em linha própria."
+        },
+        {
+          "id": "a1",
+          "titulo": "A1 · Valor das operações",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n-a1-familia",
+              "tipo": "Bar",
+              "titulo": "Valor das operações por família · entrada × saída",
+              "tabela": "historico",
+              "x": "familia",
+              "series": "fluxo",
+              "metricas": [
+                "h_valor_som"
+              ],
+              "ordenar": "dimensao",
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel"
+              },
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "inteira",
+              "ao_clicar": {
+                "filtro": "familia"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "titulo": "A2 · Composição por tributo · A4 · Entrada × Saída",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n-a2-tributos",
+              "tipo": "Bar",
+              "titulo": "A2 · Composição por tributo",
+              "tabela": "historico",
+              "x": "fluxo",
+              "metricas": [
+                "h_icms",
+                "h_st",
+                "h_iss",
+                "h_pis",
+                "h_cofins",
+                "h_ipi"
+              ],
+              "ordenar": "dimensao",
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel"
+              },
+              "responds_to": [
+                "escopo",
+                "familia"
+              ],
+              "largura": "dois_tercos",
+              "ao_clicar": {
+                "filtro": "fluxo"
+              }
+            },
+            {
+              "id": "n-a4-fluxo",
+              "tipo": "Donut",
+              "titulo": "A4 · Entrada × Saída",
+              "tabela": "historico",
+              "x": "fluxo",
+              "metricas": [
+                "h_valor_som"
+              ],
+              "top_n": 2,
+              "centro_total": false,
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel"
+              },
+              "responds_to": [
+                "escopo",
+                "familia"
+              ],
+              "largura": "terco",
+              "rodape": "Proporção entre os dois fluxos; sem total no centro (entrada e saída não se somam).",
+              "ao_clicar": {
+                "filtro": "fluxo"
+              }
+            },
+            {
+              "id": "n-a2-legenda",
+              "tipo": "DataTable",
+              "titulo": "Totais por tributo",
+              "tabela": "historico",
+              "chaves": [
+                "fluxo"
+              ],
+              "metricas": [
+                "h_valor_som",
+                "h_icms",
+                "h_st",
+                "h_iss",
+                "h_pis",
+                "h_cofins",
+                "h_ipi"
+              ],
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel"
+              },
+              "responds_to": [
+                "escopo",
+                "familia"
+              ],
+              "largura": "inteira"
+            }
+          ],
+          "nota": "Base somável. Campo vazio = indisponível na fonte; não entra como zero."
+        },
+        {
+          "id": "a8",
+          "titulo": "A8 · CFOPs",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n-rk-cfop-base",
+              "tipo": "KPICard",
+              "titulo": "Base e concentração do recorte",
+              "tabela": "rankings_bases",
+              "metricas": [
+                "rb_base",
+                "rb_top10",
+                "rb_conc",
+                "rb_sem_id",
+                "rb_nao_aplic",
+                "rb_itens"
+              ],
+              "fixo": {
+                "ano": "2025",
+                "tipo": "cfop"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "inteira",
+              "notas": {
+                "rb_sem_id": "Só quando registrado na emissão",
+                "rb_conc": "Top 10 sobre a base do recorte"
+              }
+            },
+            {
+              "id": "n-rk-cfop-bar",
+              "tipo": "Bar",
+              "titulo": "CFOPs mais movimentados",
+              "tabela": "rankings_top10",
+              "x": "codigo",
+              "metricas": [
+                "rk_valor"
+              ],
+              "ordenar": "desc",
+              "top_n": 10,
+              "horizontal": true,
+              "fixo": {
+                "ano": "2025",
+                "tipo": "cfop"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "metade",
+              "vazio": "Sem ranking para este recorte na fonte"
+            },
+            {
+              "id": "n-cfop-rosca",
+              "tipo": "Donut",
+              "titulo": "Participação dos CFOPs mais movimentados",
+              "tabela": "rankings_top10",
+              "x": "codigo",
+              "metricas": [
+                "rk_valor_fatia"
+              ],
+              "top_n": 6,
+              "fixo": {
+                "ano": "2025",
+                "tipo": "cfop"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "metade",
+              "vazio": "Sem ranking para este recorte na fonte",
+              "rodape": "Fatias entre os itens do Top 10 da fonte; a base do recorte está no cartão acima."
+            },
+            {
+              "id": "n-rk-cfop-tab",
+              "tipo": "DataTable",
+              "titulo": "Resumo dos CFOPs",
+              "tabela": "rankings_top10",
+              "chaves": [
+                "codigo"
+              ],
+              "atributos": [
+                "descricao"
+              ],
+              "metricas": [
+                "rk_valor_fatia",
+                "rk_part",
+                "rk_posicao"
+              ],
+              "ordenar": "desc",
+              "fixo": {
+                "ano": "2025",
+                "tipo": "cfop"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "inteira",
+              "rodape": "Participação sobre a base documental do recorte; não é participação ABC.",
+              "busca": true,
+              "soma_exibidas": true
+            }
+          ],
+          "nota": "Base documental do recorte (empresa, tipo de operação, família e classificação)."
+        },
+        {
+          "id": "a5",
+          "titulo": "A5 · NCMs",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n-rk-ncm-base",
+              "tipo": "KPICard",
+              "titulo": "Base e concentração do recorte",
+              "tabela": "rankings_bases",
+              "metricas": [
+                "rb_base",
+                "rb_top10",
+                "rb_conc",
+                "rb_sem_id",
+                "rb_nao_aplic",
+                "rb_itens"
+              ],
+              "fixo": {
+                "ano": "2025",
+                "tipo": "ncm"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "inteira",
+              "notas": {
+                "rb_sem_id": "Só quando registrado na emissão",
+                "rb_conc": "Top 10 sobre a base do recorte"
+              }
+            },
+            {
+              "id": "n-rk-ncm-bar",
+              "tipo": "Bar",
+              "titulo": "NCMs mais movimentados",
+              "tabela": "rankings_top10",
+              "x": "codigo",
+              "metricas": [
+                "rk_valor"
+              ],
+              "ordenar": "desc",
+              "top_n": 10,
+              "horizontal": true,
+              "fixo": {
+                "ano": "2025",
+                "tipo": "ncm"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "metade",
+              "vazio": "Sem ranking para este recorte na fonte"
+            },
+            {
+              "id": "n-ncm-rosca",
+              "tipo": "Donut",
+              "titulo": "Participação dos NCMs mais movimentados",
+              "tabela": "rankings_top10",
+              "x": "codigo",
+              "metricas": [
+                "rk_valor_fatia"
+              ],
+              "top_n": 6,
+              "fixo": {
+                "ano": "2025",
+                "tipo": "ncm"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "metade",
+              "vazio": "Sem ranking para este recorte na fonte",
+              "rodape": "Fatias entre os itens do Top 10 da fonte; a base do recorte está no cartão acima."
+            },
+            {
+              "id": "n-rk-ncm-tab",
+              "tipo": "DataTable",
+              "titulo": "Top NCMs",
+              "tabela": "rankings_top10",
+              "chaves": [
+                "codigo"
+              ],
+              "atributos": [
+                "descricao"
+              ],
+              "metricas": [
+                "rk_valor_fatia",
+                "rk_part",
+                "rk_posicao"
+              ],
+              "ordenar": "desc",
+              "fixo": {
+                "ano": "2025",
+                "tipo": "ncm"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "inteira",
+              "rodape": "Participação sobre a base documental do recorte; não é participação ABC.",
+              "busca": true,
+              "soma_exibidas": true
+            },
+            {
+              "id": "n-abc-cob",
+              "tipo": "KPICard",
+              "titulo": "Cobertura da ABC no fluxo",
+              "tabela": "ncm_abc_cobertura",
+              "metricas": [
+                "abcc_grupos",
+                "abcc_grupos_abc",
+                "abcc_sem",
+                "abcc_div",
+                "abcc_linhas",
+                "abcc_class"
+              ],
+              "estado_col": "estado",
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo"
+              ],
+              "largura": "inteira",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "fora": [
+                    "Consolidado"
+                  ],
+                  "texto": "uma unidade (Matriz ou filial), não a cooperativa consolidada"
+                }
+              ],
+              "vazio": "A curva ABC vem do Excel de cada unidade: no consolidado ela é ausente na fonte."
+            },
+            {
+              "id": "n-abc-tab",
+              "tipo": "DataTable",
+              "titulo": "Linhas do Excel no recorte",
+              "tabela": "ncm_abc",
+              "chaves": [
+                "linha_excel"
+              ],
+              "atributos": [
+                "ncm",
+                "faixa_abc",
+                "faixa_ranking",
+                "estado_grupo"
+              ],
+              "estado_col": "estado_grupo",
+              "metricas": [
+                "abc_posicao",
+                "abc_valor",
+                "abc_part",
+                "abc_base_rec",
+                "abc_base_abc"
+              ],
+              "ordenar": "dimensao",
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "inteira",
+              "vazio": "A curva ABC vem do Excel de cada unidade: no consolidado ela é ausente na fonte.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "fora": [
+                    "Consolidado"
+                  ],
+                  "texto": "uma unidade (Matriz ou filial), não a cooperativa consolidada"
+                }
+              ]
+            }
+          ],
+          "nota": "Ranking: base documental do recorte. Curva ABC: faixa e base copiadas do Excel de cada estabelecimento."
+        },
+        {
+          "id": "a6",
+          "titulo": "A6 · Top 10 fornecedores e clientes",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n-rk-participante-bar",
+              "tipo": "Bar",
+              "titulo": "Top 10 participantes (Entrada = fornecedores · Saída = clientes)",
+              "tabela": "rankings_top10",
+              "x": "codigo",
+              "metricas": [
+                "rk_valor"
+              ],
+              "ordenar": "desc",
+              "top_n": 10,
+              "horizontal": true,
+              "fixo": {
+                "ano": "2025",
+                "tipo": "participante"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "metade",
+              "vazio": "Sem ranking para este recorte na fonte",
+              "rotulo_col": "descricao"
+            },
+            {
+              "id": "n-rk-participante-tab",
+              "tipo": "DataTable",
+              "titulo": "Detalhe dos participantes",
+              "tabela": "rankings_top10",
+              "chaves": [
+                "codigo"
+              ],
+              "atributos": [
+                "descricao"
+              ],
+              "rotulos_colunas": {
+                "descricao": "Participante"
+              },
+              "metricas": [
+                "rk_valor_fatia",
+                "rk_part",
+                "rk_posicao"
+              ],
+              "ordenar": "desc",
+              "fixo": {
+                "ano": "2025",
+                "tipo": "participante"
+              },
+              "responds_to": [
+                "escopo",
+                "fluxo",
+                "familia_rk",
+                "natureza"
+              ],
+              "largura": "metade",
+              "rodape": "Participação sobre a base documental do recorte; não é participação ABC.",
+              "busca": true,
+              "soma_exibidas": true
+            }
+          ],
+          "nota": "Nome do participante como nos Excels de origem; o código P-… é a chave técnica. O tipo de operação define o lado: Entrada mostra fornecedores e Saída, clientes. A fonte não traz tributos por participante."
+        },
+        {
+          "id": "a7",
+          "titulo": "A7 · Geografia",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n-rotas-som",
+              "tipo": "Sankey",
+              "titulo": "Fluxo econômico · UF origem → destino (base somável)",
+              "tabela": "origem_destino",
+              "origem": "uf_origem",
+              "destino": "uf_destino",
+              "metricas": [
+                "od_som"
+              ],
+              "top_n": 15,
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel"
+              },
+              "somar_sobre": [
+                "familia",
+                "natureza"
+              ],
+              "responds_to": [
+                "escopo",
+                "fluxo"
+              ],
+              "largura": "metade"
+            },
+            {
+              "id": "n-rotas-doc",
+              "tipo": "Sankey",
+              "titulo": "Fluxo econômico · UF origem → destino (base documental)",
+              "tabela": "origem_destino",
+              "origem": "uf_origem",
+              "destino": "uf_destino",
+              "metricas": [
+                "od_doc"
+              ],
+              "top_n": 15,
+              "fixo": {
+                "ano": "2025",
+                "base": "documental"
+              },
+              "somar_sobre": [
+                "familia",
+                "natureza"
+              ],
+              "responds_to": [
+                "escopo",
+                "fluxo"
+              ],
+              "largura": "metade"
+            },
+            {
+              "id": "n-uf-origem",
+              "tipo": "Bar",
+              "titulo": "Ranking por UF de origem",
+              "tabela": "origem_destino",
+              "x": "uf_origem",
+              "metricas": [
+                "od_som"
+              ],
+              "ordenar": "desc",
+              "top_n": 10,
+              "horizontal": true,
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel"
+              },
+              "somar_sobre": [
+                "familia",
+                "natureza",
+                "uf_destino"
+              ],
+              "responds_to": [
+                "escopo",
+                "fluxo"
+              ],
+              "largura": "metade"
+            },
+            {
+              "id": "n-uf-destino",
+              "tipo": "Bar",
+              "titulo": "Ranking por UF de destino",
+              "tabela": "origem_destino",
+              "x": "uf_destino",
+              "metricas": [
+                "od_som"
+              ],
+              "ordenar": "desc",
+              "top_n": 10,
+              "horizontal": true,
+              "fixo": {
+                "ano": "2025",
+                "base": "somavel"
+              },
+              "somar_sobre": [
+                "familia",
+                "natureza",
+                "uf_origem"
+              ],
+              "responds_to": [
+                "escopo",
+                "fluxo"
+              ],
+              "largura": "metade"
+            }
+          ],
+          "nota": "Linha de rota não é documento. NI = UF não identificada."
+        }
+      ]
+    },
+    {
+      "id": "projecoes",
+      "titulo": "Projeções 2027–2033",
+      "descricao": "Uma seleção por vez: ano projetado, opção da cooperativa, política de preço e eixo das bases de ICMS/ISS (na Holambra, o cenário ocupa o lugar do ano-base da Nassau).",
+      "portao": {
+        "titulo": "Escolha o cenário da projeção",
+        "texto": "Como o ano-base na referência, a Holambra pede uma escolha consciente antes de mostrar números projetados: opção da cooperativa, política de preço, eixo das bases de ICMS/ISS e ano. Ajuste na barra de filtros e confirme.",
+        "filtros": [
+          "opcao",
+          "politica",
+          "eixo",
+          "ano"
+        ],
+        "botao": "Ver projeções com este cenário"
+      },
+      "secoes": [
+        {
+          "id": "b-kpis",
+          "titulo": "Indicadores projetados",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-c-kpi",
+              "tipo": "KPICard",
+              "titulo": "Carga líquida gerencial no ano projetado",
+              "tabela": "carga_auditada",
+              "metricas": [
+                "c_carga",
+                "c_pct",
+                "c_receita"
+              ],
+              "estado_col": "estado",
+              "responds_to": [
+                "escopo",
+                "ano",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "n-c-kpi-sem",
+              "tipo": "KPICard",
+              "titulo": "Sem opção pela cooperativa",
+              "tabela": "carga_auditada",
+              "metricas": [
+                "c_carga",
+                "c_pct"
+              ],
+              "fixo": {
+                "opcao": "SEM"
+              },
+              "responds_to": [
+                "escopo",
+                "ano",
+                "politica",
+                "eixo"
+              ],
+              "largura": "metade",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "n-c-kpi-com",
+              "tipo": "KPICard",
+              "titulo": "Com opção pela cooperativa",
+              "tabela": "carga_auditada",
+              "metricas": [
+                "c_carga",
+                "c_pct"
+              ],
+              "fixo": {
+                "opcao": "COM"
+              },
+              "responds_to": [
+                "escopo",
+                "ano",
+                "politica",
+                "eixo"
+              ],
+              "largura": "metade",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Projeção gerencial auditada: preço total preservado, IBS/CBS fora das bases de ICMS e ISS, mesma carteira com e sem opção. Carga = saldos de IBS, CBS e ICMS + ST + ISS + IPI; % sobre a receita líquida da mesma seleção."
+        },
+        {
+          "id": "b-auditoria",
+          "titulo": "Auditoria da classificação de CFOPs",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-auditoria",
+              "tipo": "Aviso",
+              "titulo": "Auditoria da classificação de CFOPs",
+              "situacao": "sem_dado",
+              "motivo": "A projeção da Holambra não é montada por CFOP; não há grupos de cálculo (débitos, créditos, excluídos) para auditar.",
+              "largura": "inteira"
+            }
+          ]
+        },
+        {
+          "id": "b-beneficios",
+          "titulo": "Benefícios fiscais projetados",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-beneficios-proj",
+              "tipo": "Aviso",
+              "titulo": "Benefícios fiscais projetados",
+              "situacao": "sem_dado",
+              "motivo": "Os benefícios de 2025 (exclusões de base de PIS e Cofins) estão no Cenário Atual. A fonte não projeta benefícios para 2027–2033; a hipótese SP020745 fica na aba de sensibilidades.",
+              "largura": "inteira"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "titulo": "B2 · Composição por tributo projetado",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-b2-ano",
+              "tipo": "Bar",
+              "titulo": "Tributos projetados por ano",
+              "tabela": "projecao_familia",
+              "x": "ano",
+              "metricas": [
+                "pf_ibs",
+                "pf_cbs",
+                "pf_icms",
+                "pf_iss",
+                "pf_st",
+                "pf_ipi"
+              ],
+              "ordenar": "dimensao",
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo",
+                "fluxo"
+              ],
+              "largura": "inteira",
+              "vazio": "Cenário sem projeção por família na fonte (10 dos 16 cenários têm esta tabela).",
+              "selecione": [
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ],
+                  "quando": {
+                    "politica": "IBS e CBS por fora"
+                  },
+                  "texto": "«Fora das duas bases» (ou mude a política de preço para «Total preservado»)"
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "ano"
+              }
+            }
+          ],
+          "nota": "IBS/CBS de entrada é crédito potencial; de saída é débito projetado. Família Todas: subtotal da fonte."
+        },
+        {
+          "id": "b3",
+          "titulo": "B3 · Regime atual × novo regime",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-p3-saldos",
+              "tipo": "Bar",
+              "titulo": "Tributos legados (ICMS, ST, ISS, IPI) × IBS e CBS · saldo por ano",
+              "tabela": "carga_auditada",
+              "x": "ano",
+              "metricas": [
+                "c_ibs_saldo",
+                "c_cbs_saldo",
+                "c_icms_saldo",
+                "c_st",
+                "c_iss",
+                "c_ipi"
+              ],
+              "ordenar": "dimensao",
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "ano"
+              }
+            },
+            {
+              "id": "n-p3-ibscbs",
+              "tipo": "DataTable",
+              "titulo": "IBS e CBS: débito, crédito usado e saldo",
+              "tabela": "carga_auditada",
+              "chaves": [
+                "ano"
+              ],
+              "metricas": [
+                "c_ibs",
+                "c_ibs_cu",
+                "c_ibs_saldo",
+                "c_cbs",
+                "c_cbs_cu",
+                "c_cbs_saldo"
+              ],
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "n-p3-legados",
+              "tipo": "DataTable",
+              "titulo": "ICMS e demais tributos legados; carga líquida",
+              "tabela": "carga_auditada",
+              "chaves": [
+                "ano"
+              ],
+              "metricas": [
+                "c_icms",
+                "c_icms_cu",
+                "c_icms_saldo",
+                "c_st",
+                "c_iss",
+                "c_ipi",
+                "c_carga"
+              ],
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b-carga",
+          "titulo": "Carga líquida projetada",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-c-ano-bar",
+              "tipo": "Bar",
+              "titulo": "Carga líquida por ano · sem × com opção",
+              "tabela": "carga_auditada",
+              "x": "ano",
+              "series": "opcao",
+              "metricas": [
+                "c_carga"
+              ],
+              "ordenar": "dimensao",
+              "responds_to": [
+                "escopo",
+                "politica",
+                "eixo"
+              ],
+              "largura": "metade",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "ano"
+              }
+            },
+            {
+              "id": "n-c-ano-pct",
+              "tipo": "Line",
+              "titulo": "Carga sobre a receita líquida · sem × com opção",
+              "tabela": "carga_auditada",
+              "x": "ano",
+              "series": "opcao",
+              "metricas": [
+                "c_pct"
+              ],
+              "ordenar": "dimensao",
+              "responds_to": [
+                "escopo",
+                "politica",
+                "eixo"
+              ],
+              "largura": "metade",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "ano"
+              }
+            },
+            {
+              "id": "n-p3-cs-tab",
+              "tipo": "DataTable",
+              "titulo": "Carga e receita por ano e opção",
+              "tabela": "carga_auditada",
+              "chaves": [
+                "ano",
+                "opcao"
+              ],
+              "metricas": [
+                "c_carga",
+                "c_receita",
+                "c_pct"
+              ],
+              "responds_to": [
+                "escopo",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Carga líquida gerencial auditada, com e sem opção pela cooperativa na mesma carteira."
+        },
+        {
+          "id": "b-comp",
+          "titulo": "Composição e Entrada × Saída projetadas",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-b-fluxo",
+              "tipo": "Bar",
+              "titulo": "IBS e CBS · entrada × saída",
+              "tabela": "projecao_familia",
+              "x": "fluxo",
+              "metricas": [
+                "pf_ibs",
+                "pf_cbs"
+              ],
+              "ordenar": "dimensao",
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo",
+                "ano"
+              ],
+              "largura": "metade",
+              "vazio": "Cenário sem projeção por família na fonte.",
+              "selecione": [
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ],
+                  "quando": {
+                    "politica": "IBS e CBS por fora"
+                  },
+                  "texto": "«Fora das duas bases» (ou mude a política de preço para «Total preservado»)"
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "fluxo"
+              }
+            },
+            {
+              "id": "n-p3-fam-tab",
+              "tipo": "DataTable",
+              "titulo": "Tributos projetados por família",
+              "tabela": "projecao_familia",
+              "chaves": [
+                "familia"
+              ],
+              "incluir_total": true,
+              "metricas": [
+                "pf_ibs",
+                "pf_cbs",
+                "pf_icms",
+                "pf_iss",
+                "pf_st",
+                "pf_ipi",
+                "pf_diferido",
+                "pf_linhas"
+              ],
+              "responds_to": [
+                "escopo",
+                "ano",
+                "opcao",
+                "politica",
+                "eixo",
+                "fluxo"
+              ],
+              "largura": "metade",
+              "vazio": "Cenário sem projeção por família na fonte",
+              "selecione": [
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ],
+                  "quando": {
+                    "politica": "IBS e CBS por fora"
+                  },
+                  "texto": "«Fora das duas bases» (ou mude a política de preço para «Total preservado»)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b1",
+          "titulo": "B1 · Evolução por estabelecimento",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-p3-cs-escopo",
+              "tipo": "Bar",
+              "titulo": "Carga líquida por estabelecimento · sem × com opção",
+              "tabela": "carga_auditada",
+              "x": "escopo_id",
+              "series": "opcao",
+              "metricas": [
+                "c_carga"
+              ],
+              "ordenar": "dimensao",
+              "responds_to": [
+                "ano",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "escopo"
+              }
+            },
+            {
+              "id": "n-p3-escopo-tab",
+              "tipo": "DataTable",
+              "titulo": "Por estabelecimento e total do grupo",
+              "tabela": "carga_auditada",
+              "chaves": [
+                "escopo_id"
+              ],
+              "incluir_total": true,
+              "metricas": [
+                "c_carga",
+                "c_receita",
+                "c_pct",
+                "c_icms_saldo"
+              ],
+              "responds_to": [
+                "ano",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "rodape": "Total = linha Consolidado da fonte. No cenário principal, a centralização do ICMS não muda o total.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b-cfop",
+          "titulo": "CFOPs projetados",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-cfop-proj",
+              "tipo": "Aviso",
+              "titulo": "CFOPs projetados",
+              "situacao": "sem_dado",
+              "motivo": "A projeção da fonte é por família, não por CFOP.",
+              "largura": "inteira"
+            }
+          ]
+        },
+        {
+          "id": "b-ncm",
+          "titulo": "NCMs projetados",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-ncm-proj",
+              "tipo": "Aviso",
+              "titulo": "NCMs projetados",
+              "situacao": "sem_dado",
+              "motivo": "A projeção da fonte é por família, não por NCM.",
+              "largura": "inteira"
+            }
+          ]
+        },
+        {
+          "id": "b-participantes",
+          "titulo": "Top 10 fornecedores e clientes projetados",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-participantes-proj",
+              "tipo": "Aviso",
+              "titulo": "Fornecedores e clientes projetados",
+              "situacao": "sem_dado",
+              "motivo": "A projeção da fonte é por família, não por participante.",
+              "largura": "inteira"
+            }
+          ]
+        },
+        {
+          "id": "b-uf",
+          "titulo": "UFs e municípios projetados",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n-uf-proj",
+              "tipo": "Aviso",
+              "titulo": "UFs e municípios projetados",
+              "situacao": "sem_dado",
+              "motivo": "A projeção da fonte não tem recorte geográfico.",
+              "largura": "inteira"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "titulo": "Sensibilidades, precificação e fretes",
+      "descricao": "Conteúdo que só existe na Holambra: sensibilidade do aproveitamento de créditos, hipótese SP020745 (fora do cenário principal), fretes, coorte de 113 vendas, preço pareado, margem declarada da PJ e subconjuntos rastreados.",
+      "secoes": [
+        {
+          "id": "x-fretes-s",
+          "titulo": "Classificação dos fretes · CT-e únicos",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "nota": "Recorte classificado: a Matriz usa a leitura dirigida das mesmas chaves e as demais unidades usam o gate. Valor do serviço documental, distinto de custo atribuído à mercadoria ou crédito. Ausência de commodity confirmada não é ausência de commodity real.",
+          "componentes": [
+            {
+              "id": "n-fr-cob",
+              "tipo": "KPICard",
+              "titulo": "Cobertura da classificação",
+              "tabela": "fretes_classificacao_cobertura",
+              "metricas": [
+                "fcc_recorte",
+                "fcc_comm",
+                "fcc_nao",
+                "fcc_ind",
+                "fcc_m67"
+              ],
+              "estado_col": "estado_commodity",
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "dois_tercos",
+              "notas": {
+                "fcc_comm": "Vazio = classificação positiva ausente"
+              }
+            },
+            {
+              "id": "n-fr-origem",
+              "tipo": "DataTable",
+              "titulo": "Origem e estado da classificação",
+              "tabela": "fretes_classificacao_cobertura",
+              "chaves": [
+                "escopo_id"
+              ],
+              "atributos": [
+                "origem_classificacao",
+                "estado"
+              ],
+              "estado_col": "estado",
+              "metricas": [
+                "fcc_recorte"
+              ],
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "terco",
+              "incluir_total": true
+            },
+            {
+              "id": "n-fr-classe",
+              "tipo": "Bar",
+              "titulo": "CT-e únicos e valor por classe",
+              "tabela": "fretes_classificacao",
+              "x": "classificacao_carga",
+              "metricas": [
+                "fc_docs",
+                "fc_valor"
+              ],
+              "ordenar": "dimensao",
+              "fixo": {
+                "ano": "2025"
+              },
+              "somar_sobre": [
+                "fluxo",
+                "modelo",
+                "uf_origem",
+                "uf_destino"
+              ],
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "metade",
+              "horizontal": true,
+              "altura": 260,
+              "ao_clicar": {
+                "filtro": "classe"
+              }
+            },
+            {
+              "id": "n-fr-rotas",
+              "tipo": "Sankey",
+              "titulo": "Rotas da classe selecionada (valor do serviço)",
+              "tabela": "fretes_classificacao",
+              "origem": "uf_origem",
+              "destino": "uf_destino",
+              "metricas": [
+                "fc_valor"
+              ],
+              "fixo": {
+                "ano": "2025"
+              },
+              "somar_sobre": [
+                "fluxo",
+                "modelo"
+              ],
+              "responds_to": [
+                "escopo",
+                "classe"
+              ],
+              "largura": "metade",
+              "vazio": "Nenhum CT-e desta classe na unidade"
+            },
+            {
+              "id": "n-fr-tab",
+              "tipo": "DataTable",
+              "titulo": "Detalhe por classe, modelo e rota",
+              "tabela": "fretes_classificacao",
+              "chaves": [
+                "classificacao_carga",
+                "modelo",
+                "uf_origem",
+                "uf_destino"
+              ],
+              "metricas": [
+                "fc_docs",
+                "fc_valor"
+              ],
+              "ordenar": "dimensao",
+              "fixo": {
+                "ano": "2025"
+              },
+              "somar_sobre": [
+                "fluxo"
+              ],
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "inteira"
+            },
+            {
+              "id": "n-fr-inventario",
+              "tipo": "DataTable",
+              "titulo": "Inventário documental geral de fretes (outro perímetro)",
+              "tabela": "fretes_documentais",
+              "chaves": [
+                "modelo"
+              ],
+              "metricas": [
+                "fd_docs",
+                "fd_valor",
+                "fd_ambiguo"
+              ],
+              "fixo": {
+                "ano": "2025"
+              },
+              "somar_sobre": [
+                "fluxo",
+                "uf_origem",
+                "uf_destino"
+              ],
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "inteira",
+              "rodape": "Perímetro diferente do recorte classificado: não usar como denominador de cobertura nem como carga tributária."
+            }
+          ]
+        },
+        {
+          "id": "x-p3-sens",
+          "titulo": "Sensibilidade do aproveitamento de créditos",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "nota": "Carga com 0%, 50% e 100% do crédito potencial aproveitado, com o mesmo percentual em IBS, CBS e ICMS. 100% é o cenário principal. O Excel aceita percentuais diferentes por tributo.",
+          "componentes": [
+            {
+              "id": "n-p3-sens-bar",
+              "tipo": "Bar",
+              "titulo": "Carga líquida por aproveitamento · sem × com opção",
+              "tabela": "sensibilidade_creditos",
+              "x": "aproveitamento_fracao",
+              "series": "opcao",
+              "metricas": [
+                "s_carga"
+              ],
+              "ordenar": "dimensao",
+              "responds_to": [
+                "escopo",
+                "ano",
+                "politica",
+                "eixo"
+              ],
+              "largura": "metade",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "n-p3-sens-line",
+              "tipo": "Line",
+              "titulo": "Carga sobre a receita por aproveitamento",
+              "tabela": "sensibilidade_creditos",
+              "x": "ano",
+              "series": "aproveitamento_fracao",
+              "metricas": [
+                "s_pct"
+              ],
+              "ordenar": "dimensao",
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "metade",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "ano"
+              }
+            },
+            {
+              "id": "n-p3-sens-tab",
+              "tipo": "DataTable",
+              "titulo": "Sensibilidade por ano",
+              "tabela": "sensibilidade_creditos",
+              "chaves": [
+                "ano",
+                "aproveitamento_fracao"
+              ],
+              "metricas": [
+                "s_carga",
+                "s_receita",
+                "s_pct"
+              ],
+              "estado_col": "estado",
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "x-p3-sp",
+          "titulo": "Hipótese SP020745 · sensibilidade de continuidade",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "nota": "Fora do cenário principal. Supõe que a incorporação SP020745 do E111 de 2025 (R$ 24,48 mi) se repita, reduzida pelo fator da transição, e que o crédito incorporado nas unidades continue sendo transferido ao centralizador, como em 2025. O abatimento é limitado ao saldo de ICMS; IBS e CBS não mudam. O fundamento da continuidade não foi conferido no parecer (RV-04). Por CNPJ, o ICMS é o saldo antes da centralização.",
+          "componentes": [
+            {
+              "id": "n-p3-sp-kpi",
+              "tipo": "KPICard",
+              "titulo": "Cenário principal × hipótese SP020745",
+              "tabela": "carga_auditada",
+              "metricas": [
+                "c_carga",
+                "sp_carga",
+                "c_icms_saldo",
+                "sp_credito",
+                "sp_icms",
+                "c_icms_sem_central"
+              ],
+              "notas": {
+                "sp_carga": "Hipótese; não substitui a carga principal"
+              },
+              "responds_to": [
+                "escopo",
+                "ano",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "n-p3-sp-ano",
+              "tipo": "Line",
+              "titulo": "Carga principal e carga na hipótese SP020745",
+              "tabela": "carga_auditada",
+              "x": "ano",
+              "metricas": [
+                "c_carga",
+                "sp_carga"
+              ],
+              "ordenar": "dimensao",
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "ano"
+              }
+            },
+            {
+              "id": "n-p3-sp-sens",
+              "tipo": "DataTable",
+              "titulo": "Hipótese SP020745 por aproveitamento",
+              "tabela": "sensibilidade_creditos",
+              "chaves": [
+                "aproveitamento_fracao"
+              ],
+              "metricas": [
+                "s_carga",
+                "s_sp_icms",
+                "s_sp_carga",
+                "s_icms_sem_central"
+              ],
+              "responds_to": [
+                "escopo",
+                "ano",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "Fora do escopo auditado: a carga líquida gerencial cobre só o preço total preservado com IBS/CBS fora das bases de ICMS e ISS.",
+              "selecione": [
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "x-p4-c113",
+          "titulo": "Coorte fixa de 113 vendas",
+          "selo": "Cenário · 113 vendas",
+          "bloco": "projecao",
+          "nota": "Mesmas 113 vendas, mesmas quantidades e CPV de 2025 constante. Total preservado e IBS e CBS por fora são políticas alternativas para a mesma coorte. Sensibilidade de preço: aceitação comercial não testada e sem generalização para a carteira.",
+          "componentes": [
+            {
+              "id": "n-c113-kpi",
+              "tipo": "KPICard",
+              "titulo": "Coorte no ano e na política selecionados",
+              "tabela": "fechamento_coorte_113",
+              "metricas": [
+                "c113_margem",
+                "c113_receita",
+                "c113_resultado",
+                "c113_preco",
+                "c113_notas"
+              ],
+              "estado_col": "estado",
+              "fixo": {
+                "coorte_id": "113_VENDAS"
+              },
+              "responds_to": [
+                "escopo",
+                "ano",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "A coorte de 113 vendas foi simulada só para Cooperativa consolidada, Sem opção e Fora das duas bases.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "em": [
+                    "Consolidado"
+                  ]
+                },
+                {
+                  "filtro": "opcao",
+                  "em": [
+                    "SEM"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "n-c113-margem",
+              "tipo": "Line",
+              "titulo": "Margem simulada nas duas políticas",
+              "tabela": "fechamento_coorte_113",
+              "x": "ano",
+              "series": "politica",
+              "metricas": [
+                "c113_margem"
+              ],
+              "ordenar": "dimensao",
+              "rotulos_dados": true,
+              "estado_col": "estado",
+              "fixo": {
+                "coorte_id": "113_VENDAS"
+              },
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "eixo"
+              ],
+              "largura": "metade",
+              "vazio": "A coorte de 113 vendas foi simulada só para Cooperativa consolidada, Sem opção e Fora das duas bases.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "em": [
+                    "Consolidado"
+                  ]
+                },
+                {
+                  "filtro": "opcao",
+                  "em": [
+                    "SEM"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "ano"
+              }
+            },
+            {
+              "id": "n-c113-wf",
+              "tipo": "Waterfall",
+              "titulo": "Da receita líquida ao resultado bruto",
+              "tabela": "fechamento_coorte_113",
+              "metricas": [
+                "c113_receita",
+                "c113_cpv",
+                "c113_resultado"
+              ],
+              "passos": {
+                "c113_receita": "inicio",
+                "c113_cpv": "subtrai",
+                "c113_resultado": "total"
+              },
+              "fixo": {
+                "coorte_id": "113_VENDAS"
+              },
+              "responds_to": [
+                "escopo",
+                "ano",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "metade",
+              "vazio": "A coorte de 113 vendas foi simulada só para Cooperativa consolidada, Sem opção e Fora das duas bases.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "em": [
+                    "Consolidado"
+                  ]
+                },
+                {
+                  "filtro": "opcao",
+                  "em": [
+                    "SEM"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "n-c113-tab",
+              "tipo": "DataTable",
+              "titulo": "Coorte por ano e política",
+              "tabela": "fechamento_coorte_113",
+              "chaves": [
+                "ano",
+                "politica"
+              ],
+              "metricas": [
+                "c113_preco",
+                "c113_receita",
+                "c113_cpv",
+                "c113_resultado",
+                "c113_margem"
+              ],
+              "fixo": {
+                "coorte_id": "113_VENDAS"
+              },
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "A coorte de 113 vendas foi simulada só para Cooperativa consolidada, Sem opção e Fora das duas bases.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "em": [
+                    "Consolidado"
+                  ]
+                },
+                {
+                  "filtro": "opcao",
+                  "em": [
+                    "SEM"
+                  ]
+                },
+                {
+                  "filtro": "eixo",
+                  "em": [
+                    "Fora das duas bases"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "x-p4-preco",
+          "titulo": "Comparação parcial de preço",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "nota": "Interseção entre as duas políticas de preço, com opção selecionada e eixo fixo (Fora das duas bases, o único da fonte). Preços parciais: não são preço final completo, margem nem comparação COM/SEM.",
+          "componentes": [
+            {
+              "id": "n-pp-kpi",
+              "tipo": "KPICard",
+              "titulo": "Preço parcial e tributos nas duas políticas",
+              "tabela": "preco_pareado",
+              "metricas": [
+                "pp_preco_tp",
+                "pp_preco_pf",
+                "pp_ibs_tp",
+                "pp_ibs_pf",
+                "pp_cbs_tp",
+                "pp_cbs_pf"
+              ],
+              "fixo": {
+                "base_id": "0"
+              },
+              "responds_to": [
+                "escopo",
+                "ano",
+                "opcao",
+                "fluxo",
+                "familia"
+              ],
+              "largura": "inteira",
+              "vazio": "Sem pareamento de preço para esta seleção na fonte (só há pareamento em Mercadorias).",
+              "selecione": [
+                {
+                  "filtro": "familia",
+                  "em": [
+                    "Todas",
+                    "Mercadorias"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "n-pp-ano",
+              "tipo": "Line",
+              "titulo": "Preço parcial por ano nas duas políticas",
+              "tabela": "preco_pareado",
+              "x": "ano",
+              "metricas": [
+                "pp_preco_tp",
+                "pp_preco_pf"
+              ],
+              "ordenar": "dimensao",
+              "fixo": {
+                "base_id": "0"
+              },
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "fluxo",
+                "familia"
+              ],
+              "largura": "inteira",
+              "vazio": "Sem pareamento de preço para esta seleção na fonte (só há pareamento em Mercadorias).",
+              "selecione": [
+                {
+                  "filtro": "familia",
+                  "em": [
+                    "Todas",
+                    "Mercadorias"
+                  ]
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "ano"
+              }
+            }
+          ]
+        },
+        {
+          "id": "x-p4-pj",
+          "titulo": "Margem declarada da PJ · 2025",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "nota": "ECF da PJ: receita líquida do demonstrativo, sem rateio por unidade nem substituição pelo 0111. Independe do estabelecimento selecionado.",
+          "componentes": [
+            {
+              "id": "n-pj-kpi",
+              "tipo": "KPICard",
+              "titulo": "Margem bruta declarada (PJ)",
+              "tabela": "margem_pj",
+              "metricas": [
+                "pj_margem",
+                "pj_receita",
+                "pj_custo",
+                "pj_resultado"
+              ],
+              "estado_col": "estado",
+              "fixo": {
+                "ano": "2025"
+              },
+              "largura": "metade"
+            },
+            {
+              "id": "n-pj-wf",
+              "tipo": "Waterfall",
+              "titulo": "Receita líquida → resultado bruto (PJ)",
+              "tabela": "margem_pj",
+              "metricas": [
+                "pj_receita",
+                "pj_custo",
+                "pj_resultado"
+              ],
+              "passos": {
+                "pj_receita": "inicio",
+                "pj_custo": "subtrai",
+                "pj_resultado": "total"
+              },
+              "fixo": {
+                "ano": "2025"
+              },
+              "largura": "metade"
+            }
+          ]
+        },
+        {
+          "id": "x-p4-rastreados",
+          "titulo": "Subconjuntos rastreados por CNPJ · 2025",
+          "selo": "Histórico · 2025",
+          "bloco": "historico",
+          "nota": "Notas com baixas rastreadas: o universo das baixas e o universo com receita têm coberturas diferentes. Não corresponde a uma DRE por unidade e não existe no Consolidado.",
+          "componentes": [
+            {
+              "id": "n-rr-tab",
+              "tipo": "DataTable",
+              "titulo": "Baixas rastreadas por ato e família",
+              "tabela": "resultado_rastreado",
+              "chaves": [
+                "ato",
+                "familia"
+              ],
+              "metricas": [
+                "rr_notas_baixa",
+                "rr_custo_todas",
+                "rr_notas_receita",
+                "rr_receita",
+                "rr_custo_recorte",
+                "rr_excedente",
+                "rr_prop"
+              ],
+              "fixo": {
+                "ano": "2025"
+              },
+              "responds_to": [
+                "escopo"
+              ],
+              "largura": "inteira",
+              "vazio": "O subconjunto rastreado existe só por unidade (não há consolidado), e nem todas as unidades o têm na fonte.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "fora": [
+                    "Consolidado"
+                  ],
+                  "texto": "uma unidade (Matriz ou filial), não a cooperativa consolidada"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "x-p4-coortes",
+          "titulo": "Subconjuntos rastreados com preço modelado · 2027–2033",
+          "selo": "Projeção · 2027–2033",
+          "bloco": "projecao",
+          "nota": "Suprimentos, ato não cooperativo: preço modelado e CPV de 2025 constante. Alcance diferente da coorte de 113 vendas. A fonte traz só a política Total preservado.",
+          "componentes": [
+            {
+              "id": "n-mc-margem",
+              "tipo": "Line",
+              "titulo": "Margem simulada por ano",
+              "tabela": "margem_coortes",
+              "x": "ano",
+              "series": "estado_receita_historica",
+              "metricas": [
+                "mc_margem"
+              ],
+              "ordenar": "dimensao",
+              "fixo": {
+                "ato": "Não cooperativo",
+                "familia": "Suprimentos"
+              },
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "O preço modelado existe só por unidade e na política Total preservado; nem todas as unidades têm este subconjunto na fonte.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "fora": [
+                    "Consolidado"
+                  ],
+                  "texto": "uma unidade (Matriz ou filial), não a cooperativa consolidada"
+                },
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                }
+              ],
+              "ao_clicar": {
+                "filtro": "ano"
+              }
+            },
+            {
+              "id": "n-mc-tab",
+              "tipo": "DataTable",
+              "titulo": "Subconjunto por ano",
+              "tabela": "margem_coortes",
+              "chaves": [
+                "ano",
+                "estado_receita_historica"
+              ],
+              "metricas": [
+                "mc_notas",
+                "mc_preco",
+                "mc_deducoes",
+                "mc_receita_liq",
+                "mc_cpv",
+                "mc_resultado",
+                "mc_margem",
+                "mc_receita_2025",
+                "mc_margem_2025"
+              ],
+              "fixo": {
+                "ato": "Não cooperativo",
+                "familia": "Suprimentos"
+              },
+              "responds_to": [
+                "escopo",
+                "opcao",
+                "politica",
+                "eixo"
+              ],
+              "largura": "inteira",
+              "vazio": "O preço modelado existe só por unidade e na política Total preservado; nem todas as unidades têm este subconjunto na fonte.",
+              "selecione": [
+                {
+                  "filtro": "escopo",
+                  "fora": [
+                    "Consolidado"
+                  ],
+                  "texto": "uma unidade (Matriz ou filial), não a cooperativa consolidada"
+                },
+                {
+                  "filtro": "politica",
+                  "em": [
+                    "Total preservado"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

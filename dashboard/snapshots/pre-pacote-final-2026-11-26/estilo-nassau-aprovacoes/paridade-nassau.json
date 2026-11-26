@@ -1,0 +1,27 @@
+{
+  "atual": {
+    "a-kpis": "kpis",
+    "a-beneficios": "beneficios",
+    "a1": "a1",
+    "a-carga": "carga",
+    "a2": "a2-a4",
+    "a8": "a8",
+    "a5": "a5",
+    "a6": "a6",
+    "a7": "a7"
+  },
+  "projecoes": {
+    "b-kpis": "kpis",
+    "b-auditoria": "auditoria",
+    "b-beneficios": "beneficios",
+    "b2": "b2",
+    "b3": "b3",
+    "b-carga": "carga",
+    "b-comp": "comp",
+    "b1": "b1",
+    "b-cfop": "cfop",
+    "b-ncm": "ncm",
+    "b-participantes": "participantes",
+    "b-uf": "uf"
+  }
+}

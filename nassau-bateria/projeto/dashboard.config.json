@@ -1,0 +1,1114 @@
+{
+  "filtros": [
+    {
+      "id": "empresa",
+      "rotulo": "Empresa",
+      "coluna": "empresa",
+      "padrao": null
+    },
+    {
+      "id": "ano_h",
+      "rotulo": "Ano (histórico)",
+      "coluna": "ano",
+      "padrao": "2025"
+    },
+    {
+      "id": "ano_p",
+      "rotulo": "Ano (projeção)",
+      "coluna": "ano",
+      "padrao": "2026"
+    },
+    {
+      "id": "tipo",
+      "rotulo": "Tipo",
+      "coluna": "tipo",
+      "padrao": "Entrada"
+    },
+    {
+      "id": "tipo_rel",
+      "rotulo": "Relação",
+      "coluna": "tipo",
+      "padrao": "fornecedores"
+    }
+  ],
+  "dimensoes": {
+    "empresa": {
+      "rotulo": "Empresa"
+    },
+    "ano": {
+      "rotulo": "Ano"
+    },
+    "tipo": {
+      "rotulo": "Tipo"
+    },
+    "item": {
+      "rotulo": "Item"
+    },
+    "cfop": {
+      "rotulo": "CFOP"
+    },
+    "ncm": {
+      "rotulo": "NCM"
+    },
+    "uf_norm": {
+      "rotulo": "UF",
+      "rotulos": {
+        "NI": "UF não identificada"
+      }
+    },
+    "cidade": {
+      "rotulo": "Município"
+    }
+  },
+  "areas": [
+    {
+      "id": "atual",
+      "titulo": "Cenário atual",
+      "secoes": [
+        {
+          "titulo": "Carga",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n01",
+              "tipo": "KPICard",
+              "titulo": "Carga do recorte",
+              "tabela": "carga",
+              "largura": "metade",
+              "metricas": [
+                "carga_v"
+              ],
+              "responds_to": [
+                "empresa",
+                "ano_h",
+                "tipo"
+              ]
+            },
+            {
+              "id": "n02",
+              "tipo": "Stacked",
+              "titulo": "Carga por ano e tipo",
+              "tabela": "carga",
+              "largura": "metade",
+              "x": "ano",
+              "series": "tipo",
+              "metricas": [
+                "carga_v"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n03",
+              "tipo": "Bar",
+              "titulo": "Carga por empresa",
+              "tabela": "carga",
+              "largura": "metade",
+              "x": "empresa",
+              "metricas": [
+                "carga_v"
+              ],
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "ordenar": "desc"
+            },
+            {
+              "id": "n04",
+              "tipo": "Line",
+              "titulo": "Carga por ano e empresa",
+              "tabela": "carga",
+              "largura": "metade",
+              "x": "ano",
+              "series": "empresa",
+              "metricas": [
+                "carga_v"
+              ],
+              "responds_to": [
+                "tipo"
+              ]
+            },
+            {
+              "id": "n05",
+              "tipo": "DataTable",
+              "titulo": "Carga · detalhe",
+              "tabela": "carga",
+              "largura": "inteira",
+              "chaves": [
+                "empresa",
+                "ano",
+                "tipo"
+              ],
+              "metricas": [
+                "carga_v"
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Tributos",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n06",
+              "tipo": "Stacked",
+              "titulo": "Tributos por ano",
+              "tabela": "hist_tributos",
+              "largura": "metade",
+              "x": "ano",
+              "series": "item",
+              "metricas": [
+                "ht_v"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n07",
+              "tipo": "Bar",
+              "titulo": "Tributos da empresa no ano",
+              "tabela": "hist_tributos",
+              "largura": "metade",
+              "x": "item",
+              "metricas": [
+                "ht_v"
+              ],
+              "responds_to": [
+                "empresa",
+                "ano_h"
+              ]
+            },
+            {
+              "id": "n08",
+              "tipo": "Line",
+              "titulo": "Tributos por ano (empresa)",
+              "tabela": "hist_tributos",
+              "largura": "metade",
+              "x": "ano",
+              "series": "item",
+              "metricas": [
+                "ht_v"
+              ],
+              "responds_to": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n09",
+              "tipo": "Bar",
+              "titulo": "Tributos por empresa",
+              "tabela": "hist_tributos",
+              "largura": "metade",
+              "x": "empresa",
+              "metricas": [
+                "ht_v"
+              ],
+              "responds_to": [
+                "ano_h"
+              ],
+              "somar_sobre": [
+                "item"
+              ]
+            },
+            {
+              "id": "n10",
+              "tipo": "DataTable",
+              "titulo": "Tributos · detalhe",
+              "tabela": "hist_tributos",
+              "largura": "metade",
+              "chaves": [
+                "empresa",
+                "item"
+              ],
+              "metricas": [
+                "ht_v"
+              ],
+              "responds_to": [
+                "ano_h"
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "CFOP",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n11",
+              "tipo": "Bar",
+              "titulo": "Top 15 CFOP por valor",
+              "tabela": "cfop",
+              "largura": "metade",
+              "x": "cfop",
+              "metricas": [
+                "cf_valor"
+              ],
+              "top_n": 15,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n12",
+              "tipo": "Bar",
+              "titulo": "Top 15 CFOP por carga",
+              "tabela": "cfop",
+              "largura": "metade",
+              "x": "cfop",
+              "metricas": [
+                "cf_carga"
+              ],
+              "top_n": 15,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n13",
+              "tipo": "Bar",
+              "titulo": "Top 10 CFOP · ICMS",
+              "tabela": "cfop",
+              "largura": "terco",
+              "x": "cfop",
+              "metricas": [
+                "cf_icms"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n14",
+              "tipo": "Bar",
+              "titulo": "Top 10 CFOP · ICMS-ST",
+              "tabela": "cfop",
+              "largura": "terco",
+              "x": "cfop",
+              "metricas": [
+                "cf_icms_st"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n15",
+              "tipo": "Bar",
+              "titulo": "Top 10 CFOP · IPI",
+              "tabela": "cfop",
+              "largura": "terco",
+              "x": "cfop",
+              "metricas": [
+                "cf_ipi"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n16",
+              "tipo": "Bar",
+              "titulo": "Top 10 CFOP · PIS",
+              "tabela": "cfop",
+              "largura": "terco",
+              "x": "cfop",
+              "metricas": [
+                "cf_pis"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n17",
+              "tipo": "Bar",
+              "titulo": "Top 10 CFOP · Cofins",
+              "tabela": "cfop",
+              "largura": "terco",
+              "x": "cfop",
+              "metricas": [
+                "cf_cofins"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n18",
+              "tipo": "Bar",
+              "titulo": "Top 10 CFOP · ISS",
+              "tabela": "cfop",
+              "largura": "terco",
+              "x": "cfop",
+              "metricas": [
+                "cf_iss"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n19",
+              "tipo": "DataTable",
+              "titulo": "CFOP · detalhe",
+              "tabela": "cfop",
+              "largura": "inteira",
+              "chaves": [
+                "cfop"
+              ],
+              "metricas": [
+                "cf_valor",
+                "cf_carga",
+                "cf_icms",
+                "cf_icms_st",
+                "cf_ipi",
+                "cf_pis",
+                "cf_cofins",
+                "cf_iss"
+              ],
+              "responds_to": [
+                "empresa",
+                "ano_h",
+                "tipo"
+              ],
+              "ordenar": "desc",
+              "top_n": 50
+            },
+            {
+              "id": "n20",
+              "tipo": "Line",
+              "titulo": "Valor CFOP por ano e tipo",
+              "tabela": "cfop",
+              "largura": "metade",
+              "x": "ano",
+              "series": "tipo",
+              "metricas": [
+                "cf_valor"
+              ],
+              "responds_to": [
+                "empresa"
+              ],
+              "somar_sobre": [
+                "cfop"
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "NCM",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n21",
+              "tipo": "Bar",
+              "titulo": "Top 15 NCM por valor",
+              "tabela": "ncm",
+              "largura": "metade",
+              "x": "ncm",
+              "metricas": [
+                "nc_valor"
+              ],
+              "top_n": 15,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n22",
+              "tipo": "Bar",
+              "titulo": "Top 15 NCM por carga",
+              "tabela": "ncm",
+              "largura": "metade",
+              "x": "ncm",
+              "metricas": [
+                "nc_carga"
+              ],
+              "top_n": 15,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n23",
+              "tipo": "Bar",
+              "titulo": "Top 10 NCM · ICMS",
+              "tabela": "ncm",
+              "largura": "terco",
+              "x": "ncm",
+              "metricas": [
+                "nc_icms"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n24",
+              "tipo": "Bar",
+              "titulo": "Top 10 NCM · ICMS-ST",
+              "tabela": "ncm",
+              "largura": "terco",
+              "x": "ncm",
+              "metricas": [
+                "nc_icms_st"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n25",
+              "tipo": "Bar",
+              "titulo": "Top 10 NCM · IPI",
+              "tabela": "ncm",
+              "largura": "terco",
+              "x": "ncm",
+              "metricas": [
+                "nc_ipi"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n26",
+              "tipo": "Bar",
+              "titulo": "Top 10 NCM · PIS",
+              "tabela": "ncm",
+              "largura": "terco",
+              "x": "ncm",
+              "metricas": [
+                "nc_pis"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n27",
+              "tipo": "Bar",
+              "titulo": "Top 10 NCM · Cofins",
+              "tabela": "ncm",
+              "largura": "terco",
+              "x": "ncm",
+              "metricas": [
+                "nc_cofins"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n28",
+              "tipo": "Bar",
+              "titulo": "Top 10 NCM · ISS",
+              "tabela": "ncm",
+              "largura": "terco",
+              "x": "ncm",
+              "metricas": [
+                "nc_iss"
+              ],
+              "top_n": 10,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n29",
+              "tipo": "DataTable",
+              "titulo": "NCM · detalhe",
+              "tabela": "ncm",
+              "largura": "inteira",
+              "chaves": [
+                "ncm"
+              ],
+              "metricas": [
+                "nc_valor",
+                "nc_carga",
+                "nc_aliq"
+              ],
+              "responds_to": [
+                "empresa",
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "ordem"
+              ],
+              "ordenar": "desc",
+              "top_n": 100
+            },
+            {
+              "id": "n30",
+              "tipo": "Bar",
+              "titulo": "Valor NCM por empresa",
+              "tabela": "ncm",
+              "largura": "metade",
+              "x": "empresa",
+              "metricas": [
+                "nc_valor"
+              ],
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "ncm",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n31",
+              "tipo": "Bar",
+              "titulo": "Top 15 NCM · alíquota efetiva",
+              "tabela": "ncm",
+              "largura": "metade",
+              "x": "ncm",
+              "metricas": [
+                "nc_aliq"
+              ],
+              "top_n": 15,
+              "ordenar": "desc",
+              "horizontal": true,
+              "responds_to": [
+                "empresa",
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "ordem"
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Municípios",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n32",
+              "tipo": "Bar",
+              "titulo": "Valor por UF",
+              "tabela": "municipios",
+              "largura": "metade",
+              "x": "uf_norm",
+              "metricas": [
+                "mu_valor"
+              ],
+              "top_n": 15,
+              "ordenar": "desc",
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "cidade",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n33",
+              "tipo": "Sankey",
+              "titulo": "Tipo → UF",
+              "tabela": "municipios",
+              "largura": "metade",
+              "origem": "tipo",
+              "destino": "uf_norm",
+              "metricas": [
+                "mu_valor"
+              ],
+              "top_n": 20,
+              "responds_to": [
+                "ano_h"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "cidade",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n34",
+              "tipo": "DataTable",
+              "titulo": "Municípios · top 30",
+              "tabela": "municipios",
+              "largura": "metade",
+              "chaves": [
+                "uf_norm",
+                "cidade"
+              ],
+              "metricas": [
+                "mu_valor",
+                "mu_carga",
+                "mu_docs"
+              ],
+              "responds_to": [
+                "empresa",
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "ordem"
+              ],
+              "ordenar": "desc",
+              "top_n": 30
+            },
+            {
+              "id": "n35",
+              "tipo": "Bar",
+              "titulo": "Documentos por UF",
+              "tabela": "municipios",
+              "largura": "metade",
+              "x": "uf_norm",
+              "metricas": [
+                "mu_docs"
+              ],
+              "top_n": 15,
+              "ordenar": "desc",
+              "responds_to": [
+                "ano_h",
+                "tipo"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "cidade",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n36",
+              "tipo": "Stacked",
+              "titulo": "Valor por ano e tipo (municípios)",
+              "tabela": "municipios",
+              "largura": "metade",
+              "x": "ano",
+              "series": "tipo",
+              "metricas": [
+                "mu_valor"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "uf_norm",
+                "cidade",
+                "ordem"
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Relações (sem identificação de parceiros)",
+          "bloco": "historico",
+          "componentes": [
+            {
+              "id": "n37",
+              "tipo": "Bar",
+              "titulo": "Relações por tipo",
+              "tabela": "relacoes",
+              "largura": "metade",
+              "x": "tipo",
+              "metricas": [
+                "re_valor"
+              ],
+              "responds_to": [
+                "empresa",
+                "ano_h"
+              ],
+              "somar_sobre": [
+                "ordem"
+              ]
+            },
+            {
+              "id": "n38",
+              "tipo": "Line",
+              "titulo": "Relações por ano e tipo",
+              "tabela": "relacoes",
+              "largura": "metade",
+              "x": "ano",
+              "series": "tipo",
+              "metricas": [
+                "re_valor"
+              ],
+              "somar_sobre": [
+                "empresa",
+                "ordem"
+              ]
+            },
+            {
+              "id": "n39",
+              "tipo": "Bar",
+              "titulo": "Carga nas relações por empresa",
+              "tabela": "relacoes",
+              "largura": "metade",
+              "x": "empresa",
+              "metricas": [
+                "re_carga"
+              ],
+              "responds_to": [
+                "ano_h",
+                "tipo_rel"
+              ],
+              "somar_sobre": [
+                "ordem"
+              ]
+            },
+            {
+              "id": "n40",
+              "tipo": "DataTable",
+              "titulo": "Relações · resumo",
+              "tabela": "relacoes",
+              "largura": "metade",
+              "chaves": [
+                "empresa",
+                "tipo"
+              ],
+              "metricas": [
+                "re_valor",
+                "re_carga"
+              ],
+              "responds_to": [
+                "ano_h"
+              ],
+              "somar_sobre": [
+                "ordem"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proj",
+      "titulo": "Projeções",
+      "secoes": [
+        {
+          "titulo": "Projeções 2026–2033",
+          "bloco": "projecao",
+          "componentes": [
+            {
+              "id": "n41",
+              "tipo": "KPICard",
+              "titulo": "Total projetado",
+              "tabela": "proj_tributos",
+              "largura": "metade",
+              "metricas": [
+                "pt_v"
+              ],
+              "responds_to": [
+                "empresa",
+                "ano_p"
+              ]
+            },
+            {
+              "id": "n42",
+              "tipo": "Stacked",
+              "titulo": "Tributos projetados por ano",
+              "tabela": "proj_tributos",
+              "largura": "metade",
+              "x": "ano",
+              "series": "item",
+              "metricas": [
+                "pt_v"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n43",
+              "tipo": "Bar",
+              "titulo": "Tributos projetados da empresa no ano",
+              "tabela": "proj_tributos",
+              "largura": "metade",
+              "x": "item",
+              "metricas": [
+                "pt_v"
+              ],
+              "responds_to": [
+                "empresa",
+                "ano_p"
+              ]
+            },
+            {
+              "id": "n44",
+              "tipo": "Line",
+              "titulo": "Total projetado por empresa",
+              "tabela": "proj_tributos",
+              "largura": "metade",
+              "x": "ano",
+              "series": "empresa",
+              "metricas": [
+                "pt_v"
+              ],
+              "fixo": {
+                "item": "Total"
+              }
+            },
+            {
+              "id": "n45",
+              "tipo": "Bar",
+              "titulo": "IBS por empresa",
+              "tabela": "proj_tributos",
+              "largura": "metade",
+              "x": "empresa",
+              "metricas": [
+                "pt_v"
+              ],
+              "fixo": {
+                "item": "IBS"
+              },
+              "responds_to": [
+                "ano_p"
+              ]
+            },
+            {
+              "id": "n46",
+              "tipo": "Bar",
+              "titulo": "CBS por empresa",
+              "tabela": "proj_tributos",
+              "largura": "metade",
+              "x": "empresa",
+              "metricas": [
+                "pt_v"
+              ],
+              "fixo": {
+                "item": "CBS"
+              },
+              "responds_to": [
+                "ano_p"
+              ]
+            },
+            {
+              "id": "n47",
+              "tipo": "DataTable",
+              "titulo": "Tributos projetados · detalhe",
+              "tabela": "proj_tributos",
+              "largura": "inteira",
+              "chaves": [
+                "empresa",
+                "item"
+              ],
+              "metricas": [
+                "pt_v"
+              ],
+              "responds_to": [
+                "ano_p"
+              ],
+              "incluir_total": true
+            },
+            {
+              "id": "n48",
+              "tipo": "Stacked",
+              "titulo": "Regime antigo e IBS/CBS por ano",
+              "tabela": "proj_b3",
+              "largura": "metade",
+              "x": "ano",
+              "series": "item",
+              "metricas": [
+                "pb3_v"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n49",
+              "tipo": "Line",
+              "titulo": "Composição por ano (empresa)",
+              "tabela": "proj_b3",
+              "largura": "metade",
+              "x": "ano",
+              "series": "item",
+              "metricas": [
+                "pb3_v"
+              ],
+              "responds_to": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n50",
+              "tipo": "KPICard",
+              "titulo": "IBS/CBS no ano",
+              "tabela": "proj_b3",
+              "largura": "metade",
+              "metricas": [
+                "pb3_v"
+              ],
+              "fixo": {
+                "item": "ibs_cbs"
+              },
+              "responds_to": [
+                "empresa",
+                "ano_p"
+              ]
+            },
+            {
+              "id": "n51",
+              "tipo": "Bar",
+              "titulo": "Projeção por tipo e ano",
+              "tabela": "proj_tipo",
+              "largura": "metade",
+              "x": "ano",
+              "series": "item",
+              "metricas": [
+                "ptipo_v"
+              ],
+              "somar_sobre": [
+                "empresa"
+              ]
+            },
+            {
+              "id": "n52",
+              "tipo": "Line",
+              "titulo": "Saídas projetadas por empresa",
+              "tabela": "proj_tipo",
+              "largura": "metade",
+              "x": "ano",
+              "series": "empresa",
+              "metricas": [
+                "ptipo_v"
+              ],
+              "fixo": {
+                "item": "Saída"
+              }
+            },
+            {
+              "id": "n53",
+              "tipo": "DataTable",
+              "titulo": "Projeção por tipo · detalhe",
+              "tabela": "proj_tipo",
+              "largura": "inteira",
+              "chaves": [
+                "empresa",
+                "ano",
+                "item"
+              ],
+              "metricas": [
+                "ptipo_v"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

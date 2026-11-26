@@ -1,0 +1,86 @@
+nome: nassau-bateria
+titulo: Bateria de estresse · referência Nassau
+subtitulo: Teste de escala da engine — não é entrega; dados de outro cliente, uso
+  local
+versao_dados: extraído de Dashboard - Projeções Nassau.html
+fontes:
+  dir: ../dados
+saida: dist/nassau-bateria.html
+codificacao: gzip-b64
+tabelas:
+  carga:
+    arquivo: carga.csv
+    chaves:
+    - empresa
+    - ano
+    - tipo
+  hist_tributos:
+    arquivo: hist_tributos.csv
+    chaves:
+    - empresa
+    - ano
+    - item
+  proj_tributos:
+    arquivo: proj_tributos.csv
+    chaves:
+    - empresa
+    - ano
+    - item
+    totais:
+      item: Total
+  proj_b3:
+    arquivo: proj_b3.csv
+    chaves:
+    - empresa
+    - ano
+    - item
+    totais:
+      item: total
+  proj_tipo:
+    arquivo: proj_tipo.csv
+    chaves:
+    - empresa
+    - ano
+    - item
+  cfop:
+    arquivo: cfop.csv
+    chaves:
+    - empresa
+    - ano
+    - tipo
+    - cfop
+  ncm:
+    arquivo: ncm.csv
+    chaves:
+    - empresa
+    - ano
+    - tipo
+    - ncm
+    - ordem
+    descricao: 'NCM repete por (empresa, ano, tipo): a ordem da linha entra na chave'
+  municipios:
+    arquivo: municipios.csv
+    chaves:
+    - empresa
+    - ano
+    - tipo
+    - uf_norm
+    - cidade
+    - ordem
+    derivadas:
+      uf_norm: COALESCE(uf, uf_participante, 'NI')
+    descricao: UF vem em uf ou uf_participante conforme a empresa; normalizada por
+      derivada
+  relacoes:
+    arquivo: relacoes.csv
+    chaves:
+    - empresa
+    - ano
+    - tipo
+    - ordem
+    pii:
+    - razao_social
+    - cnpj
+orcamento:
+  html_mb: 8
+  codigo_mb: 1.2

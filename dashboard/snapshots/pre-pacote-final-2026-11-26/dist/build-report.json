@@ -1,0 +1,533 @@
+{
+  "projeto": "holambra-estilo-nassau",
+  "engine": "0.1.0",
+  "ok": true,
+  "erros": 0,
+  "avisos": 0,
+  "problemas": [],
+  "cubos": {
+    "c1": {
+      "tabela": "historico",
+      "chaves": [
+        "escopo_id",
+        "familia"
+      ],
+      "componentes": [
+        "n-k-ent-valor",
+        "n-k-ent-trib"
+      ],
+      "grupos": 48,
+      "linhas_fonte": 48,
+      "max_grupo": 1
+    },
+    "c2": {
+      "tabela": "historico",
+      "chaves": [
+        "escopo_id",
+        "familia"
+      ],
+      "componentes": [
+        "n-k-sai-valor",
+        "n-k-sai-trib"
+      ],
+      "grupos": 33,
+      "linhas_fonte": 33,
+      "max_grupo": 1
+    },
+    "c3": {
+      "tabela": "historico",
+      "chaves": [
+        "familia",
+        "fluxo",
+        "escopo_id"
+      ],
+      "componentes": [
+        "n-a1-familia",
+        "n-a2-tributos",
+        "n-a4-fluxo",
+        "n-a2-legenda"
+      ],
+      "grupos": 81,
+      "linhas_fonte": 81,
+      "max_grupo": 1
+    },
+    "c4": {
+      "tabela": "rankings_bases",
+      "chaves": [
+        "escopo_id",
+        "fluxo",
+        "familia",
+        "natureza"
+      ],
+      "componentes": [
+        "n-rk-cfop-base"
+      ],
+      "grupos": 114,
+      "linhas_fonte": 114,
+      "max_grupo": 1
+    },
+    "c5": {
+      "tabela": "rankings_top10",
+      "chaves": [
+        "codigo",
+        "escopo_id",
+        "fluxo",
+        "familia",
+        "natureza"
+      ],
+      "componentes": [
+        "n-rk-cfop-bar",
+        "n-cfop-rosca",
+        "n-rk-cfop-tab"
+      ],
+      "grupos": 625,
+      "linhas_fonte": 625,
+      "max_grupo": 1
+    },
+    "c6": {
+      "tabela": "rankings_bases",
+      "chaves": [
+        "escopo_id",
+        "fluxo",
+        "familia",
+        "natureza"
+      ],
+      "componentes": [
+        "n-rk-ncm-base"
+      ],
+      "grupos": 114,
+      "linhas_fonte": 114,
+      "max_grupo": 1
+    },
+    "c7": {
+      "tabela": "rankings_top10",
+      "chaves": [
+        "codigo",
+        "escopo_id",
+        "fluxo",
+        "familia",
+        "natureza"
+      ],
+      "componentes": [
+        "n-rk-ncm-bar",
+        "n-ncm-rosca",
+        "n-rk-ncm-tab"
+      ],
+      "grupos": 517,
+      "linhas_fonte": 517,
+      "max_grupo": 1
+    },
+    "c8": {
+      "tabela": "ncm_abc_cobertura",
+      "chaves": [
+        "escopo_id",
+        "fluxo"
+      ],
+      "componentes": [
+        "n-abc-cob"
+      ],
+      "grupos": 24,
+      "linhas_fonte": 24,
+      "max_grupo": 1
+    },
+    "c9": {
+      "tabela": "ncm_abc",
+      "chaves": [
+        "linha_excel",
+        "escopo_id",
+        "fluxo",
+        "familia",
+        "natureza"
+      ],
+      "componentes": [
+        "n-abc-tab"
+      ],
+      "grupos": 4778,
+      "linhas_fonte": 4778,
+      "max_grupo": 1
+    },
+    "c10": {
+      "tabela": "rankings_top10",
+      "chaves": [
+        "codigo",
+        "escopo_id",
+        "fluxo",
+        "familia",
+        "natureza"
+      ],
+      "componentes": [
+        "n-rk-participante-bar",
+        "n-rk-participante-tab"
+      ],
+      "grupos": 873,
+      "linhas_fonte": 873,
+      "max_grupo": 1
+    },
+    "c11": {
+      "tabela": "origem_destino",
+      "chaves": [
+        "uf_origem",
+        "uf_destino",
+        "escopo_id",
+        "fluxo"
+      ],
+      "componentes": [
+        "n-rotas-som"
+      ],
+      "grupos": 134,
+      "linhas_fonte": 172,
+      "max_grupo": 4
+    },
+    "c12": {
+      "tabela": "origem_destino",
+      "chaves": [
+        "uf_origem",
+        "uf_destino",
+        "escopo_id",
+        "fluxo"
+      ],
+      "componentes": [
+        "n-rotas-doc"
+      ],
+      "grupos": 168,
+      "linhas_fonte": 483,
+      "max_grupo": 12
+    },
+    "c13": {
+      "tabela": "origem_destino",
+      "chaves": [
+        "uf_origem",
+        "escopo_id",
+        "fluxo"
+      ],
+      "componentes": [
+        "n-uf-origem"
+      ],
+      "grupos": 125,
+      "linhas_fonte": 172,
+      "max_grupo": 4
+    },
+    "c14": {
+      "tabela": "origem_destino",
+      "chaves": [
+        "uf_destino",
+        "escopo_id",
+        "fluxo"
+      ],
+      "componentes": [
+        "n-uf-destino"
+      ],
+      "grupos": 33,
+      "linhas_fonte": 172,
+      "max_grupo": 21
+    },
+    "c15": {
+      "tabela": "fechamento_2027_2033",
+      "chaves": [
+        "escopo_id",
+        "ano",
+        "opcao",
+        "politica",
+        "eixo_base"
+      ],
+      "componentes": [
+        "n-p-kpi",
+        "n-b3",
+        "n-p3-legados",
+        "n-p-saldo-ano",
+        "n-p-deb-cred-ano",
+        "n-p-tabela-aberto",
+        "n-b1-escopo",
+        "n-b1-tab"
+      ],
+      "grupos": 1344,
+      "linhas_fonte": 1344,
+      "max_grupo": 1
+    },
+    "c16": {
+      "tabela": "projecao_familia",
+      "chaves": [
+        "ano",
+        "escopo_id",
+        "opcao",
+        "politica",
+        "eixo_base",
+        "fluxo"
+      ],
+      "componentes": [
+        "n-b2-ano",
+        "n-b-fluxo"
+      ],
+      "grupos": 1082,
+      "linhas_fonte": 1082,
+      "max_grupo": 1
+    },
+    "c17": {
+      "tabela": "projecao_familia",
+      "chaves": [
+        "familia",
+        "escopo_id",
+        "ano",
+        "opcao",
+        "politica",
+        "eixo_base",
+        "fluxo"
+      ],
+      "componentes": [
+        "n-p3-fam-tab"
+      ],
+      "grupos": 2276,
+      "linhas_fonte": 2276,
+      "max_grupo": 1
+    },
+    "c18": {
+      "tabela": "fretes_classificacao_cobertura",
+      "chaves": [
+        "escopo_id"
+      ],
+      "componentes": [
+        "n-fr-cob",
+        "n-fr-origem"
+      ],
+      "grupos": 12,
+      "linhas_fonte": 12,
+      "max_grupo": 1
+    },
+    "c19": {
+      "tabela": "fretes_classificacao",
+      "chaves": [
+        "classificacao_carga",
+        "escopo_id"
+      ],
+      "componentes": [
+        "n-fr-classe"
+      ],
+      "grupos": 29,
+      "linhas_fonte": 79,
+      "max_grupo": 10
+    },
+    "c20": {
+      "tabela": "fretes_classificacao",
+      "chaves": [
+        "uf_origem",
+        "uf_destino",
+        "escopo_id",
+        "classificacao_carga"
+      ],
+      "componentes": [
+        "n-fr-rotas"
+      ],
+      "grupos": 79,
+      "linhas_fonte": 79,
+      "max_grupo": 1
+    },
+    "c21": {
+      "tabela": "fretes_classificacao",
+      "chaves": [
+        "classificacao_carga",
+        "modelo",
+        "uf_origem",
+        "uf_destino",
+        "escopo_id"
+      ],
+      "componentes": [
+        "n-fr-tab"
+      ],
+      "grupos": 79,
+      "linhas_fonte": 79,
+      "max_grupo": 1
+    },
+    "c22": {
+      "tabela": "fretes_documentais",
+      "chaves": [
+        "modelo",
+        "escopo_id"
+      ],
+      "componentes": [
+        "n-fr-inventario"
+      ],
+      "grupos": 15,
+      "linhas_fonte": 57,
+      "max_grupo": 12
+    },
+    "c23": {
+      "tabela": "fechamento_2027_2033",
+      "chaves": [
+        "escopo_id",
+        "ano",
+        "politica",
+        "eixo_base"
+      ],
+      "componentes": [
+        "n-p3-var-kpi",
+        "n-p3-var-ano"
+      ],
+      "grupos": 672,
+      "linhas_fonte": 672,
+      "max_grupo": 1
+    },
+    "c24": {
+      "tabela": "fechamento_coorte_113",
+      "chaves": [
+        "escopo_id",
+        "ano",
+        "opcao",
+        "politica",
+        "eixo_base"
+      ],
+      "componentes": [
+        "n-c113-kpi",
+        "n-c113-margem",
+        "n-c113-wf",
+        "n-c113-tab"
+      ],
+      "grupos": 14,
+      "linhas_fonte": 14,
+      "max_grupo": 1
+    },
+    "c25": {
+      "tabela": "preco_pareado",
+      "chaves": [
+        "escopo_id",
+        "ano",
+        "opcao",
+        "fluxo",
+        "familia"
+      ],
+      "componentes": [
+        "n-pp-kpi",
+        "n-pp-ano"
+      ],
+      "grupos": 700,
+      "linhas_fonte": 700,
+      "max_grupo": 1
+    },
+    "c26": {
+      "tabela": "margem_pj",
+      "chaves": [],
+      "componentes": [
+        "n-pj-kpi",
+        "n-pj-wf"
+      ],
+      "grupos": 1,
+      "linhas_fonte": 1,
+      "max_grupo": 1
+    },
+    "c27": {
+      "tabela": "resultado_rastreado",
+      "chaves": [
+        "ato",
+        "familia",
+        "escopo_id"
+      ],
+      "componentes": [
+        "n-rr-tab"
+      ],
+      "grupos": 18,
+      "linhas_fonte": 18,
+      "max_grupo": 1
+    },
+    "c28": {
+      "tabela": "margem_coortes",
+      "chaves": [
+        "ano",
+        "estado_receita_historica",
+        "escopo_id",
+        "opcao",
+        "politica",
+        "eixo_base"
+      ],
+      "componentes": [
+        "n-mc-margem",
+        "n-mc-tab"
+      ],
+      "grupos": 280,
+      "linhas_fonte": 280,
+      "max_grupo": 1
+    }
+  },
+  "fontes": {
+    "escopos": {
+      "arquivo": "escopos.csv",
+      "sha256": "627178f64f8dc7817f7b93af99629e6afedf3266390b8669acf736c64e4ff2d5"
+    },
+    "cenarios": {
+      "arquivo": "cenarios.csv",
+      "sha256": "75d13606783a414ab499f1b0825b91a4576b1f0e2725903d8eb22032cabfadb3"
+    },
+    "historico": {
+      "arquivo": "historico_2025.csv",
+      "sha256": "14e467dd89b33c5a00913401baf499bc730d4f400691ff958ec377720aa90fe1"
+    },
+    "fechamento_2025": {
+      "arquivo": "fechamento_2025.csv",
+      "sha256": "02aa5751447be86691b7f2944570e40884b568688e7856f04364d4c3a2af5a3c"
+    },
+    "fechamento_2027_2033": {
+      "arquivo": "fechamento_2027_2033.csv",
+      "sha256": "c524f1c7fc862aea1ffae3896e13e713954514f2cd94ccc21b987baceca1114e"
+    },
+    "fechamento_coorte_113": {
+      "arquivo": "fechamento_coorte_113.csv",
+      "sha256": "fa853c5f74ba77294570c263b9ca9c4155009a93190ecf1ba282322561d9e265"
+    },
+    "projecao_familia": {
+      "arquivo": "projecao_familia_2027_2033.csv",
+      "sha256": "c328f8cc2c57b31485b66d8988662ad387fe62b37f7e5e736edf776e48cb76d3"
+    },
+    "preco_pareado": {
+      "arquivo": "preco_pareado_parcial.csv",
+      "sha256": "3cd3463821f9cfe48f2e2ea5c933e1d43aa70cccf803b53df43a4ed20c00e780"
+    },
+    "margem_pj": {
+      "arquivo": "margem_pj_2025.csv",
+      "sha256": "42c939e31837a47fefcf99f7796ee43f81fe6dddd9da73f5b713ceca72ef9f87"
+    },
+    "resultado_rastreado": {
+      "arquivo": "resultado_rastreado_2025.csv",
+      "sha256": "f01355aa1591bc1a062e604e66790011ed7569d1257787d6d3ad70fd18ef662a"
+    },
+    "margem_coortes": {
+      "arquivo": "margem_coortes_2027_2033.csv",
+      "sha256": "ab7b8ca4b687d5b717d7d1be88ddbfd278d2246e033eb9a029bfa3745eb8aa41"
+    },
+    "rankings_top10": {
+      "arquivo": "rankings_top10_2025.csv",
+      "sha256": "77a28ef56f50c1b104e6607a163c39a2162288020fc4d4e5f123d6cd7ac47eb6"
+    },
+    "rankings_bases": {
+      "arquivo": "rankings_bases_2025.csv",
+      "sha256": "049d9d00b9e838a326da6bb7f5d96b38fe49c6c5c33b00cfa93e55e33b15cc6e"
+    },
+    "ncm_abc": {
+      "arquivo": "ncm_abc_2025.csv",
+      "sha256": "29bcb8f49307bf0a03779a1d96df1ca98c6baf97dcd87f6e40324efb3fb38133"
+    },
+    "ncm_abc_cobertura": {
+      "arquivo": "ncm_abc_cobertura_2025.csv",
+      "sha256": "0010ac35fcb965deed0a2ca9fdf5b4b1914e0ed26257cc04c5873f4949e3bce5"
+    },
+    "origem_destino": {
+      "arquivo": "origem_destino_2025.csv",
+      "sha256": "b83c42a09bd827fff9480734d093a452ed3fdeede5fcf24da3a64f366434c4e5"
+    },
+    "fretes_classificacao": {
+      "arquivo": "fretes_classificacao_2025.csv",
+      "sha256": "714adb78968c945ee9dea69d3f73e2fc5040e88978c30d539b8d57c66f624475"
+    },
+    "fretes_classificacao_cobertura": {
+      "arquivo": "fretes_classificacao_cobertura_2025.csv",
+      "sha256": "0c3087fc9400be62e6ddcea8899d78334595c88b0875eb1f1b3b4534af044522"
+    },
+    "fretes_documentais": {
+      "arquivo": "fretes_documentais_2025.csv",
+      "sha256": "eb1fdf8a80f7009ee3bcf12b6a151737d09023075bb5020b06fbec1a0ca4d7a6"
+    }
+  },
+  "tamanhos": {
+    "html_bytes": 1134996,
+    "codigo_bytes": 873523,
+    "dados_bytes": 261496
+  },
+  "saida": "C:\\Users\\AndréSaadBonitoIACFS\\Documents\\Holambra\\dashboard\\dist\\holambra-estilo-nassau.html"
+}

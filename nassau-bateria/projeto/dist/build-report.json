@@ -1,0 +1,461 @@
+{
+  "projeto": "nassau-bateria",
+  "engine": "0.1.0",
+  "ok": true,
+  "erros": 0,
+  "avisos": 0,
+  "problemas": [],
+  "cubos": {
+    "c1": {
+      "tabela": "carga",
+      "chaves": [
+        "empresa",
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n01",
+        "n03",
+        "n04",
+        "n05"
+      ],
+      "grupos": 94,
+      "linhas_fonte": 94,
+      "max_grupo": 1
+    },
+    "c2": {
+      "tabela": "carga",
+      "chaves": [
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n02"
+      ],
+      "grupos": 14,
+      "linhas_fonte": 94,
+      "max_grupo": 7
+    },
+    "c3": {
+      "tabela": "hist_tributos",
+      "chaves": [
+        "ano",
+        "item"
+      ],
+      "componentes": [
+        "n06"
+      ],
+      "grupos": 42,
+      "linhas_fonte": 282,
+      "max_grupo": 7
+    },
+    "c4": {
+      "tabela": "hist_tributos",
+      "chaves": [
+        "item",
+        "empresa",
+        "ano"
+      ],
+      "componentes": [
+        "n07",
+        "n08",
+        "n10"
+      ],
+      "grupos": 282,
+      "linhas_fonte": 282,
+      "max_grupo": 1
+    },
+    "c5": {
+      "tabela": "hist_tributos",
+      "chaves": [
+        "empresa",
+        "ano"
+      ],
+      "componentes": [
+        "n09"
+      ],
+      "grupos": 47,
+      "linhas_fonte": 282,
+      "max_grupo": 6
+    },
+    "c6": {
+      "tabela": "cfop",
+      "chaves": [
+        "cfop",
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n15",
+        "n16",
+        "n17",
+        "n18"
+      ],
+      "grupos": 882,
+      "linhas_fonte": 2099,
+      "max_grupo": 7
+    },
+    "c7": {
+      "tabela": "cfop",
+      "chaves": [
+        "cfop",
+        "empresa",
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n19"
+      ],
+      "grupos": 2099,
+      "linhas_fonte": 2099,
+      "max_grupo": 1
+    },
+    "c8": {
+      "tabela": "cfop",
+      "chaves": [
+        "ano",
+        "tipo",
+        "empresa"
+      ],
+      "componentes": [
+        "n20"
+      ],
+      "grupos": 96,
+      "linhas_fonte": 2099,
+      "max_grupo": 61
+    },
+    "c9": {
+      "tabela": "ncm",
+      "chaves": [
+        "ncm",
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n21",
+        "n22",
+        "n23",
+        "n24",
+        "n25",
+        "n26",
+        "n27",
+        "n28"
+      ],
+      "grupos": 13504,
+      "linhas_fonte": 34342,
+      "max_grupo": 810
+    },
+    "c10": {
+      "tabela": "ncm",
+      "chaves": [
+        "ncm",
+        "empresa",
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n29",
+        "n31"
+      ],
+      "grupos": 25674,
+      "linhas_fonte": 34342,
+      "max_grupo": 746
+    },
+    "c11": {
+      "tabela": "ncm",
+      "chaves": [
+        "empresa",
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n30"
+      ],
+      "grupos": 94,
+      "linhas_fonte": 34342,
+      "max_grupo": 2019
+    },
+    "c12": {
+      "tabela": "municipios",
+      "chaves": [
+        "uf_norm",
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n32",
+        "n33",
+        "n35"
+      ],
+      "grupos": 296,
+      "linhas_fonte": 9211,
+      "max_grupo": 263
+    },
+    "c13": {
+      "tabela": "municipios",
+      "chaves": [
+        "uf_norm",
+        "cidade",
+        "empresa",
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n34"
+      ],
+      "grupos": 9211,
+      "linhas_fonte": 9211,
+      "max_grupo": 1
+    },
+    "c14": {
+      "tabela": "municipios",
+      "chaves": [
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n36"
+      ],
+      "grupos": 14,
+      "linhas_fonte": 9211,
+      "max_grupo": 953
+    },
+    "c15": {
+      "tabela": "relacoes",
+      "chaves": [
+        "tipo",
+        "empresa",
+        "ano"
+      ],
+      "componentes": [
+        "n37",
+        "n39",
+        "n40"
+      ],
+      "grupos": 141,
+      "linhas_fonte": 40700,
+      "max_grupo": 2088
+    },
+    "c16": {
+      "tabela": "relacoes",
+      "chaves": [
+        "ano",
+        "tipo"
+      ],
+      "componentes": [
+        "n38"
+      ],
+      "grupos": 21,
+      "linhas_fonte": 40700,
+      "max_grupo": 3813
+    },
+    "c17": {
+      "tabela": "proj_tributos",
+      "chaves": [
+        "empresa",
+        "ano"
+      ],
+      "componentes": [
+        "n41"
+      ],
+      "grupos": 56,
+      "linhas_fonte": 56,
+      "max_grupo": 1
+    },
+    "c18": {
+      "tabela": "proj_tributos",
+      "chaves": [
+        "ano",
+        "item"
+      ],
+      "componentes": [
+        "n42"
+      ],
+      "grupos": 72,
+      "linhas_fonte": 504,
+      "max_grupo": 7
+    },
+    "c19": {
+      "tabela": "proj_tributos",
+      "chaves": [
+        "item",
+        "empresa",
+        "ano"
+      ],
+      "componentes": [
+        "n43",
+        "n47"
+      ],
+      "grupos": 504,
+      "linhas_fonte": 504,
+      "max_grupo": 1
+    },
+    "c20": {
+      "tabela": "proj_tributos",
+      "chaves": [
+        "ano",
+        "empresa"
+      ],
+      "componentes": [
+        "n44"
+      ],
+      "grupos": 56,
+      "linhas_fonte": 56,
+      "max_grupo": 1
+    },
+    "c21": {
+      "tabela": "proj_tributos",
+      "chaves": [
+        "empresa",
+        "ano"
+      ],
+      "componentes": [
+        "n45"
+      ],
+      "grupos": 56,
+      "linhas_fonte": 56,
+      "max_grupo": 1
+    },
+    "c22": {
+      "tabela": "proj_tributos",
+      "chaves": [
+        "empresa",
+        "ano"
+      ],
+      "componentes": [
+        "n46"
+      ],
+      "grupos": 56,
+      "linhas_fonte": 56,
+      "max_grupo": 1
+    },
+    "c23": {
+      "tabela": "proj_b3",
+      "chaves": [
+        "ano",
+        "item"
+      ],
+      "componentes": [
+        "n48"
+      ],
+      "grupos": 24,
+      "linhas_fonte": 168,
+      "max_grupo": 7
+    },
+    "c24": {
+      "tabela": "proj_b3",
+      "chaves": [
+        "ano",
+        "item",
+        "empresa"
+      ],
+      "componentes": [
+        "n49"
+      ],
+      "grupos": 168,
+      "linhas_fonte": 168,
+      "max_grupo": 1
+    },
+    "c25": {
+      "tabela": "proj_b3",
+      "chaves": [
+        "empresa",
+        "ano"
+      ],
+      "componentes": [
+        "n50"
+      ],
+      "grupos": 56,
+      "linhas_fonte": 56,
+      "max_grupo": 1
+    },
+    "c26": {
+      "tabela": "proj_tipo",
+      "chaves": [
+        "ano",
+        "item"
+      ],
+      "componentes": [
+        "n51"
+      ],
+      "grupos": 16,
+      "linhas_fonte": 112,
+      "max_grupo": 7
+    },
+    "c27": {
+      "tabela": "proj_tipo",
+      "chaves": [
+        "ano",
+        "empresa"
+      ],
+      "componentes": [
+        "n52"
+      ],
+      "grupos": 56,
+      "linhas_fonte": 56,
+      "max_grupo": 1
+    },
+    "c28": {
+      "tabela": "proj_tipo",
+      "chaves": [
+        "empresa",
+        "ano",
+        "item"
+      ],
+      "componentes": [
+        "n53"
+      ],
+      "grupos": 112,
+      "linhas_fonte": 112,
+      "max_grupo": 1
+    }
+  },
+  "fontes": {
+    "carga": {
+      "arquivo": "carga.csv",
+      "sha256": "9104f1923fe4db2ad33d7fccbc8a156234d30c152b34eb8784dc44f54f28aa8a"
+    },
+    "hist_tributos": {
+      "arquivo": "hist_tributos.csv",
+      "sha256": "5e065e5de4cd489d9d96aee7f70ae16274a76abc304e014324c25569707e3631"
+    },
+    "proj_tributos": {
+      "arquivo": "proj_tributos.csv",
+      "sha256": "d77c39a30382a82c475b3ffcb0cf5665fa64918178190a643085264dff978913"
+    },
+    "proj_b3": {
+      "arquivo": "proj_b3.csv",
+      "sha256": "35e0b4b138d685fc58f045b9392e173a57723eb5831b3b735de8bcf8cb044f4a"
+    },
+    "proj_tipo": {
+      "arquivo": "proj_tipo.csv",
+      "sha256": "fdb1f31a81eff82b8ed819473cd028a604542ed70432d98f05ad0463b662a3ab"
+    },
+    "cfop": {
+      "arquivo": "cfop.csv",
+      "sha256": "0c48681c3354be3712e497ed0961f09719f039c5b2f30509e53295481e9840cd"
+    },
+    "ncm": {
+      "arquivo": "ncm.csv",
+      "sha256": "ad65e4c49957d7d93f935e083730cadcb6ca281c4c951f5bf42058dacfba307d"
+    },
+    "municipios": {
+      "arquivo": "municipios.csv",
+      "sha256": "d3a35b73d85fee65a27e45fb11d2d7f9fa73e0a1d3596c5851ecd560018ecdc7"
+    },
+    "relacoes": {
+      "arquivo": "relacoes.csv",
+      "sha256": "5545ebdee2775682fe59197e179a9cc90dc7293099b1c4af4d1a67d9c0afe46b"
+    }
+  },
+  "tamanhos": {
+    "html_bytes": 1665507,
+    "codigo_bytes": 835377,
+    "dados_bytes": 830120
+  },
+  "saida": "C:\\Users\\AndréSaadBonitoIACFS\\Documents\\Holambra\\nassau-bateria\\projeto\\dist\\nassau-bateria.html"
+}

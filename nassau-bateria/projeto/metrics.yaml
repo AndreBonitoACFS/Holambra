@@ -1,0 +1,191 @@
+metricas:
+  carga_v:
+    rotulo: Carga
+    tabela: carga
+    coluna: valor
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  ht_v:
+    rotulo: Tributo (histórico)
+    tabela: hist_tributos
+    coluna: valor
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  pt_v:
+    rotulo: Tributo projetado
+    tabela: proj_tributos
+    coluna: valor
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  pb3_v:
+    rotulo: Composição projetada
+    tabela: proj_b3
+    coluna: valor
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  ptipo_v:
+    rotulo: Projeção por tipo
+    tabela: proj_tipo
+    coluna: valor
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  cf_valor:
+    rotulo: Valor (CFOP)
+    tabela: cfop
+    coluna: valor_total
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  cf_carga:
+    rotulo: Carga (CFOP)
+    tabela: cfop
+    coluna: carga_total
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  nc_valor:
+    rotulo: Valor (NCM)
+    tabela: ncm
+    coluna: valor_total
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  nc_carga:
+    rotulo: Carga (NCM)
+    tabela: ncm
+    coluna: carga_total
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  nc_aliq:
+    rotulo: Alíquota efetiva (NCM)
+    tabela: ncm
+    num: carga_total
+    den: valor_total
+    unidade: fracao
+    base: documental
+    agregacao: razao
+  mu_valor:
+    rotulo: Valor (município)
+    tabela: municipios
+    coluna: valor_total
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  mu_carga:
+    rotulo: Carga (município)
+    tabela: municipios
+    coluna: carga_total
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  mu_docs:
+    rotulo: Documentos
+    tabela: municipios
+    coluna: qtd_documentos
+    unidade: contagem
+    base: documental
+    agregacao: soma
+  re_valor:
+    rotulo: Valor (relações)
+    tabela: relacoes
+    coluna: valor_total
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  re_carga:
+    rotulo: Carga (relações)
+    tabela: relacoes
+    coluna: carga_total
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  cf_icms:
+    rotulo: ICMS (CFOP)
+    tabela: cfop
+    coluna: icms
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  nc_icms:
+    rotulo: ICMS (NCM)
+    tabela: ncm
+    coluna: icms
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  cf_icms_st:
+    rotulo: ICMS-ST (CFOP)
+    tabela: cfop
+    coluna: icms_st
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  nc_icms_st:
+    rotulo: ICMS-ST (NCM)
+    tabela: ncm
+    coluna: icms_st
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  cf_ipi:
+    rotulo: IPI (CFOP)
+    tabela: cfop
+    coluna: ipi
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  nc_ipi:
+    rotulo: IPI (NCM)
+    tabela: ncm
+    coluna: ipi
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  cf_pis:
+    rotulo: PIS (CFOP)
+    tabela: cfop
+    coluna: pis
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  nc_pis:
+    rotulo: PIS (NCM)
+    tabela: ncm
+    coluna: pis
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  cf_cofins:
+    rotulo: Cofins (CFOP)
+    tabela: cfop
+    coluna: cofins
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  nc_cofins:
+    rotulo: Cofins (NCM)
+    tabela: ncm
+    coluna: cofins
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  cf_iss:
+    rotulo: ISS (CFOP)
+    tabela: cfop
+    coluna: iss
+    unidade: BRL
+    base: documental
+    agregacao: soma
+  nc_iss:
+    rotulo: ISS (NCM)
+    tabela: ncm
+    coluna: iss
+    unidade: BRL
+    base: documental
+    agregacao: soma

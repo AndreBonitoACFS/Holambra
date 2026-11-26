@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>hero-banner</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#05070C; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; }
+  .stage {
+    position:relative; width:1600px; height:840px; overflow:hidden;
+    background:#0A0E16;
+  }
+  .stage::before { /* dot grid */
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(circle, rgba(148,163,184,.14) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+  .glow-a { position:absolute; width:900px; height:900px; left:-260px; top:-380px; border-radius:50%;
+    background:radial-gradient(circle, rgba(37,99,235,.22), transparent 62%); }
+  .glow-b { position:absolute; width:900px; height:900px; right:-240px; bottom:-420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(62,207,142,.16), transparent 62%); }
+
+  /* ---------- left copy ---------- */
+  .copy { position:absolute; left:88px; top:170px; width:620px; z-index:5; }
+  .pill {
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; letter-spacing:2.5px; font-weight:600; color:#7DD3FC;
+    border:1px solid rgba(125,211,252,.35); background:rgba(125,211,252,.07);
+    padding:7px 14px; border-radius:999px; margin-bottom:26px;
+  }
+  .pill i { width:7px; height:7px; border-radius:50%; background:#3ECF8E; display:inline-block; }
+  h1 { font-size:74px; line-height:1.04; color:#F1F5F9; font-weight:800; letter-spacing:-1.5px; }
+  h1 .grad {
+    background:linear-gradient(92deg,#60A5FA 0%,#3ECF8E 55%,#FBBF24 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .tag { margin-top:22px; font-size:20px; line-height:1.55; color:#94A3B8; }
+  .tag b { color:#E2E8F0; font-weight:600; }
+  .chips { display:flex; gap:10px; margin-top:30px; flex-wrap:wrap; }
+  .chip {
+    font-size:14px; color:#CBD5E1; border:1px solid rgba(148,163,184,.28);
+    background:rgba(15,23,42,.55); padding:8px 14px; border-radius:9px;
+  }
+  .chip b { color:#F8FAFC; margin-right:5px; }
+  .cmd {
+    margin-top:34px; display:inline-flex; align-items:center; gap:12px;
+    font-family:Consolas,"Cascadia Mono",monospace; font-size:16.5px;
+    color:#A7F3D0; background:#0B1512; border:1px solid rgba(62,207,142,.35);
+    padding:14px 20px; border-radius:11px;
+  }
+  .cmd .ps { color:#3ECF8E; font-weight:700; }
+  .foot { margin-top:22px; font-size:14px; color:#64748B; letter-spacing:.3px; }
+
+  /* ---------- stacked boards ---------- */
+  .deck { position:absolute; right:-30px; top:0; width:830px; height:840px; z-index:4; }
+  .board {
+    position:absolute; width:520px; height:330px; border-radius:14px; overflow:hidden;
+    box-shadow:0 40px 80px rgba(0,0,0,.55), 0 12px 28px rgba(0,0,0,.4);
+  }
+  .b-mocha    { right:60px;  top:52px;  transform:rotate(5deg);  background:#1E1E2E; border:1px solid #313244; }
+  .b-crisp    { right:210px; top:236px; transform:rotate(-4deg); background:#FFFFFF; border:1px solid #E2E8F0; z-index:2; }
+  .b-supabase { right:40px;  top:436px; transform:rotate(2.5deg); background:#0D110F; border:1px solid #26302B; z-index:3; }
+
+  .bh { display:flex; align-items:center; justify-content:space-between; padding:13px 16px 10px; }
+  .bh .t { font-size:13.5px; font-weight:700; letter-spacing:.2px; }
+  .bh .d { font-size:10.5px; padding:4px 9px; border-radius:6px; }
+  .krow { display:flex; gap:8px; padding:0 16px; }
+  .kpi { flex:1; border-radius:9px; padding:9px 11px; }
+  .kpi .l { font-size:9.5px; letter-spacing:.6px; text-transform:uppercase; opacity:.72; }
+  .kpi .v { font-size:19px; font-weight:750; margin-top:3px; letter-spacing:-.3px; }
+  .kpi .s { font-size:10px; margin-top:2px; font-weight:600; }
+  .crow { display:flex; gap:8px; padding:10px 16px 0; }
+  .panel { border-radius:9px; padding:9px 11px 7px; }
+  .panel .pt { font-size:10px; letter-spacing:.5px; text-transform:uppercase; opacity:.7; margin-bottom:6px; }
+  .bars { display:flex; align-items:flex-end; gap:5px; height:74px; }
+  .bars i { flex:1; border-radius:2.5px 2.5px 0 0; display:block; }
+  .rows { display:flex; flex-direction:column; gap:6px; }
+  .rw { display:flex; align-items:center; gap:7px; font-size:10.5px; }
+  .rw .nm { width:58px; white-space:nowrap; overflow:hidden; }
+  .rw .tr { flex:1; height:6px; border-radius:3px; overflow:hidden; }
+  .rw .fl { height:100%; border-radius:3px; display:block; }
+  .rw .pc { width:30px; text-align:right; font-weight:650; }
+
+  /* mocha theme */
+  .b-mocha { color:#CDD6F4; }
+  .b-mocha .bh .t { color:#F5F0FF; }
+  .b-mocha .bh .d { background:#313244; color:#B4BEFE; }
+  .b-mocha .kpi { background:#27273A; border:1px solid #313244; }
+  .b-mocha .kpi .s.up { color:#69A244; } .b-mocha .kpi .s.dn { color:#D25C8F; }
+  .b-mocha .panel { background:#27273A; border:1px solid #313244; }
+  /* crisp theme */
+  .b-crisp { color:#334155; }
+  .b-crisp .bh .t { color:#0F172A; }
+  .b-crisp .bh .d { background:#F1F5F9; color:#475569; border:1px solid #E2E8F0; }
+  .b-crisp .kpi { background:#F8FAFC; border:1px solid #E2E8F0; }
+  .b-crisp .kpi .v { color:#0F172A; }
+  .b-crisp .kpi .s.up { color:#16A34A; } .b-crisp .kpi .s.dn { color:#DC2626; }
+  .b-crisp .panel { background:#F8FAFC; border:1px solid #E2E8F0; }
+  .b-crisp .rw .tr { background:#EDF2F7; }
+  /* supabase theme */
+  .b-supabase { color:#C8D2CC; }
+  .b-supabase .bh .t { color:#EFF5F1; }
+  .b-supabase .bh .d { background:#17201B; color:#3ECF8E; border:1px solid #26302B; }
+  .b-supabase .kpi { background:#131A16; border:1px solid #26302B; }
+  .b-supabase .kpi .v { color:#F2F7F4; }
+  .b-supabase .kpi .s.up { color:#3ECF8E; } .b-supabase .kpi .s.dn { color:#E5484D; }
+  .b-supabase .panel { background:#131A16; border:1px solid #26302B; }
+  .b-supabase .rw .tr { background:#1C2420; }
+  .b-mocha .rw .tr { background:#313244; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="glow-a"></div><div class="glow-b"></div>
+
+  <div class="copy">
+    <span class="pill"><i></i>AGENT SKILL · SINGLE-FILE HTML DASHBOARDS</span>
+    <h1>Awesome<br><span class="grad">Dashboard</span> Skill</h1>
+    <div class="tag">Any data — <b>a spreadsheet, a research topic, or a live feed</b> — becomes a dense, interactive dashboard. One file. No build. No CDN.</div>
+    <div class="chips">
+      <span class="chip"><b>10</b> themes</span>
+      <span class="chip"><b>16</b> widgets</span>
+      <span class="chip"><b>5</b> interactions</span>
+      <span class="chip"><b>3</b> data modes</span>
+    </div>
+    <div class="cmd"><span class="ps">$</span> npx skills add shinwood/awesome-dashboard-skill</div>
+    <div class="foot">Claude Code · Codex · Cursor · Windsurf · Gemini CLI &nbsp;—&nbsp; MIT · @shinwood</div>
+  </div>
+
+  <div class="deck">
+    <!-- Mocha (back) -->
+    <div class="board b-mocha">
+      <div class="bh"><span class="t">Reading &amp; Habits</span><span class="d">Jul 1 – Aug 31</span></div>
+      <div class="krow">
+        <div class="kpi"><div class="l">Pages read</div><div class="v">12,408</div><div class="s up">▲ 9.2%</div></div>
+        <div class="kpi"><div class="l">Streak</div><div class="v">45 d</div><div class="s up">▲ best</div></div>
+        <div class="kpi"><div class="l">Focus hrs</div><div class="v">128.5</div><div class="s dn">▼ 3.1%</div></div>
+      </div>
+      <div class="crow">
+        <div class="panel" style="width:286px">
+          <div class="pt">Weekly focus</div>
+          <div class="bars">
+            <i style="height:38%;background:#1F89A8"></i><i style="height:55%;background:#1F89A8"></i>
+            <i style="height:47%;background:#1F89A8"></i><i style="height:72%;background:#1F89A8"></i>
+            <i style="height:60%;background:#8C6FD0"></i><i style="height:88%;background:#8C6FD0"></i>
+            <i style="height:76%;background:#8C6FD0"></i><i style="height:96%;background:#69A244"></i>
+          </div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="pt">By category</div>
+          <div class="rows">
+            <div class="rw"><span class="nm">Fiction</span><span class="tr"><span class="fl" style="width:86%;background:#1F89A8"></span></span><span class="pc">86</span></div>
+            <div class="rw"><span class="nm">Tech</span><span class="tr"><span class="fl" style="width:64%;background:#69A244"></span></span><span class="pc">64</span></div>
+            <div class="rw"><span class="nm">History</span><span class="tr"><span class="fl" style="width:41%;background:#8C6FD0"></span></span><span class="pc">41</span></div>
+            <div class="rw"><span class="nm">Essays</span><span class="tr"><span class="fl" style="width:27%;background:#D25C8F"></span></span><span class="pc">27</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crisp (middle) -->
+    <div class="board b-crisp">
+      <div class="bh"><span class="t">Q3 Sales Overview</span><span class="d">📅 Jun 1 – Aug 31, 2026</span></div>
+      <div class="krow">
+        <div class="kpi"><div class="l">Revenue</div><div class="v">¥48.2M</div><div class="s up">▲ 14.2%</div></div>
+        <div class="kpi"><div class="l">Orders</div><div class="v">21,480</div><div class="s up">▲ 6.8%</div></div>
+        <div class="kpi"><div class="l">Churn</div><div class="v">2.1%</div><div class="s up">▼ 0.4pp</div></div>
+      </div>
+      <div class="crow">
+        <div class="panel" style="width:286px">
+          <div class="pt">Monthly revenue vs target</div>
+          <div class="bars">
+            <i style="height:44%;background:#2563EB"></i><i style="height:52%;background:#2563EB"></i>
+            <i style="height:49%;background:#2563EB"></i><i style="height:66%;background:#2563EB"></i>
+            <i style="height:61%;background:#0891B2"></i><i style="height:78%;background:#0891B2"></i>
+            <i style="height:72%;background:#D97706"></i><i style="height:92%;background:#2563EB"></i>
+          </div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="pt">Top regions</div>
+          <div class="rows">
+            <div class="rw"><span class="nm">East</span><span class="tr"><span class="fl" style="width:92%;background:#2563EB"></span></span><span class="pc">92</span></div>
+            <div class="rw"><span class="nm">South</span><span class="tr"><span class="fl" style="width:74%;background:#0891B2"></span></span><span class="pc">74</span></div>
+            <div class="rw"><span class="nm">Central</span><span class="tr"><span class="fl" style="width:58%;background:#D97706"></span></span><span class="pc">58</span></div>
+            <div class="rw"><span class="nm">North</span><span class="tr"><span class="fl" style="width:33%;background:#7C3AED"></span></span><span class="pc">33</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supabase (front) -->
+    <div class="board b-supabase">
+      <div class="bh"><span class="t">Service Monitor</span><span class="d">POLL 60s · LIVE</span></div>
+      <div class="krow">
+        <div class="kpi"><div class="l">Uptime</div><div class="v">99.98%</div><div class="s up">● OK</div></div>
+        <div class="kpi"><div class="l">P99 latency</div><div class="v">218 ms</div><div class="s up">▼ 12ms</div></div>
+        <div class="kpi"><div class="l">Error rate</div><div class="v">0.42%</div><div class="s dn">▲ 0.1pp</div></div>
+      </div>
+      <div class="crow">
+        <div class="panel" style="width:286px">
+          <div class="pt">Requests / min</div>
+          <div class="bars">
+            <i style="height:52%;background:#2EA873"></i><i style="height:60%;background:#2EA873"></i>
+            <i style="height:57%;background:#2EA873"></i><i style="height:71%;background:#2EA873"></i>
+            <i style="height:64%;background:#2EA873"></i><i style="height:83%;background:#3ECF8E"></i>
+            <i style="height:90%;background:#3ECF8E"></i><i style="height:78%;background:#2EA873"></i>
+          </div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="pt">Error budget</div>
+          <div class="rows">
+            <div class="rw"><span class="nm">api-core</span><span class="tr"><span class="fl" style="width:88%;background:#3ECF8E"></span></span><span class="pc">88</span></div>
+            <div class="rw"><span class="nm">auth</span><span class="tr"><span class="fl" style="width:76%;background:#4E8CD9"></span></span><span class="pc">76</span></div>
+            <div class="rw"><span class="nm">ingest</span><span class="tr"><span class="fl" style="width:54%;background:#BB8009"></span></span><span class="pc">54</span></div>
+            <div class="rw"><span class="nm">edge</span><span class="tr"><span class="fl" style="width:37%;background:#E5484D"></span></span><span class="pc">37</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "skill_name": "awesome-dashboard-skill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我这有一份门店销售数据(CSV):\n月份,华东,华南,华北,线上\n2026-01,420,310,280,510\n2026-02,380,290,260,545\n2026-03,455,335,275,600\n2026-04,470,342,268,632\n2026-05,502,360,281,689\n2026-06,548,371,290,760\n2026-07,530,365,278,742\n2026-08,610,402,301,835\n帮我做一个能直接发给老板看的页面,要能看出哪个区域在涨哪个在掉,风格用暗色的。",
+      "expected_output": "单文件 HTML dashboard:Excel/数据导入模式;含 KPI 行、趋势图、区域对比、语义色正确(华北疲软应有弱化/警示表达);暗色预设之一;数据内嵌于 #dashboard-data 块;页脚有数据溯源;无 CDN 依赖。",
+      "files": [],
+      "assertions": [
+        "single-file-no-cdn: 产物是单个自包含 HTML,无任何外部 <script src>/<link href> 指向 http(s) 地址",
+        "data-contract-block: 数据内嵌于 <script id=\"dashboard-data\" type=\"application/json\"> 块且可被 JSON.parse",
+        "dark-theme-applied: 页面背景为暗色(符合 10 套预设中的暗色系之一)",
+        "north-weakness-flagged: 华北的疲软有可见的差异化表达(弱化/警示色/下滑标注)",
+        "numbers-consistent: KPI 数值与内嵌数据的计算结果一致",
+        "provenance-footer: 页脚含数据来源与更新时间"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "帮我调研一下2026年全球人形机器人行业的现状,整理成一个看板页面,我要在部门分享会上用投影展示,数字要靠谱,别瞎编。",
+      "expected_output": "agent 调研模式:实际检索多来源;dashboard 含来源列表分区、◆ 估算标注、页脚汇编声明;布局为调研原型;单文件无 CDN。",
+      "files": [],
+      "assertions": [
+        "single-file-no-cdn: 产物是单个自包含 HTML,无任何外部 CDN 引用",
+        "real-research-done: 数字来自真实检索,来源为可查证的真实机构/媒体",
+        "sources-section: 看板含信息来源分区,≥3 个来源且带日期",
+        "estimate-markers: 存在 ◆ 估算标注,页脚注明含义",
+        "compilation-footer: 页脚含 AI 汇编声明与日期",
+        "data-contract-block: 数据内嵌于 dashboard-data JSON 块"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "给我做一个服务器监控看板的模板,数据先用假的,之后我会写脚本每小时把 Prometheus 的数据灌进去刷新,告诉我怎么刷。",
+      "expected_output": "固定源轮询模式:数据严格隔离在 #dashboard-data JSON 块;附 refresh.md;页脚含 POLL/LAST/NEXT;监控布局原型;语义色正确。",
+      "files": [],
+      "assertions": [
+        "single-file-no-cdn: 产物是单个自包含 HTML,无任何外部 CDN 引用",
+        "strict-data-separation: 数据只存在于 dashboard-data JSON 块,渲染代码无散落数据字面量",
+        "refresh-guide-exists: 附刷新说明文档,含 schema 与只换数据重新生成的步骤",
+        "polling-footer: 页脚含 POLL/LAST/NEXT 轮询状态",
+        "monitoring-archetype: 监控布局原型且状态色语义正确(延迟/错误率上升为坏色)",
+        "refresh-actually-works: 按说明替换数据块后页面仍正确渲染"
+      ]
+    }
+  ]
+}

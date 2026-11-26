@@ -1,0 +1,250 @@
+# CÓPIA "CLIQUE" de estilo-nassau/ (GERADO por aplicar-clique.py; não editar à mão).
+# Igual à origem + filtro por clique em 15 quadros. A origem não muda.
+# Holambra · camada de projeto da dashboard-engine (leiaute da Nassau). GERADO por estilo-nassau/gerar_config.py.
+# Fonte: pacote final do Caio de 26/11/2026, esquema 3.0 (somente leitura). Tabelas e estados vêm de ../project.yaml.
+# Build: python ~/.claude/skills/dashboard-engine/engine/build/build.py --projeto estilo-nassau
+# Mesmas fontes e métricas da dashboard principal (../metrics.yaml); só o leiaute segue o da Nassau.
+nome: holambra-estilo-nassau-clique
+titulo: Holambra
+subtitulo: Histórico 2025, benefícios 2025 e carga líquida gerencial 2027–2033
+versao_dados: Holambra - dashboard - 26-11-2026 · esquema 3.0
+engine: 0.1.0
+fontes:
+  dir: "../../Documentos p Desenvolvimento/Holambra - Pacote final para dashboard do Andre - 2026-11-26/dados"
+  manifesto: "../../Documentos p Desenvolvimento/Holambra - Pacote final para dashboard do Andre - 2026-11-26/manifesto.json"
+  overlay: ../fechamento
+saida: ../dist/holambra-estilo-nassau-clique.html
+metricas: ../metrics.yaml
+codificacao: gzip-b64
+adaptador: ../adaptador.py
+
+tabelas:
+  escopos:
+    arquivo: escopos.csv
+    chaves: [escopo_id]
+    descricao: Unidades e Consolidado (rótulos e ordem do filtro)
+  cenarios:
+    arquivo: cenarios.csv
+    chaves: [cenario_id]
+    descricao: "Alternativas: cenario_id = 4·base_id + 2·opcao_id + politica_id"
+  historico:
+    arquivo: historico_2025.csv
+    chaves: [escopo_id, ano, fluxo, familia, base]
+    descricao: Histórico 2025 no grão do Resumo consolidado; base somável e documental são universos distintos
+  fechamento_2025:
+    arquivo: fechamento_2025.csv
+    chaves: [escopo_id, ano, indicador]
+    substituivel: true
+    descricao: Componentes, apurações e referências contábeis de 2025
+    derivadas:
+      valor_brl: "CASE WHEN unidade = 'BRL' THEN valor END"
+      valor_fracao: "CASE WHEN unidade = 'fracao' THEN valor END"
+      grandeza: >-
+        CASE
+          WHEN indicador IN ('receita_referencia_ecd', 'receita_referencia_0111', 'receita_referencia_hipotese_ecd', 'receita_conciliada') THEN 'Receita de referência'
+          WHEN indicador = 'iss_proprio_reconhecido_ecd' THEN 'Posição contábil (ECD)'
+          WHEN indicador = 'iss_pagamento_conciliado' THEN 'Caixa (pagamento)'
+          WHEN indicador = 'difal_entradas_ja_no_e110' THEN 'Componente já incluído no E110'
+          WHEN indicador IN ('integral', 'percentual_integral') THEN 'Carga integral'
+          ELSE 'Apuração declarada'
+        END
+  carga_auditada:
+    arquivo: carga_gerencial_auditada_2027_2033.csv
+    chaves: [escopo_id, ano, opcao, base_id, politica]
+    descricao: >-
+      Carga líquida gerencial auditada (revisão liberada em 25/11/2026): mesma carteira com e sem opção, preço total
+      preservado, IBS/CBS fora das bases de ICMS e ISS. Carga = saldos de IBS, CBS e ICMS + ST + ISS + IPI.
+    juntar:
+      - tabela: cenarios
+        por: [opcao, base_id, politica]
+        colunas: [eixo_base]
+        substitui: [base_id]
+  sensibilidade_creditos:
+    arquivo: sensibilidade_creditos_2027_2033.csv
+    chaves: [escopo_id, ano, opcao, base_id, politica, aproveitamento_fracao]
+    descricao: Carga líquida com aproveitamento de 0%, 50% e 100% do crédito potencial (mesmo percentual nos três tributos)
+    juntar:
+      - tabela: cenarios
+        por: [opcao, base_id, politica]
+        colunas: [eixo_base]
+        substitui: [base_id]
+  beneficios_cnpj:
+    arquivo: beneficios_2025_por_cnpj.csv
+    chaves: [escopo_id, ano]
+    descricao: Benefícios de 2025 por CNPJ e consolidado já fechado pelos 11 livros auditados
+  beneficios_codigo:
+    arquivo: beneficios_2025_por_codigo.csv
+    chaves: [escopo_id, ano, codigo_fiscal, tipo_item]
+    descricao: Detalhe por CNPJ, código fiscal e tipo de item (F100 com código vazio); sem linha de consolidado
+  fechamento_coorte_113:
+    arquivo: fechamento_coorte_113.csv
+    chaves: [escopo_id, ano, opcao, base_id, politica, coorte_id]
+    substituivel: true
+    descricao: Coorte fixa de 113 vendas (Consolidado, SEM, fora das bases), duas políticas; usada na área 4
+    juntar:
+      - tabela: cenarios
+        por: [opcao, base_id, politica]
+        colunas: [eixo_base]
+        substitui: [base_id]
+  projecao_familia:
+    arquivo: projecao_familia_2027_2033.csv
+    chaves: [escopo_id, ano, cenario_id, fluxo, familia]
+    descricao: Totais conhecidos por cenário, fluxo e família; IBS/CBS de entrada é crédito potencial, de saída é débito
+    juntar:
+      - tabela: cenarios
+        por: [cenario_id]
+        colunas: [opcao, politica, eixo_base]
+        chave_equivalente: true
+  preco_pareado:
+    arquivo: preco_pareado_parcial.csv
+    chaves: [escopo_id, ano, opcao, base_id, fluxo, familia]
+    descricao: Interseção entre políticas de preço, com opção e eixo fixos; preços parciais, sem margem final nem COM/SEM
+  margem_pj:
+    arquivo: margem_pj_2025.csv
+    chaves: [escopo_id, ano]
+    descricao: ECF da PJ; receita líquida do demonstrativo, sem rateio
+  resultado_rastreado:
+    arquivo: resultado_rastreado_2025.csv
+    chaves: [escopo_id, ano, ato, familia]
+    descricao: Subconjunto com baixas rastreadas por CNPJ; não é DRE por unidade
+  margem_coortes:
+    arquivo: margem_coortes_2027_2033.csv
+    chaves: [escopo_id, ano, ato, familia, opcao, base_id, politica, estado_receita_historica]
+    descricao: Subconjuntos rastreados com preço modelado e CPV constante; alcance diferente da coorte de 113 vendas
+    juntar:
+      - tabela: cenarios
+        por: [opcao, base_id, politica]
+        colunas: [eixo_base]
+        substitui: [base_id]
+  rankings_top10:
+    arquivo: rankings_top10_2025.csv
+    chaves: [escopo_id, ano, tipo, fluxo, familia, natureza, codigo]
+    substituivel: true
+    descricao: Top 10 por grupo; participantes com nome (complemento privado do Caio, 26/11) e pseudônimo P-… como chave técnica
+  rankings_bases:
+    arquivo: rankings_bases_2025.csv
+    chaves: [escopo_id, ano, tipo, fluxo, familia, natureza]
+    descricao: Uma base por recorte; coortes de NCM, CFOP e participantes são bases próprias
+  ncm_abc:
+    arquivo: ncm_abc_2025.csv
+    chaves: [escopo_id, ano, fluxo, familia, natureza, linha_excel]
+    descricao: Linhas do detalhe Excel com faixa e base ABC copiadas; sem curva ABC da PJ
+  ncm_abc_cobertura:
+    arquivo: ncm_abc_cobertura_2025.csv
+    chaves: [escopo_id, ano, fluxo]
+    descricao: Estado da ABC por CNPJ e fluxo; Consolidado é AUSENTE
+  origem_destino:
+    arquivo: origem_destino_2025.csv
+    chaves: [escopo_id, ano, fluxo, familia, natureza, base, uf_origem, uf_destino]
+    descricao: Linhas do histórico por rota de UF; linha não é documento; NI = UF não identificada
+  fretes_classificacao:
+    arquivo: fretes_classificacao_2025.csv
+    chaves: [escopo_id, ano, fluxo, modelo, uf_origem, uf_destino, classificacao_carga]
+    descricao: CT-e únicos do recorte classificado por modelo, rota e classe de carga
+  fretes_classificacao_cobertura:
+    arquivo: fretes_classificacao_cobertura_2025.csv
+    chaves: [escopo_id, ano]
+    descricao: Cobertura da classificação por unidade e PJ no recorte do gate
+  fretes_documentais:
+    arquivo: fretes_documentais_2025.csv
+    chaves: [escopo_id, ano, fluxo, modelo, uf_origem, uf_destino]
+    descricao: Inventário documental geral de fretes (outro perímetro que o recorte classificado)
+
+estados:
+  PROJECAO_GERENCIAL_AUDITADA:
+    rotulo: Projeção gerencial auditada
+    severidade: info
+    texto: >-
+      Revisão liberada em 25/11/2026 (106.271 verificações no Excel, 0 falhas). Preço total preservado, IBS/CBS fora das
+      bases de ICMS e ISS, mesma carteira com e sem opção. Créditos de ICMS fora do recorte regular ficam como ressalva de perímetro.
+  SENSIBILIDADE_GERENCIAL_AUDITADA:
+    rotulo: Sensibilidade gerencial auditada
+    severidade: info
+    texto: Mesmo percentual de aproveitamento do crédito potencial em IBS, CBS e ICMS; o Excel aceita percentuais diferentes por tributo.
+  DECLARADO_E_EFEITO_CALCULADO:
+    rotulo: Declarado e efeito calculado
+    severidade: info
+    texto: Base excluída declarada na EFD-Contribuições e efeito de PIS e Cofins calculado nos livros de Benefícios 2025.
+  CARGA_INTEGRAL_EM_ABERTO:
+    rotulo: Carga integral em aberto
+    severidade: aviso
+    texto: faltam componentes líquidos, créditos efetivamente aproveitados e/ou denominador conciliado no mesmo universo
+  SIMULADO_PARCIAL:
+    rotulo: Simulado parcial
+    severidade: aviso
+    texto: cenário quantificado para coorte estreita, sem generalização
+  EM_ABERTO:
+    rotulo: Em aberto
+    severidade: aviso
+    texto: componente não demonstrado
+  NAO_RATEADO_PJ:
+    rotulo: Não rateado (PJ)
+    severidade: info
+    texto: apuração ou referência disponível no consolidado; sem atribuição local
+  DECLARADO_OU_REFERENCIA:
+    rotulo: Declarado ou referência
+    severidade: info
+  DECLARADO:
+    rotulo: Declarado
+    severidade: info
+  JA_INCLUIDO_E110:
+    rotulo: Já incluído no E110
+    severidade: info
+    texto: DIFAL de entrada já consta no E110; não somar de novo
+  CONTABIL:
+    rotulo: Contábil
+    severidade: info
+    texto: ISS próprio reconhecido é contábil; não é caixa ou apuração municipal
+  AUSENTE:
+    rotulo: Curva ABC não disponível
+    severidade: bloqueio
+    texto: Recorte indisponível para essa seleção na fonte (no Consolidado, as classificações do Excel são de cada estabelecimento e recorte).
+  PRESENTE:
+    rotulo: ABC presente
+    severidade: info
+    texto: Existe classificação ABC suportada pelo Excel no recorte.
+  SEM_CLASSIFICACAO_ABC:
+    rotulo: Sem classificação ABC
+    severidade: aviso
+    texto: O recorte do Excel não tem faixa definida A/B/C.
+  BASES_DIVERGENTES:
+    rotulo: Bases divergentes
+    severidade: aviso
+    texto: Os valores de base ABC diferem dentro do recorte original. Exibir a origem sem recompor a curva.
+  INDETERMINADO:
+    rotulo: Indeterminado
+    severidade: aviso
+    texto: A fonte não confirmou se há commodity nesse CNPJ e recorte.
+  SOMENTE_INDETERMINADOS:
+    rotulo: Somente indeterminados
+    severidade: aviso
+    texto: Há CT-e no recorte, sem classificação confirmada de carga. Modelo 67 segue em grupo próprio.
+  SEM_COMMODITY_CONFIRMADA_NO_RECORTE:
+    rotulo: Sem commodity confirmada no recorte
+    severidade: aviso
+    texto: Há classificação na fonte, mas nenhuma chave nele tem commodity confirmada. Indeterminados não viram não commodity.
+  PARCIAL_COM_INDETERMINADOS:
+    rotulo: Parcial com indeterminados
+    severidade: aviso
+    texto: Há classificação confirmada e casos indeterminados no recorte.
+  CONFIRMADA_NO_RECORTE:
+    rotulo: Commodity confirmada no recorte
+    severidade: info
+    texto: Há CT-e de commodity confirmada na seleção documental.
+  COBERTURA_NO_RECORTE:
+    rotulo: Cobertura no recorte
+    severidade: info
+    texto: Todos os CT-e classificáveis deste recorte foram resolvidos na fonte. O estado diz respeito ao recorte, não à carteira.
+  DECLARADA_ECF_PJ:
+    rotulo: Declarada na ECF (PJ)
+    severidade: info
+    texto: Margem da PJ conforme o demonstrativo da ECF, sem rateio por unidade.
+
+tema:
+  navy: "#071f3a"
+  navy2: "#0b2f55"
+  gold: "#c99a4a"
+
+orcamento:
+  html_mb: 5
+  codigo_mb: 1.2
