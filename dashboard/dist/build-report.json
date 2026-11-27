@@ -622,9 +622,9 @@
     }
   },
   "tamanhos": {
-    "html_bytes": 1179878,
+    "html_bytes": 1179414,
     "codigo_bytes": 878073,
-    "dados_bytes": 301828
+    "dados_bytes": 301364
   },
-  "saida": "C:\\Users\\AndréSaadBonitoIACFS\\Documents\\Holambra\\dashboard\\dist\\holambra-estilo-nassau-aprovacoes-clique.html"
+  "saida": "C:\\Users\\AndréSaadBonitoIACFS\\Documents\\Holambra\\Holambra\\dashboard\\dist\\holambra-estilo-nassau-aprovacoes-clique.html"
 }

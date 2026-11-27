@@ -94,6 +94,11 @@ A seleção atual fica no endereço da página: copiando o link, a mesma tela é
     2. Tirar `carga` de `BLOCOS_OMITIDOS` em `tests/paridade-nassau.spec.js`.
   - Na mesma data saíram da A7 os avisos "Tributos por UF de destino" e "Análise por municípios", porque a fonte não traz esses recortes.
   - Também saíram da A8 os avisos "CFOPs mais tributados" e "Carga proporcional por CFOP": os rankings de CFOP trazem só valor documental, sem tributos por CFOP.
+- **Projeções: quadros só com aviso retirados em 27/11 (decisão do Andre).**
+  - Saíram 6 seções: `b-auditoria`, `b-beneficios`, `b-cfop`, `b-ncm`, `b-participantes` e `b-uf`. A aba Projeções foi de 28 para 22 seções.
+  - A mudança vale para `estilo-nassau-aprovacoes/gerar_config.py`, que gera a dashboard única, e para o painel R1.4 privado, em `Documentos p Desenvolvimento/Holambra-privado-R1.4`, onde CFOP e NCM estão na aba Consultar operações.
+  - O `estilo-nassau` original e `tests/paridade-nassau.spec.js` ficaram como estavam, porque a paridade continua sendo conferida na variante original.
+  - Se os rankings de CFOP e NCM projetados forem feitos com o banco da R1.4, recriar as seções com dados e incluir de volta no `REF_NASSAU`.
 - **Selo de base:** os quadros da projeção mostram o selo "Valor simulado", que é o rótulo da engine para a base simulada. A nota da seção diz que é uma projeção gerencial auditada.
 
 ## Nomes de fornecedores e clientes (complemento privado de 26/11)

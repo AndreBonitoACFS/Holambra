@@ -192,16 +192,7 @@ proj = {
             de("c-kpi-com"),
         ], nota="Projeção gerencial auditada: preço total preservado, IBS/CBS fora das bases de ICMS e ISS, mesma carteira "
                 "com e sem opção. Carga = saldos de IBS, CBS e ICMS + ST + ISS + IPI; % sobre a receita líquida da mesma seleção."),
-        secao("b-auditoria", "Auditoria da classificação de CFOPs", *PROJ, [
-            aviso("auditoria", "Auditoria da classificação de CFOPs",
-                  "A projeção da Holambra não é montada por CFOP; não há grupos de cálculo (débitos, créditos, excluídos) para auditar.",
-                  largura="inteira"),
-        ]),
-        secao("b-beneficios", "Benefícios fiscais projetados", *PROJ, [
-            aviso("beneficios-proj", "Benefícios fiscais projetados",
-                  "Os benefícios de 2025 (exclusões de base de PIS e Cofins) estão no Cenário Atual. A fonte não projeta "
-                  "benefícios para 2027–2033; a hipótese SP020745 fica na aba de sensibilidades.", largura="inteira"),
-        ]),
+        # b-auditoria e b-beneficios retiradas em 27/11 a pedido do Andre: só tinham aviso, sem conteúdo.
         secao("b2", "B2 · Composição por tributo projetado", *PROJ, [
             {"id": "n-b2-ano", "tipo": "Bar", "titulo": "Tributos projetados por ano", "tabela": "projecao_familia", "x": "ano",
              "metricas": ["pf_ibs", "pf_cbs", "pf_icms", "pf_iss", "pf_st", "pf_ipi"], "ordenar": "dimensao",
@@ -229,19 +220,7 @@ proj = {
             de("p3-cs-escopo"),
             de("p3-escopo-tab", titulo="Por estabelecimento e total do grupo"),
         ]),
-        secao("b-cfop", "CFOPs projetados", *PROJ, [
-            aviso("cfop-proj", "CFOPs projetados", "A projeção da fonte é por família, não por CFOP.", largura="inteira"),
-        ]),
-        secao("b-ncm", "NCMs projetados", *PROJ, [
-            aviso("ncm-proj", "NCMs projetados", "A projeção da fonte é por família, não por NCM.", largura="inteira"),
-        ]),
-        secao("b-participantes", "Top 10 fornecedores e clientes projetados", *PROJ, [
-            aviso("participantes-proj", "Fornecedores e clientes projetados",
-                  "A projeção da fonte é por família, não por participante.", largura="inteira"),
-        ]),
-        secao("b-uf", "UFs e municípios projetados", *PROJ, [
-            aviso("uf-proj", "UFs e municípios projetados", "A projeção da fonte não tem recorte geográfico.", largura="inteira"),
-        ]),
+        # b-cfop, b-ncm, b-participantes e b-uf retiradas em 27/11 (só aviso). A consulta por operação da R1.4 cobre CFOP e NCM.
     ],
 }
 
@@ -275,9 +254,7 @@ for f in filtros:
 REF_NASSAU = {
     "atual": {"a-kpis": "kpis", "a-beneficios": "beneficios", "a1": "a1", "a2": "a2-a4",
               "a8": "a8", "a5": "a5", "a6": "a6", "a7": "a7"},
-    "projecoes": {"b-kpis": "kpis", "b-auditoria": "auditoria", "b-beneficios": "beneficios", "b2": "b2", "b3": "b3",
-                  "b-carga": "carga", "b-comp": "comp", "b1": "b1", "b-cfop": "cfop", "b-ncm": "ncm",
-                  "b-participantes": "participantes", "b-uf": "uf"},
+    "projecoes": {"b-kpis": "kpis", "b2": "b2", "b3": "b3", "b-carga": "carga", "b-comp": "comp", "b1": "b1"},
 }
 # Fica fora da config (o schema da engine não aceita chaves extras na seção).
 (AQUI / "paridade-nassau.json").write_text(json.dumps(REF_NASSAU, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

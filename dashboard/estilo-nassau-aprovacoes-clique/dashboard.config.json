@@ -1402,38 +1402,6 @@
           ]
         },
         {
-          "id": "b-auditoria",
-          "titulo": "Auditoria da classificação de CFOPs",
-          "selo": "Projeção · 2027–2033",
-          "bloco": "projecao",
-          "componentes": [
-            {
-              "id": "n-auditoria",
-              "tipo": "Aviso",
-              "titulo": "Auditoria da classificação de CFOPs",
-              "situacao": "sem_dado",
-              "motivo": "A projeção da Holambra não é montada por CFOP; não há grupos de cálculo (débitos, créditos, excluídos) para auditar.",
-              "largura": "inteira"
-            }
-          ]
-        },
-        {
-          "id": "b-beneficios",
-          "titulo": "Benefícios fiscais projetados",
-          "selo": "Projeção · 2027–2033",
-          "bloco": "projecao",
-          "componentes": [
-            {
-              "id": "n-beneficios-proj",
-              "tipo": "Aviso",
-              "titulo": "Benefícios fiscais projetados",
-              "situacao": "sem_dado",
-              "motivo": "Os benefícios de 2025 (exclusões de base de PIS e Cofins) estão no Cenário Atual. A fonte não projeta benefícios para 2027–2033; a hipótese SP020745 fica na aba de sensibilidades.",
-              "largura": "inteira"
-            }
-          ]
-        },
-        {
           "id": "b2",
           "titulo": "B2 · Composição por tributo projetado",
           "selo": "Projeção · 2027–2033",
@@ -1892,70 +1860,6 @@
                   ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "b-cfop",
-          "titulo": "CFOPs projetados",
-          "selo": "Projeção · 2027–2033",
-          "bloco": "projecao",
-          "componentes": [
-            {
-              "id": "n-cfop-proj",
-              "tipo": "Aviso",
-              "titulo": "CFOPs projetados",
-              "situacao": "sem_dado",
-              "motivo": "A projeção da fonte é por família, não por CFOP.",
-              "largura": "inteira"
-            }
-          ]
-        },
-        {
-          "id": "b-ncm",
-          "titulo": "NCMs projetados",
-          "selo": "Projeção · 2027–2033",
-          "bloco": "projecao",
-          "componentes": [
-            {
-              "id": "n-ncm-proj",
-              "tipo": "Aviso",
-              "titulo": "NCMs projetados",
-              "situacao": "sem_dado",
-              "motivo": "A projeção da fonte é por família, não por NCM.",
-              "largura": "inteira"
-            }
-          ]
-        },
-        {
-          "id": "b-participantes",
-          "titulo": "Top 10 fornecedores e clientes projetados",
-          "selo": "Projeção · 2027–2033",
-          "bloco": "projecao",
-          "componentes": [
-            {
-              "id": "n-participantes-proj",
-              "tipo": "Aviso",
-              "titulo": "Fornecedores e clientes projetados",
-              "situacao": "sem_dado",
-              "motivo": "A projeção da fonte é por família, não por participante.",
-              "largura": "inteira"
-            }
-          ]
-        },
-        {
-          "id": "b-uf",
-          "titulo": "UFs e municípios projetados",
-          "selo": "Projeção · 2027–2033",
-          "bloco": "projecao",
-          "componentes": [
-            {
-              "id": "n-uf-proj",
-              "tipo": "Aviso",
-              "titulo": "UFs e municípios projetados",
-              "situacao": "sem_dado",
-              "motivo": "A projeção da fonte não tem recorte geográfico.",
-              "largura": "inteira"
             }
           ]
         }
